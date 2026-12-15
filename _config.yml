@@ -10,10 +10,10 @@ locale                   : "en-US"
 title                    : "Ozancan Ozdemir"
 title_separator          : "-"
 name                     : &name "Ozancan Ozdemir"
-description              : &description "Ozancan Ozdemir, PhD candidate at the University of Groningen (Bernoulli Institute). Machine learning for time series and stock market forecasting, R developer, and public writer on AI."
+description              : &description "Ozancan Ozdemir, PhD candidate in the Intelligent Systems group at the Bernoulli Institute, University of Groningen. Machine learning for stock market forecasting with fundamental indicators, data engineering, and public writing on AI."
 url                      : https://ozancanozdemir.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
-repository               : "academicpages/academicpages.github.io"
+repository               : "ozancanozdemir/ozancanozdemir.github.io"
 teaser                   :  # filename of teaser fallback teaser image placed in /images/, .e.g. "500x300.png"
 breadcrumbs              : false # true, false (default)
 words_per_minute         : 160
@@ -82,11 +82,11 @@ analytics:
 author:
   name             : "Ozancan Ozdemir"
   avatar           : "oz.png"
-  bio              : "PhD Candidate at Bernoulli Institute for Mathematics, Computer Science and Artificial Intelligence, University of Groningen. Machine learning for time series and stock market forecasting."
+  bio              : "PhD candidate in the Intelligent Systems group, Bernoulli Institute, University of Groningen. Machine learning for stock market forecasting with fundamental indicators. Data engineering and BI consultant."
   location         : "Groningen / Netherlands"
   employer         :
   pubmed           : 
-  googlescholar    : "https://scholar.google.com.tr/citations?user=JnC6fesAAAAJ&hl=tr"
+  googlescholar    : "https://scholar.google.com/citations?user=JnC6fesAAAAJ&hl=en"
   email            :
   researchgate     :  "https://www.researchgate.net/profile/Ozancan-Oezdemir"
   uri              :
@@ -103,7 +103,7 @@ author:
   impactstory      : #"https://profiles.impactstory.org/u/xxxx-xxxx-xxxx-xxxx"
   lastfm           :
   linkedin         : "https://www.linkedin.com/in/ozancan-%C3%B6zdemir-40b94768/"
-  orcid            : "http://orcid.org/0000-0002-7850-3885"
+  orcid            : "https://orcid.org/0000-0002-7850-3885"
   pinterest        :
   soundcloud       :
   stackoverflow    : # http://stackoverflow.com/users/123456/username
@@ -274,7 +274,7 @@ sass:
 permalink: /:categories/:title/
 # paginate: 5 # amount of posts to show
 # paginate_path: /page:num/
-timezone: America/Los_Angeles # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+timezone: Europe/Amsterdam # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 remote_theme: "mmistakes/minimal-mistakes@4.24.0"
 # Plugins
