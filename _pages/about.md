@@ -1,6 +1,6 @@
 ---
 permalink: /
-excerpt: "PhD Candidate • ML for Time Series • Stock Market Forecasting • R Developer • Public Writing"
+excerpt: "PhD Candidate • ML for Stock Market Forecasting • Data Engineering & BI • Public Writing"
 author_profile: true
 redirect_from:
   - /about/
@@ -12,14 +12,10 @@ redirect_from:
   <div class="hero-overlay"></div>
 
   <div class="hero-content">
-    <div class="kicker">PhD Candidate · University of Groningen (Bernoulli Institute) · Supervised by Prof. Michael Biehl &amp; Prof. Nicolai Petkov</div>
+    <div class="kicker">PhD Candidate · Intelligent Systems group, Bernoulli Institute · University of Groningen · Supervised by Prof. Michael Biehl &amp; Prof. Nicolai Petkov</div>
     <h1 class="title">Ozancan Ozdemir</h1>
 
-    <p class="subtitle">
-      Machine learning for <strong>time series</strong> & <strong>sequential data</strong>, with a special focus on
-      <strong>stock market forecasting</strong>, fundamentals, and robust evaluation.
-      I also write publicly about AI, incentives, and institutions.
-    </p>
+    <p class="subtitle">I study machine learning for <strong>stock market forecasting</strong> with <strong>fundamental indicators</strong>, with an emphasis on feature selection and robust evaluation. Alongside my PhD I work as a <strong>data engineering &amp; BI consultant</strong>, and I write publicly about AI, labor markets, and institutions.</p>
 
     <div class="chips">
       <span class="chip">Time Series</span>
@@ -28,6 +24,7 @@ redirect_from:
       <span class="chip chip-r">
         <span class="dot-r">R</span> R Developer
       </span>
+      <span class="chip">Data Engineering</span>
       <span class="chip">Forecasting</span>
       <span class="chip">Evaluation</span>
     </div>
@@ -37,6 +34,7 @@ redirect_from:
       <a class="btn" href="/publications/">Publications</a>
       <a class="btn" href="/talks/">Talks</a>
       <a class="btn" href="https://x.com/OzancanOzdemir">X</a>
+      <a class="btn" href="/tr/">Türkçe</a>
     </div>
   </div>
 </div>
@@ -54,8 +52,8 @@ redirect_from:
   </div>
   <div class="stat">
     <div class="stat-top">Engineering</div>
-    <div class="stat-main">R Developer</div>
-    <div class="stat-sub">Reproducible analysis · data pipelines · visualization</div>
+    <div class="stat-main">Data Engineering &amp; BI</div>
+    <div class="stat-sub">Microsoft Fabric · dbt · Power BI · SQL Server · R</div>
   </div>
 </div>
 
@@ -69,10 +67,18 @@ redirect_from:
   <div class="selpub">
     <a class="selpub-title" href="{{ pub.url | relative_url }}">{{ pub.title }}</a>
     <div class="selpub-meta"><em>{{ pub.venue }}</em> · {{ pub.date | date: "%Y" }}{% if pub.paperurl %} · <a href="{{ pub.paperurl }}">Paper</a>{% endif %}</div>
+    {% if pub.short_summary %}<div class="selpub-sum">{{ pub.short_summary }}</div>{% endif %}
   </div>
 {% endfor %}
   <div class="selpub-all"><a href="/publications/">All publications →</a></div>
 </div>
+
+---
+
+## Current work
+
+- **PhD thesis.** Classification pipelines for stock return prediction from fundamental indicators, evaluated out of sample against standard asset-pricing baselines.
+- **European benchmark.** Exploring a fundamental-analysis benchmark for European companies based on ESEF/XBRL filings.
 
 ---
 
@@ -114,46 +120,12 @@ redirect_from:
   </a>
 </div>
 
----
-
-## What I do (short)
-
-<div class="grid">
-  <div class="card">
-    <div class="card-title">Research</div>
-    <p class="card-text">
-      I build ML methods for sequential data, focusing on forecasting and evaluation under real-world shift.
-    </p>
-    <div class="mini">
-      <span class="pill">Time Series</span>
-      <span class="pill">Sequence Modeling</span>
-      <span class="pill">Robustness</span>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-title">Stock Market</div>
-    <p class="card-text">
-      Excess return prediction with fundamentals, feature selection, and careful model comparison.
-    </p>
-    <div class="mini">
-      <span class="pill">Fundamentals</span>
-      <span class="pill">Excess Returns</span>
-      <span class="pill">Model Evaluation</span>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-title">R Developer</div>
-    <p class="card-text">
-      I work in <strong>R</strong> for reproducible research, data workflows, and visualization—clean code, clear outputs.
-    </p>
-    <div class="mini">
-      <span class="pill">R</span>
-      <span class="pill">Reproducibility</span>
-      <span class="pill">Visualization</span>
-    </div>
-  </div>
+<div class="latest">
+<div class="latest-head">Latest on this site</div>
+{% for post in site.posts limit: 5 %}
+<div class="latest-item"><span class="latest-date">{{ post.date | date: "%b %Y" }}</span><a href="{{ post.url | relative_url }}">{{ post.title }}</a></div>
+{% endfor %}
+<div class="selpub-all"><a href="/year-archive/">All posts →</a></div>
 </div>
 
 ---
@@ -222,6 +194,12 @@ redirect_from:
   .pill { display:inline-block; padding: 6px 10px; border-radius: 999px; font-size: .9rem;
           border: 1px solid rgba(0,0,0,.10); background: rgba(0,0,0,.03); }
 
+  .selpub-sum { font-size: .93rem; opacity: .82; margin-top: 6px; line-height: 1.4; }
+  .latest { display:flex; flex-direction:column; gap: 8px; margin-top: 16px; }
+  .latest-head { font-weight: 900; }
+  .latest-item { display:flex; gap: 12px; align-items:baseline; }
+  .latest-date { flex: 0 0 76px; font-size: .88rem; opacity: .7; }
+  
   /* Responsive */
   @media (max-width: 980px) {
     .stats { grid-template-columns: 1fr; }
