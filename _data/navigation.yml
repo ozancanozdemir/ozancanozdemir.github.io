@@ -1,17 +1,8 @@
 main:
-  - title: "Publications"
+  - title: "Research"
     url: /publications/
 
-  - title: "Talks"
-    url: /talks/
-
-  - title: "Teaching"
-    url: /teaching/
-
-  - title: "Press Coverage"
-    url: /press/
-
-  - title: "Contents & Posts"
+  - title: "Writing"
     url: /year-archive/
     children:
       - title: "Articles"
@@ -20,49 +11,24 @@ main:
         url: /blog-posts-for-r/
       - title: "Blog Posts for Python"
         url: /blog-posts-for-python/
+      - title: "Press Coverage"
+        url: /press/
 
-  - title: "Projects & Portfolio"
+  - title: "Projects"
     url: /projects/
-    
-  - title: "DV Game"
-    url: /datavizgame.html
+    children:
+      - title: "Projects & Portfolio"
+        url: /projects/
+      - title: "DV Game"
+        url: /datavizgame.html
+
+  - title: "Talks & Teaching"
+    url: /talks/
+    children:
+      - title: "Talks"
+        url: /talks/
+      - title: "Teaching"
+        url: /teaching/
 
   - title: "CV"
     url: /cv/
-
-
-
-#main:
-#  - title: "Publications"
-#    url: /publications/
-
-#  - title: "Talks"
-#    url: /talks/
-
-#  - title: "Teaching"
-#    url: /teaching/
-
-#  - title: "Press Coverage"
- #   url: /press/
-
- # - title: "Contents & Posts"
-   # url: /year-archive/
-    #children:
-     # - title: "Blog Posts for R"
-      #  url: /blog-posts-for-r/
-     # - title: "Blog Posts for Python"
-      #  url: /blog-posts-for-python/
-
- # - title: "Projects & Portfolio"
-  #  url: /projects/
-# - title: "CV"
-  #  url: /cv/
-
-
-
-  # New Menu Items
-#  - title: "Blog Posts for R"
-#    url: /blog-posts-for-r/
-
-#  - title: "Blog Posts for Python"
-#    url: /blog-posts-for-python/
