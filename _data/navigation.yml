@@ -11,8 +11,9 @@ main:
         url: /blog-posts-for-r/
       - title: "Blog Posts for Python"
         url: /blog-posts-for-python/
-      - title: "Press Coverage"
-        url: /press/
+
+  - title: "Press Coverage"
+    url: /press/
 
   - title: "Projects"
     url: /projects/
