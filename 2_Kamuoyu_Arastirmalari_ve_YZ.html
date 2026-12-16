@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamuoyu Araştırmaları ve Yapay Zekâ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck.css">
+<style>
+  /* soru karşılaştırma */
+  .qbox{border-top:1px solid var(--ink);padding-top:22px}
+  .qtext{font-size:36px;line-height:1.3;font-style:italic;color:var(--ink)}
+  .qtext mark{background:none;color:var(--accent);border-bottom:2px solid var(--accent)}
+  .issues{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+  .issue{font-size:21px;color:var(--ink-2)}
+  .issue b{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-right:12px}
+  .opts{margin-top:18px;font-size:22px;color:var(--ink-2);line-height:1.6}
+  /* kodlama demosu */
+  table.demo td{font-size:21px}
+  table.demo td.code,table.demo td.hum{font:500 15px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+  table.demo .hide{opacity:0;transition:opacity .3s}
+  table.demo.m .code{opacity:1}
+  table.demo.h .hum{opacity:1}
+  table.demo.h tr.x td{background:var(--accent-soft)}
+  table.demo.h tr.x .code{color:var(--accent);text-decoration:line-through}
+  /* histogram */
+  .hist{display:flex;align-items:flex-end;gap:22px;height:300px;border-bottom:1px solid var(--ink);padding:0 10px}
+  .hist .b{flex:1;position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+  .hist .bar{background:var(--ink);transition:height .6s cubic-bezier(.2,.7,.2,1)}
+  .hist.syn .bar{background:var(--accent)}
+  .hist .v{font:400 15px/1 var(--mono);color:var(--muted);text-align:center;margin-bottom:8px}
+  .hx{display:flex;gap:22px;padding:10px 10px 0}
+  .hx span{flex:1;text-align:center;font:500 13px/1.2 var(--sans);color:var(--muted)}
+  /* kaydırıcı */
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:1px;background:var(--ink);outline:none;margin:22px 0 8px}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--accent);cursor:pointer;border:3px solid #fff;box-shadow:0 0 0 1px var(--accent)}
+  .ctl .label{display:flex;justify-content:space-between}
+  .ctl .label span{font-family:var(--mono);letter-spacing:0;color:var(--ink);font-size:18px;text-transform:none}
+  .ci{position:relative;height:70px;margin-top:30px;border-bottom:1px solid var(--rule)}
+  .ci .band{position:absolute;top:24px;height:22px;background:var(--accent-soft);border-left:2px solid var(--accent);border-right:2px solid var(--accent);transition:all .3s}
+  .ci .pt{position:absolute;top:18px;width:2px;height:34px;background:var(--ink);transition:left .3s}
+  .ci .tick{position:absolute;bottom:-26px;font:400 14px/1 var(--mono);color:var(--muted);transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck" data-run="Kamuoyu araştırmaları × Büyük dil modelleri · Oturum II">
+
+<!-- 1 · KAPAK -->
+<section class="slide title-slide" data-run="Oturum II / II">
+  <div>
+    <div class="kicker">Oturum II · Kamuoyu araştırmaları</div>
+    <h1>Kamuoyu araştırmalarında <em>büyük dil modelleri</em></h1>
+    <p class="sub">Soru tasarımından sentetik örneklemlere: anket sürecinin aşamalarında dil modelleri</p>
+  </div>
+  <div class="meta">
+    <div><b>Ozancan Özdemir</b><br>Bernoulli Institute · University of Groningen</div>
+    <div style="text-align:right">Aralık 2026</div>
+  </div>
+  <aside class="notes">
+    <p>Tekrar hoş geldiniz. İlk oturumda devletin bu araçlarla neler yapabileceğini konuştuk. Şimdi soruyu çeviriyoruz: Toplumu dinlemenin, yani kamuoyunu ölçmenin en yerleşik aracı olan anketlerde büyük dil modelleri neyi değiştiriyor?</p>
+    <p>Bu oturum benim için biraz daha "ev sahası", çünkü konu doğrudan istatistik ve ölçüm. Soru yazmaktan başlayıp sentetik seçmen dediğimiz tartışmalı fikre kadar gideceğiz.</p>
+  </aside>
+</section>
+
+<!-- 2 · TANIŞMA -->
+<section class="slide">
+  <div class="kicker">Ben kimim?</div>
+  <h2>Ozancan Özdemir</h2>
+  <div class="intro">
+    <div>
+      <img class="avatar" src="assets/kapali.png" data-talk="assets/kapali.png,assets/yari.png,assets/acik.png,assets/yari.png" alt="Ozancan Özdemir'in 8-bit portresi">
+      <div class="avatar-cap">8-bit hâlim · <i>Yapay Gündemler</i> videolarının anlatıcısı</div>
+    </div>
+    <div class="timeline">
+      <div class="tl"><span class="yr">Lisans</span><span class="dot"></span>
+        <div class="what"><h3>ODTÜ İstatistik</h3><p>Orta Doğu Teknik Üniversitesi, İstatistik Bölümü mezunu</p></div>
+        <div class="logo"><img src="assets/odtu.png" alt="ODTÜ"></div></div>
+      <div class="tl step"><span class="yr">2017–2023</span><span class="dot"></span>
+        <div class="what"><h3>Araştırma Görevlisi</h3><p>ODTÜ İstatistik Bölümü · ders, veri bilimi, istatistiksel öğrenme</p></div>
+        <div class="logo"><img src="assets/odtu.png" alt="ODTÜ"></div></div>
+      <div class="tl step"><span class="yr">2023–</span><span class="dot"></span>
+        <div class="what"><h3>Bernoulli Institute</h3><p>University of Groningen · Matematik, bilgisayar bilimi ve yapay zekâ enstitüsü</p></div>
+        <div class="logo"><img src="assets/rug.png" alt="University of Groningen" ></div></div>
+      <div class="tl now step"><span class="yr">Bugün</span><span class="dot"></span>
+        <div class="what"><h3>Yapay Gündemler</h3><p>Substack bülteni ve kısa videolar · “Yapay zekâ gündemi, abartısız.”</p></div>
+        <div class="logo" style="gap:14px"><img src="assets/yg.png" alt="Yapay Gündemler" style="max-height:52px">
+          <svg width="40" height="44" viewBox="0 0 24 24" aria-label="Substack"><path fill="#FF6719" d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>İlk oturuma katılmayanlar için kısaca: ODTÜ İstatistik mezunuyum, 2017–2023 arasında aynı bölümde araştırma görevlisiydim, 2023'ten beri Groningen Üniversitesi Bernoulli Enstitüsü'ndeyim. Yapay Gündemler adlı bir Substack bülteni ile kısa videolar hazırlıyorum. Ekrandaki 8-bit adam o videoların anlatıcısı.</p>
+    <p>Bu oturumda istatistikçi şapkam biraz daha ağır basacak. Çünkü kamuoyu araştırması özünde bir ölçüm problemi ve ölçümün hatasını konuşmadan yapay zekâyı konuşmak anlamsız.</p>
+  </aside>
+</section>
+
+<!-- 2b · BEN KİMİM · ÇALIŞMALAR -->
+<section class="slide">
+  <div class="kicker">Ben kimim? · Akademinin dışında</div>
+  <h2>İş birlikleri ve kamusal çalışmalar</h2>
+  <div class="works">
+    <div class="snap step">
+      <img class="cov logo" src="assets/logolar/istanpol-logo.svg" alt="İstanPol">
+      <div><div class="kind">Rapor · İstanPol · 2025</div><div class="hd">Türkiye’nin Değişen Seçmen Haritası (2018–2024)</div></div>
+      <div class="tx"><b>Edgar Şar</b> ve <b>Seren Selvin Korkmaz</b> ile. Dört seçimi ilçe düzeyinde, ilçelerin sosyoekonomik gelişmişliğiyle birlikte inceledik. Bulgu: Parti tabanları <b class="red">sınıfsal hatlar</b> boyunca ayrışıyor.</div>
+      <div class="ln"><a href="https://static.bianet.org/2025/12/turkiyenin-degisen-secmen-haritasi-2018-2024.pdf" target="_blank" rel="noopener">static.bianet.org/2025/12/turkiyenin-degisen-secmen-haritasi-2018-2024.pdf</a></div>
+    </div>
+    <div class="snap step">
+      <img class="cov" src="assets/makaleler/kapak_erg2022.jpg" alt="ERG raporu kapağı">
+      <div><div class="kind">Rapor · ERG · 2022</div><div class="hd">Okuma Becerilerinin Toplumsal Cinsiyet Bağlamında Değerlendirilmesi</div></div>
+      <div class="tx"><b>Melis Cin</b> ve <b>Ali O. İlhan</b> ile, Eğitim Reformu Girişimi için. PISA 2018 verisiyle kız ve erkek öğrencilerin okuma becerisindeki farkları inceledik.</div>
+      <div class="ln"><a href="https://egitimreformugirisimi.org/yayinlar/okuma-becerilerinin-toplumsal-cinsiyet-baglaminda-degerlendirilmesi-pisa-2018-verileriyle-bir-analiz/" target="_blank" rel="noopener">egitimreformugirisimi.org/yayinlar</a></div>
+    </div>
+    <div class="snap step">
+      <img class="cov" src="assets/makaleler/kapak_sosyalveribilimi.jpg" alt="Sosyal Veri Bilimi kitabının kapağı">
+      <div><div class="kind">Kitap bölümü · 2026</div><div class="hd"><i>Sosyal Veri Bilimi</i> (der. H. Akın Ünver)</div></div>
+      <div class="tx">Bölüm 19: <b>Türkiye’deki açık veri kaynakları</b> ve sosyal bilimlerde kullanımı. Ağaç tabanlı modellerle <b class="red">seçim sonuçlarını etkileyen</b> ekonomik göstergeler.</div>
+      <div class="ln">İstanbul Bilgi Üniversitesi Yayınları, Mart 2026</div>
+    </div>
+  </div>
+  <div class="addict step">
+    <div class="big">Kısacası:<br><b>sosyal veri bağımlısı.</b></div>
+    <div class="chips"><span class="r">Seçim bağımlısı</span><span>Sandık sonuçları</span><span>Açık veri</span><span>TÜİK tabloları</span><span>Anketler</span><span>Haber metinleri</span></div>
+  </div>
+  <aside class="notes">
+    <p>Akademik çalışmaların yanında iş birlikleri de yapıyorum. Üçünden bahsedeyim.</p>
+    <p>Birincisi 2025'te İstanbul Politik Araştırmalar Enstitüsü, yani İstanPol için Edgar Şar ve Seren Selvin Korkmaz ile hazırladığımız "Türkiye'nin Değişen Seçmen Haritası" raporu. 2018 ve 2023 genel seçimleriyle 2019 ve 2024 yerel seçimlerini ilçe düzeyinde, ilçelerin sosyoekonomik gelişmişlik sıralamasıyla birlikte inceledik. Ana bulgu, parti tabanlarının giderek sınıfsal hatlar boyunca ayrışması.</p>
+    <p>İkincisi Eğitim Reformu Girişimi için Melis Cin ve Ali İlhan ile yaptığımız çalışma. PISA 2018 verisiyle kız ve erkek öğrencilerin okuma becerilerini toplumsal cinsiyet açısından inceledik.</p>
+    <p>Üçüncüsü bu yıl çıkan, Akın Ünver'in derlediği Sosyal Veri Bilimi kitabındaki bölümüm. Türkiye'deki açık veri kaynaklarını anlatıyorum ve bunları seçim sonuçlarıyla ekonomik göstergeleri ilişkilendirmek için nasıl kullanabileceğimizi gösteriyorum.</p>
+    <p>Ortak noktası şu: Ben bir seçim bağımlısıyım. Seçim gecesi sandık verisi, açık veri setleri, TÜİK tabloları, anketler, haber metinleri... Kısacası sosyal veri bağımlısıyım. Bugün anlatacaklarıma da bu gözle bakıyorum: Bu araçlar sosyal veriyle çalışan biri için neyi kolaylaştırıyor, neyi riske atıyor?</p>
+  </aside>
+</section>
+
+<!-- 3 · YOL HARİTASI -->
+<section class="slide">
+  <div class="kicker">İçerik</div>
+  <h2>Ne konuşacağız?</h2>
+  <div class="cols c4 ruled">
+    <div class="col step"><span class="label">Bölüm I</span><h3>Çerçeve ve tasarım</h3><p>Toplam araştırma hatası; soru yazımı, ön-test, çeviri.</p></div>
+    <div class="col step"><span class="label">Bölüm II</span><h3>Veri toplama</h3><p>Yapay zekâ mülakatçıları ve sahte yanıtlayıcı tehdidi.</p></div>
+    <div class="col step"><span class="label">Bölüm III</span><h3>Analiz</h3><p>Açık uçlu yanıtların kodlanması ve doğrulama.</p></div>
+    <div class="col step"><span class="label">Bölüm IV</span><h3>Sentetik örneklem</h3><p>Model, insan yanıtlayıcının yerine geçebilir mi? Türkiye, etik, araçlar.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Bu oturumu bir anketin yaşam döngüsü boyunca kurdum. Önce bir çerçeve vereceğim: toplam araştırma hatası. Sonra tasarım, yani soru yazımı. Ardından veri toplama: yapay zekâ mülakatçıları ve tersinden bir tehdit, yapay zekâyla doldurulan anketler. Üçüncü olarak analiz: açık uçlu yanıtların kodlanması. Ve en tartışmalı kısım: sentetik örneklemler. Son birkaç dakikada da etik, raporlama ve araçlar.</p>
+  </aside>
+</section>
+
+<!-- 4 · TSE (etkileşimli) -->
+<section class="slide">
+  <div class="kicker">Çerçeve · Etkileşimli</div>
+  <h2>Toplam araştırma hatası çerçevesinde dil modelleri</h2>
+  <div class="pick" style="margin-top:30px">
+    <div class="pick-list">
+      <button class="pick-btn on" data-k="a"><span class="n">01</span>Ölçüm</button>
+      <button class="pick-btn" data-k="b"><span class="n">02</span>Kapsam</button>
+      <button class="pick-btn" data-k="c"><span class="n">03</span>Yanıtsızlık</button>
+      <button class="pick-btn" data-k="d"><span class="n">04</span>Veri işleme</button>
+      <button class="pick-btn" data-k="e"><span class="n">05</span>Ağırlıklandırma</button>
+      <button class="pick-btn" data-k="f"><span class="n">06</span>Örnekleme</button>
+    </div>
+    <div>
+      <div class="pick-panel on" data-k="a"><h3>Ölçüm hatası</h3><p>Soru, yanıtlayıcının aklındaki gerçek tutumu ne kadar iyi yakalıyor?</p>
+        <div class="cols c2"><div class="col card"><span class="label">Yardım</span><p>Yönlendirici, çift namlulu ya da belirsiz soruları erkenden yakalamak. Çeviriyi kontrol etmek.</p></div>
+        <div class="col card"><span class="label red">Tehdit</span><p>Yapay zekâ mülakatçısı <b class="red">yeni bir görüşmeci etkisi</b> yaratabilir.</p></div></div></div>
+      <div class="pick-panel" data-k="b"><h3>Kapsam hatası</h3><p>Örneklem çerçevesi hedef nüfusu kapsıyor mu?</p>
+        <div class="cols c2"><div class="col card"><span class="label">Yardım</span><p>Pek yok. Model, listede olmayan kişiyi bulamaz.</p></div>
+        <div class="col card"><span class="label red">Tehdit</span><p>İnternette görünmeyen insanlar <b class="red">iki kez dışarıda kalır.</b></p></div></div></div>
+      <div class="pick-panel" data-k="c"><h3>Yanıtsızlık hatası</h3><p>Ulaşılan ama yanıt vermeyenler, verenlerden farklı mı?</p>
+        <div class="cols c2"><div class="col card"><span class="label">Yardım</span><p>Daha ilgi çekici, sohbet gibi anketler. Farklı dillerde destek.</p></div>
+        <div class="col card"><span class="label red">Tehdit</span><p>Eksik yanıtları modelle doldurmak <b class="red">sorunu gizler.</b></p></div></div></div>
+      <div class="pick-panel" data-k="d"><h3>Veri işleme hatası</h3><p>Ham yanıtlar analize hazır hâle getirilirken yapılan hatalar.</p>
+        <div class="cols c2"><div class="col card"><span class="label">Yardım</span><p><b>En güçlü olduğu yer.</b> Açık uçlu yanıtları hızlı, ucuz ve tutarlı kodlar.</p></div>
+        <div class="col card"><span class="label red">Tehdit</span><p>Kontrol edilmeyen kodlama. İroni, kısa yanıt ve ağız farklarında <b class="red">hep aynı yönde hata.</b></p></div></div></div>
+      <div class="pick-panel" data-k="e"><h3>Ayarlama hatası</h3><p>Ağırlıklandırma ve model temelli tahminler örneklemi nüfusa ne kadar iyi taşıyor?</p>
+        <div class="cols c2"><div class="col card"><span class="label">Yardım</span><p>MRP gibi modeller için ek değişken üretmek.</p></div>
+        <div class="col card"><span class="label red">Tehdit</span><p>Küçük grupları sentetik yanıtla büyütmek <b class="red">sahte bir kesinlik</b> verir.</p></div></div></div>
+      <div class="pick-panel" data-k="f"><h3>Örnekleme hatası</h3><p>Rastgele seçimden kaynaklanan, hesaplanabilir belirsizlik.</p>
+        <div class="cols c2"><div class="col card"><span class="label">Yardım</span><p>Yok. Örnekleme kuramı değişmedi. <b>Olasılıklı örneklem hâlâ en iyisi.</b></p></div>
+        <div class="col card"><span class="label red">Tehdit</span><p>Sentetik yanıt sayısını artırmak hata payını <b class="red">gerçekte küçültmez.</b></p></div></div></div>
+    </div>
+  </div>
+  <div class="foot">Groves &amp; Lyberg (2010). Total survey error: Past, present, and future. <em>Public Opinion Quarterly</em> 74(5), 849–879.</div>
+  <aside class="notes">
+    <p>Kamuoyu araştırmacılarının ortak dili "toplam araştırma hatası" çerçevesidir. Groves ve Lyberg'in Public Opinion Quarterly'deki makalesi bu çerçevenin iyi bir özetidir. Fikir şu: Bir anket sonucundaki hata sadece örnekleme hatasından, yani o meşhur "artı eksi 3 puan"dan ibaret değildir. Ölçüm, kapsam, yanıtsızlık, veri işleme ve ağırlıklandırma hataları da vardır ve çoğu zaman örnekleme hatasından daha büyüktür.</p>
+    <p>Her hata kaynağı için yapay zekânın nerede yardım ettiğini, nerede tehdit oluşturduğunu gösteriyorum. Ölçüm hatasında yardım edebilir: kötü soruları yakalamak. Veri işleme hatasında en güçlü katkıyı yapar: açık uçlu yanıtların kodlanması.</p>
+    <p>Ama son panele özellikle dikkat edin: örnekleme. Burada yapay zekânın katkısı yok. Örnekleme kuramı değişmedi. Ve bir tehdit var: Sentetik yanıt sayısını artırmak hata payını gerçekten küçültmez. Bin gerçek yanıta dokuz bin sentetik yanıt eklediğinizde, hesapladığınız hata payı küçülür ama gerçek belirsizliğiniz küçülmez. Bu sahte kesinliği oturumun ilerleyen kısmında tekrar konuşacağız.</p>
+  </aside>
+</section>
+
+<!-- YELPAZE · ANKET SÜRECİNDE YÖNTEMLER -->
+<section class="slide">
+  <div class="kicker">Yöntem yelpazesi · Dil modelinden önce</div>
+  <h2>Anket sürecinde makine öğrenmesi zaten vardı</h2>
+  <div class="path">
+    <div class="st"><h3>Ağırlıklandırma</h3><div class="ex">Kimin yanıt vereceğini random forest ya da boosting ile tahmin et, ağırlığı ona göre kur. Çevrimiçi panellerde yaygın.</div>
+      <span class="tag">Kaynak</span><div class="ex" style="min-height:0;font-size:15px;color:var(--muted)">Mercer, Lau &amp; Kennedy (2018), Pew</div></div>
+    <div class="st step"><h3>Eksik veri</h3><div class="ex">missForest ya da MICE ile eksik yanıtları gözlenen bilgilerden tamamla. Belirsizliği de hesaba kat.</div>
+      <span class="tag">Kaynak</span><div class="ex" style="min-height:0;font-size:15px;color:var(--muted)">Stekhoven &amp; Bühlmann (2012); van Buuren (2011)</div></div>
+    <div class="st step"><h3>MRP ve küçük alan</h3><div class="ex">Çok düzeyli model + nüfus bilgisi. Küçük örneklemden il, ilçe düzeyinde tahmin.</div>
+      <span class="tag">Kaynak</span><div class="ex" style="min-height:0;font-size:15px;color:var(--muted)">Wang vd. (2015); Fay &amp; Herriot (1979)</div></div>
+    <div class="st step"><h3>Metin: ince ayar</h3><div class="ex">Elle kodlanmış birkaç bin yanıtla BERT gibi küçük bir modeli eğit. Ucuz, yerel, tekrarlanabilir.</div>
+      <span class="tag">Kaynak</span><div class="ex" style="min-height:0;font-size:15px;color:var(--muted)">Devlin vd. (2019); Bucher &amp; Martini (2024)</div></div>
+    <div class="st step hl"><h3>Büyük dil modeli</h3><div class="ex">Soru tasarımı, mülakat, etiketli veri olmadan kodlama, sentetik yanıt.</div>
+      <span class="tag">Kaynak</span><div class="ex" style="min-height:0;font-size:15px;color:var(--muted)">Bu oturumun geri kalanı</div></div>
+  </div>
+  <p class="small step" style="margin-top:40px;max-width:1250px"><b>Ders:</b> Dil modeli bu zincirin sadece son halkası. <b class="red">Temsil ve ağırlıklandırma sorunlarını hâlâ istatistiksel modeller çözüyor.</b></p>
+  <div class="foot">Mercer, Lau &amp; Kennedy (2018). For weighting online opt-in samples, what matters most? Pew Research Center · Stekhoven &amp; Bühlmann (2012), <em>Bioinformatics</em> 28(1) · van Buuren &amp; Groothuis-Oudshoorn (2011), <em>JSS</em> 45(3) · Fay &amp; Herriot (1979), <em>JASA</em> 74(366).</div>
+  <aside class="notes">
+    <p>Dil modellerine girmeden önce bir şeyi hatırlatmak istiyorum: Anket araştırmasında makine öğrenmesi yeni değil. Dil modeli bu zincirin sadece son halkası.</p>
+    <p>Ağırlıklandırmada, özellikle çevrimiçi panellerde, kimin yanıt vereceğini random forest ya da boosting gibi yöntemlerle tahmin edip ağırlıkları buna göre kurmak yaygın. Pew'in 2018 raporu farklı ağırlıklandırma yöntemlerini karşılaştırıyor ve şunu gösteriyor: Yöntemden çok, hangi değişkenleri kullandığınız önemli.</p>
+    <p>Eksik veride missForest ya da MICE gibi yöntemlerle eksik yanıtları tamamlıyoruz. Burada önemli olan belirsizliği de hesaba katmak; tek bir değerle doldurup geçmemek. MRP ve küçük alan tahmini ile küçük bir örneklemden il ya da ilçe düzeyinde tahmin üretebiliyoruz.</p>
+    <p>Metin tarafında ise büyük dil modelinden önce ince ayarlı küçük modeller var. Birkaç bin elle kodlanmış yanıtınız varsa BERT gibi bir modeli eğitebilirsiniz. Analiz bölümünde buna kendi çalışmamla döneceğim.</p>
+    <p>Ders: Temsil ve ağırlıklandırma sorunlarını hâlâ istatistiksel modeller çözüyor. Dil modeli bunların yerine geçmiyor.</p>
+  </aside>
+</section>
+
+<!-- 5 · BÖLÜM I -->
+<section class="slide section-slide">
+  <div class="big">I</div>
+  <h2>Tasarım: daha iyi sorular</h2>
+  <p>Ön-test, çeviri ve okunabilirlik</p>
+  <aside class="notes"><p>Birinci bölüm: Tasarım.</p></aside>
+</section>
+
+<!-- 6 · SORU ÖN-TESTİ -->
+<section class="slide">
+  <div class="kicker">Tasarım · Bilişsel ön-test</div>
+  <h2>Yanıt sürecinin dört aşaması</h2>
+  <div class="cols c4 ruled">
+    <div class="col step"><span class="label">01 · Anlama</span><p>Soru ne soruyor? Terimler herkes için aynı anlamda mı?</p></div>
+    <div class="col step"><span class="label">02 · Hatırlama</span><p>Yanıt için gereken bilgi bellekten çağrılabiliyor mu?</p></div>
+    <div class="col step"><span class="label">03 · Yargı</span><p>Bilgiler bir yargıya nasıl dönüşüyor?</p></div>
+    <div class="col step"><span class="label">04 · Yanıt</span><p>Yargı, sunulan seçeneklere nasıl eşleniyor?</p></div>
+  </div>
+  <div class="cols c2 step" style="margin-top:56px">
+    <div><span class="label">Model ne yapabilir</span><p class="small" style="margin-top:12px">Her adım için olası sorunları listeler. Soruyu sadeleştirir. Farklı gruplar için yeniden yazar. Çeviriyi geri çeviriyle kontrol eder.</p></div>
+    <div><span class="label red">Ne yapamaz</span><p class="small" style="margin-top:12px">Gerçek bir insanın soruyu nasıl anladığını <b class="red">gözlemenin yerini tutmaz.</b> Özellikle yaşlı ya da az eğitimli yanıtlayıcılarda.</p></div>
+  </div>
+  <div class="foot">Tourangeau, Rips &amp; Rasinski (2000). <em>The Psychology of Survey Response.</em> Cambridge UP · Harkness (2003). Questionnaire translation. <em>Cross-Cultural Survey Methods</em>, Wiley · Schuman &amp; Presser (1981).</div>
+  <aside class="notes">
+    <p>Anket metodolojisinde soru-yanıt sürecini anlamak için kullanılan klasik model Tourangeau, Rips ve Rasinski'nin dört adımlı modelidir. Yanıtlayıcı önce soruyu anlar, sonra ilgili bilgiyi hatırlar, bir yargıya varır ve bu yargıyı sunduğumuz seçeneklerden birine eşler. Her adımda hata olabilir.</p>
+    <p>Dil modelleri bu modeli bir kontrol listesi gibi uygulamada çok iyiler. Bir soruyu verip "bu soruda anlama, hatırlama, yargı ve yanıt adımlarında hangi sorunlar olabilir" diye sorduğunuzda genellikle makul bir liste veriyorlar. Okuma düzeyini düşürmek, aynı soruyu farklı yaş grupları için yeniden yazmak, çeviriyi geri çeviriyle sınamak gibi işlerde de yardımcılar. Çapraz kültürel anketlerde Harkness'in TRAPD yaklaşımı, yani çeviri, gözden geçirme, karar, ön-test ve belgeleme adımları var; model bu ekipte ek bir çevirmen gibi düşünülebilir.</p>
+    <p>Ama yapamadığı şeyi açıkça söyleyeyim: Gerçek bir yanıtlayıcının, özellikle düşük eğitimli ya da yaşlı bir vatandaşın soruyu nasıl anladığını gözlemlemenin yerini tutamaz. Model, eğitim verisindeki ortalama okuru temsil eder; o okur da büyük ihtimalle sizin anketinizin tipik yanıtlayıcısı değildir.</p>
+  </aside>
+</section>
+
+<!-- 7 · ÖNCE / SONRA (etkileşimli) -->
+<section class="slide">
+  <div class="kicker">Etkileşimli · Bir soruyu düzeltmek</div>
+  <h2>Örnek: bir anket sorusunun model yardımıyla gözden geçirilmesi</h2>
+  <div style="display:flex;gap:12px;margin-top:30px">
+    <button class="btn on" id="qBefore">Önce</button>
+    <button class="btn" id="qAfter">Sonra</button>
+  </div>
+  <div class="cols c64" style="margin-top:30px">
+    <div class="qbox" id="qShow"></div>
+    <div>
+      <span class="label">Kullanılan istem</span>
+      <pre class="code" style="margin-top:14px;white-space:pre-wrap;font-size:17px">Bir anket metodoloğu olarak bu soruyu değerlendir:
+yönlendirme, çift namlu, belirsiz terim,
+kabullenme eğilimi ve okuma düzeyi.
+Her sorun için gerekçe ver ve
+dengeli bir alternatif öner.</pre>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Somut bir örnek. Ekrandaki soru kasıtlı olarak kötü yazılmış: "Hükümetin başarılı ekonomi politikalarının ve vergi indirimlerinin devam etmesini destekliyor musunuz?"</p>
+    <p>Sağdaki istemle modele verdiğimde üç sorunu yakalıyor. Bir: yönlendirme. "Başarılı" kelimesi yanıtı önceden belirliyor. İki: çift namlu. Ekonomi politikaları ve vergi indirimleri iki ayrı konu; biri için evet, diğeri için hayır diyen kişi ne yapacak? Üç: kabullenme eğilimi. Evet-hayır sorularında insanlar "evet" demeye eğilimlidir.</p>
+    <p>"Sonra" düğmesine bastığımda modelin önerdiği alternatif çıkıyor: Soruyu ikiye bölüyor, yönlendirici sıfatı kaldırıyor ve dengeli bir ölçek kullanıyor.</p>
+    <p>Bu iş için modelin çok iyi olduğunu düşünüyorum. Ama sonucu yine de gerçek insanlarla, bilişsel mülakatla test etmek gerekiyor. Model iyi bir ilk okuyucu, son okuyucu değil.</p>
+  </aside>
+</section>
+
+<!-- 8 · BÖLÜM II -->
+<section class="slide section-slide">
+  <div class="big">II</div>
+  <h2>Veri toplama</h2>
+  <p>Sohbet tabanlı anketler ve yapay zekâ ile doldurulan yanıtlar</p>
+  <aside class="notes"><p>İkinci bölüm: veri toplama. Burada yapay zekâ iki rolde karşımıza çıkıyor: mülakatçı olarak ve, istemediğimiz bir şekilde, yanıtlayıcı olarak.</p></aside>
+</section>
+
+<!-- 9 · YZ MÜLAKATÇI -->
+<section class="slide">
+  <div class="kicker">Veri toplama · Sohbet tabanlı anketler</div>
+  <h2>Sohbet tabanlı anketler: yapay zekâ mülakatçı olarak</h2>
+  <div class="cols c2">
+    <div class="col card step"><span class="label">Kanıt</span>
+      <p class="small"><b>Xiao vd. (2020):</b> Sohbet botuyla yapılan ankette açık uçlu yanıtlar klasik formdakilerden <b>daha bilgilendirici ve daha net</b> çıktı.</p>
+      <p class="small" style="margin-top:14px"><b>Geiecke &amp; Jaravel (2024):</b> Yapay zekâ, açık kaynak bir platformla binlerce kişiyle mülakat yapabiliyor. Uzmanlar mülakatların kalitesini yüksek buldu.</p></div>
+    <div class="col card step"><span class="label red">Dikkat</span>
+      <ul class="plain">
+        <li class="small"><b class="red">Görüşmeci etkisi:</b> Modelin tonu ve takip soruları yanıtı etkiler.</li>
+        <li class="small"><b>Mod etkisi:</b> Sonuçları klasik anketle doğrudan karşılaştıramayabilirsiniz.</li>
+        <li class="small"><b>Onam:</b> Katılımcı bir makineyle konuştuğunu bilmeli. Verisi nereye gidiyor?</li>
+      </ul></div>
+  </div>
+  <div class="foot">Xiao, Zhou, Liao vd. (2020). Tell me about yourself. <em>ACM Transactions on Computer-Human Interaction</em> 27(3) · Geiecke &amp; Jaravel (2024). Conversations at scale: Robust AI-led interviews with a simple open-source platform. LSE çalışma makalesi.</div>
+  <aside class="notes">
+    <p>Yapay zekâ mülakatçı olarak. Xiao ve arkadaşlarının 2020'deki çalışması, büyük dil modelleri patlamasından önce yapılmış olsa da çok öğretici. Bir sohbet botuyla yürütülen ankette, katılımcıların açık uçlu sorulara verdiği yanıtlar, klasik çevrimiçi forma göre daha bilgilendirici, daha ilgili, daha özgül ve daha açıktı. Çünkü bot takip soruları sorabiliyordu.</p>
+    <p>LSE'den Geiecke ve Jaravel daha da ileri gitti: Dil modeliyle yürütülen yarı yapılandırılmış mülakatları binlerce kişiyle yapmayı mümkün kılan açık kaynak bir platform geliştirdiler. Nitel araştırmanın derinliğini nicel araştırmanın ölçeğiyle birleştirme vaadi var.</p>
+    <p>Ama sağ taraftaki uyarılar önemli. Bir: Anket metodolojisinin en eski bulgularından biri görüşmeci etkisidir; görüşmecinin cinsiyeti, aksanı, tonu yanıtları değiştirir. Yapay zekâ mülakatçısı bunu ortadan kaldırmaz, yeni bir görüşmeci etkisi yaratır. İki: Mod etkisi. Sohbet tabanlı bir anketin sonucunu, yüz yüze yapılmış bir anketin sonucuyla doğrudan karşılaştıramayabilirsiniz. Üç: Onam. Katılımcı bir makineyle konuştuğunu bilmeli ve verisinin nereye gittiğini bilmeli.</p>
+  </aside>
+</section>
+
+<!-- 10 · SAHTE YANITLAYICI -->
+<section class="slide">
+  <div class="kicker">Veri toplama · Yeni tehdit</div>
+  <h2>Çevrimiçi anketlerde dil modeliyle doldurulan yanıtlar</h2>
+  <div class="cols c3" style="margin-top:50px">
+    <div class="col step"><div class="bigstat">%33–46</div><p style="margin-top:18px">Çevrimiçi bir platformda özetleme görevini yapanların tahminen bu kadarı işi <b class="red">dil modeline yaptırdı.</b></p><p class="small muted" style="margin-top:10px">Veselovsky, Ribeiro &amp; West (2023)</p></div>
+    <div class="col step"><div class="bigstat">≈ tümü</div><p style="margin-top:18px">Westwood'un yapay zekâ yanıtlayıcısı dikkat kontrollerinin <b class="red">neredeyse hepsini geçti.</b> İnsan gibi yazım hatası da yapıyor.</p><p class="small muted" style="margin-top:10px">Westwood (2025), <i>PNAS</i></p></div>
+    <div class="col step"><div class="label" style="margin-bottom:18px">Savunma hatları</div>
+      <ul class="plain"><li class="small">Olasılıklı, doğrulanmış paneller</li><li class="small">Paradata: süre, yazma ritmi, kopyala-yapıştır</li><li class="small">Telefon ya da yüz yüze alt örneklemle karşılaştırma</li></ul></div>
+  </div>
+  <div class="foot">Veselovsky, Ribeiro &amp; West (2023). Artificial artificial artificial intelligence. arXiv:2306.07899 · Westwood, S. J. (2025). The potential existential threat of large language models to online survey research. <em>PNAS</em>.</div>
+  <aside class="notes">
+    <p>Şimdi tersine bakalım: Yapay zekâ yanıtlayıcı olduğunda. Bu, bence çevrimiçi anket araştırması için şu an en ciddi tehdit.</p>
+    <p>EPFL'den Veselovsky ve arkadaşları, Amazon Mechanical Turk'te bir metin özetleme görevi verdiler ve çalışanların yüzde 33 ile 46'sının bu görevi yaparken dil modeli kullandığını tahmin ettiler. Yani "insan verisi" diye topladığımız şeyin önemli bir kısmı aslında model çıktısı olabilir.</p>
+    <p>Dartmouth'tan Sean Westwood ise 2025'te PNAS'ta daha da çarpıcı bir şey gösterdi: Bir anketi baştan sona dolduran bir yapay zekâ yanıtlayıcı geliştirdi. Bu ajan, araştırmacıların kullandığı standart dikkat kontrollerinin neredeyse tamamını geçti; insan gibi yazım hataları yaptı, tutarlı bir demografik kişilik sürdürdü. Westwood bunun çevrimiçi anket araştırması için varoluşsal bir tehdit olabileceğini söylüyor.</p>
+    <p>Ne yapabiliriz? Bir: Kimliği doğrulanmış, olasılıklı örneklemle kurulmuş paneller kullanmak. Açık çevrimiçi bağlantılar ve ucuz paneller en kırılgan olanlar. İki: Paradata, yani yanıt süresi, yazma ritmi, kopyala-yapıştır davranışı gibi ek verileri toplamak. Üç: Bir alt örneklemi telefonla ya da yüz yüze yapıp çevrimiçi sonuçlarla karşılaştırmak. Türkiye'de çevrimiçi panellerin hızla yaygınlaştığını düşünürsek, bu konu yakında bizim de gündemimizde olacak.</p>
+  </aside>
+</section>
+
+<!-- 11 · BÖLÜM III -->
+<section class="slide section-slide">
+  <div class="big">III</div>
+  <h2>Analiz: açık uçlu yanıtlar</h2>
+  <p>Kodlama ve doğrulama</p>
+  <aside class="notes"><p>Üçüncü bölüm: analiz. Bence dil modellerinin kamuoyu araştırmasına en büyük ve en az tartışmalı katkısı burada.</p></aside>
+</section>
+
+<!-- 12 · AÇIK UÇLU KODLAMA -->
+<section class="slide">
+  <div class="kicker">Analiz · Kanıt</div>
+  <h2>Açık uçlu yanıtların kodlanması: kanıtlar</h2>
+  <div class="cols c3 ruled">
+    <div class="col step"><span class="label">Umut verici</span><p class="small"><b>Mellon vd. (2024):</b> İngiliz Seçim Araştırması'nda “en önemli sorun” yanıtlarını büyük modeller <b>neredeyse insan kadar doğru</b> kodladı.</p></div>
+    <div class="col step"><span class="label">Koşullu</span><p class="small"><b>Heseltine &amp; Clemm von Hohenberg (2024):</b> GPT-4 dört ülkede tweet ve haberleri uzmanlara yakın kodladı. Ama görev zorlaştıkça başarı <b>düşüyor.</b> En iyisi: insanın anlaşmazlıkları çözdüğü <b>karma</b> yöntem.</p></div>
+    <div class="col step"><span class="label red">Uyarı</span><p class="small"><b>Baumann vd. (2025):</b> 37 görev, 18 model. Model ve istem seçimine göre en iyi modellerde bile hipotezlerin <b class="red">yaklaşık üçte birinde yanlış sonuç.</b> Adı: “LLM hacking”.</p></div>
+  </div>
+  <p class="lede step" style="margin-top:44px"><b>Ders:</b> Model bir kodlayıcıdır, ölçüm aracı değil. Her yeni görevde ve her yeni dilde <b class="red">yeniden doğrulayın.</b></p>
+  <div class="foot">Mellon vd. (2024), <em>Research &amp; Politics</em> 11(1) · Heseltine &amp; Clemm von Hohenberg (2024), <em>Research &amp; Politics</em> 11(1) · Baumann vd. (2025), arXiv:2509.08825 · İlk uyarılar: Pangakis vd. (2023); Reiss (2023).</div>
+  <aside class="notes">
+    <p>Hemen her kamuoyu araştırmasında sorulan klasik bir soru var: "Sizce ülkenin en önemli sorunu nedir?" Açık uçlu sorulduğunda binlerce farklı yanıt gelir ve bunları kategorilere ayırmak, yani kodlamak, çok emek ister.</p>
+    <p>Mellon ve arkadaşları tam olarak bu soruyu, İngiliz Seçim Araştırması'nın yanıtlarıyla test etti. Büyük modeller insan kodlayıcılara yakın bir doğruluğa ulaştı. Bu, çok büyük bir maliyet ve zaman tasarrufu demek.</p>
+    <p>Heseltine ve Clemm von Hohenberg GPT-4'ü ABD, Şili, Almanya ve İtalya'dan tweet ve haberlerle sınadı. Uzman kodlayıcılara oldukça yakın sonuç aldılar, ama görev zorlaştıkça, mesela ideoloji kodlamasında, başarı düştü. En iyi sonucu, modelin birkaç kez çalıştırılıp anlaştığı yerleri kabul eden, anlaşamadığı yerleri bir insanın çözdüğü karma yöntem verdi.</p>
+    <p>Asıl uyarı 2025'ten: Baumann ve arkadaşları 21 yayımlanmış çalışmadaki 37 kodlama görevini 18 modelle yeniden yaptılar. En güçlü modellerde bile hipotezlerin yaklaşık üçte birinde yanlış sonuca varıldı, küçük modellerde yarıya yakın. Model ve istem seçimi sonucu değiştirebiliyor; buna "LLM hacking" diyorlar. 2023'teki ilk uyarılar, Pangakis ve Reiss'in çalışmaları, aynı şeyi küçük ölçekte söylüyordu. Modeller gelişti ama sorun ortadan kalkmadı.</p>
+    <p>Benim buradan çıkardığım sonuç: Model bir kodlayıcıdır, bir ölçüm aracı değil. Tıpkı yeni işe aldığınız bir asistan kodlayıcıyı test ettiğiniz gibi, modeli de her yeni görevde ve her yeni dilde test etmeniz gerekir. Şimdi bunu iki etkileşimli örnekle göstereyim.</p>
+  </aside>
+</section>
+
+<!-- İNCE AYAR MI, İSTEM Mİ? -->
+<section class="slide">
+  <div class="kicker">Analiz · Hangi model?</div>
+  <h2>Açık uçlu yanıtlar: ince ayar mı, istem mi?</h2>
+  <table class="t" style="margin-top:30px">
+    <tr><th style="width:26%"></th><th style="width:37%">İnce ayarlı küçük model (BERT)</th><th>Büyük dil modeline istem</th></tr>
+    <tr class="step"><td>Etiketli veri</td><td>Gerekli: birkaç yüz ile birkaç bin yanıt</td><td>Gerekmez <span class="muted">(doğrulama için yine gerekir)</span></td></tr>
+    <tr class="step"><td>Başarı</td><td>Özel ve standart dışı görevlerde <b>genellikle daha iyi</b></td><td>Genel görevlerde iyi; göreve göre çok değişir</td></tr>
+    <tr class="step"><td>Maliyet</td><td>Eğitim bir kez; sonra çok ucuz</td><td>Her yanıt için ücret ya da güçlü donanım</td></tr>
+    <tr class="step"><td>Tekrarlanabilirlik</td><td><b>Model dosyası sizde</b>, değişmez</td><td>Ticari model <b class="red">haber vermeden değişebilir</b></td></tr>
+    <tr class="step"><td>Veri gizliliği</td><td>Kurum içinde çalışır</td><td>Yerel model değilse veri dışarı çıkar</td></tr>
+  </table>
+  <p class="small step" style="margin-top:28px"><b>Pratik öneri:</b> Önce dil modeliyle hızlıca etiketleyin ve kod kitabını netleştirin. Sonra elle düzeltilmiş etiketlerle küçük bir model eğitin.</p>
+  <div class="foot">Bucher &amp; Martini (2024). Fine-tuned “small” LLMs (still) significantly outperform zero-shot generative AI models in text classification. arXiv:2406.08660 · Ziems vd. (2024), <em>Computational Linguistics</em> 50(1).</div>
+  <aside class="notes">
+    <p>Açık uçlu yanıtları kodlarken iki yol var. Birincisi büyük bir dil modeline istem yazmak. İkincisi BERT gibi küçük bir modeli kendi etiketli verinizle ince ayarlamak.</p>
+    <p>Bucher ve Martini 2024'te bunu birkaç görevde karşılaştırdı: İnce ayarlı küçük modeller, özellikle özel ve standart dışı görevlerde, istemle çalışan büyük modellerden genellikle daha iyi sonuç verdi. Ziems ve arkadaşları da benzer bir tablo çiziyor: Büyük modeller iyi birer yardımcı etiketleyici ama sınıflandırmada ince ayarlı modelleri her zaman geçemiyor.</p>
+    <p>Kamuoyu araştırması için önemli farklar tekrarlanabilirlik ve gizlilik. İnce ayarladığınız model dosyası sizde kalıyor ve değişmiyor. Ticari bir model ise haber vermeden değişebiliyor.</p>
+    <p>Pratik önerim ikisini birleştirmek: Önce büyük modelle hızlıca etiketleyin ve kod kitabınızı netleştirin. Sonra bu etiketleri elle düzeltip küçük bir modeli eğitin. Bir sonraki slaytta kendi çalışmamda bunun nasıl işlediğini göreceğiz.</p>
+  </aside>
+</section>
+
+<!-- KENDİ ÇALIŞMAM · BERT -->
+<section class="slide">
+  <div class="kicker">Kendi çalışmamdan · İnce ayarlı BERT</div>
+  <h2>Türk haber medyasında dil modeliyle yeniden yazılmış haberler</h2>
+  <div class="cols" style="grid-template-columns:1fr 1.15fr;gap:80px;margin-top:40px;align-items:end">
+    <div>
+      <ul class="plain">
+        <li class="small step"><b>Eğitim verisi:</b> 2021'den (ChatGPT öncesi) üç gazeteden insan yazımı haberler + aynı haberlerin ChatGPT ile yeniden yazılmış hâlleri. Toplam <b>3.600</b> haber.</li>
+        <li class="small step"><b>Model:</b> Türkçe BERT (<span class="mono" style="font-size:18px">dbmdz/bert-base-turkish-cased</span>), ince ayar. Test setinde F1 = <b>0,97</b>.</li>
+        <li class="small step"><b>Uygulama:</b> 2023–2026 arasından 3.600 yeni haber. Ortalama <b class="red">%2,5</b>'i dil modeliyle yeniden yazılmış ya da düzeltilmiş görünüyor.</li>
+        <li class="small step"><b class="red">Dikkat!</b> Yeni haberlerde gerçek etiket yok. Yani bu oran bir <b>tahmin</b>; insan etiketleriyle doğrulanması gerekiyor.</li>
+      </ul>
+    </div>
+    <div class="step">
+      <div class="label" style="margin-bottom:22px">Dil modeliyle yeniden yazıldığı tahmin edilen haber oranı (%) · üç gazetenin ortalaması</div>
+      <div class="bars" style="height:330px">
+        <div class="b hi"><div class="v">2,9</div><div class="bar" style="height:86%"></div></div>
+        <div class="b"><div class="v">2,5</div><div class="bar" style="height:75%"></div></div>
+        <div class="b"><div class="v">2,0</div><div class="bar" style="height:61%"></div></div>
+        <div class="b part"><div class="v">2,5<small>yalnızca Ocak</small></div><div class="bar" style="height:74%"></div></div>
+      </div>
+      <div class="bars-x"><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+    </div>
+  </div>
+  <div class="foot">Özdemir, O. (2026). From perceptions to evidence: Detecting AI-generated content in Turkish news media with a fine-tuned BERT classifier. Hakem değerlendirmesinde · Oranlar makaledeki Tablo 5'ten, üç gazetenin yıllık ortalaması.</div>
+  <aside class="notes">
+    <p>Burada kendi çalışmamdan bir örnek vereyim, çünkü büyük dil modeli dışındaki bir yaklaşımın nasıl iş gördüğünü güzel gösteriyor. Soru şu: Türk haber sitelerinde dil modeliyle yeniden yazılmış haber ne kadar?</p>
+    <p>Bunun için büyük bir sohbet modeline "bu haberi yapay zekâ mı yazdı" diye sormadım. Onun yerine çok daha küçük, Türkçe için eğitilmiş bir BERT modelini kendi verimle ince ayarladım. Eğitim için 2021'den, yani ChatGPT öncesinden haberler topladım; bunlar insan yazımı. Aynı haberleri ChatGPT'ye gazetenin üslubuyla yeniden yazdırdım; bunlar da yapay zekâ sınıfı. Model test setinde yüzde 97 civarında F1 aldı.</p>
+    <p>Sonra modeli 2023-2026 arasındaki yeni haberlere uyguladım. Ortalama yüzde 2,5 civarında haber dil modeliyle yeniden yazılmış görünüyor. En yüksek oran 2023'te. 2026 çubuğu taralı, çünkü sadece Ocak ayını kapsıyor.</p>
+    <p>Ama dikkat: Yeni haberlerde gerçek etiket yok. Yani bu oran bir tahmin. Bugün sürekli söylediğimiz şeyi kendi çalışmama da uyguluyorum: İnsan etiketleriyle doğrulamadan bu sayıyı kesin bir ölçüm gibi sunmamak gerekiyor.</p>
+  </aside>
+</section>
+
+<!-- 13 · KODLAMA DEMOSU (etkileşimli) -->
+<section class="slide">
+  <div class="kicker">Etkileşimli · Kurgusal örnek yanıtlar</div>
+  <h2>Örnek: model kodları ile insan kodlarının karşılaştırılması</h2>
+  <div style="display:flex;gap:12px;margin-top:26px;align-items:center">
+    <button class="btn" id="dM">1 · Modelle kodla</button>
+    <button class="btn" id="dH">2 · İnsan kodlarıyla karşılaştır</button>
+    <span class="mono muted" id="dScore" style="margin-left:20px;font-size:18px"></span>
+  </div>
+  <table class="t demo" id="demo" style="margin-top:22px">
+    <tr><th style="width:58%">Yanıt: “Sizce Türkiye'nin bugün en önemli sorunu nedir?”</th><th>Model</th><th>İnsan</th></tr>
+    <tr><td>Hayat pahalılığı, maaş yetmiyor, kira uçtu.</td><td class="code hide">Ekonomi</td><td class="hum hide">Ekonomi</td></tr>
+    <tr><td>Gençler için iş yok, herkes yurt dışına gitmek istiyor.</td><td class="code hide">İşsizlik</td><td class="hum hide">İşsizlik</td></tr>
+    <tr><td>Deprem. İstanbul hâlâ hazır değil.</td><td class="code hide">Afet</td><td class="hum hide">Afet</td></tr>
+    <tr class="x"><td>Adalet.</td><td class="code hide">Belirsiz</td><td class="hum hide">Hukuk</td></tr>
+    <tr><td>Eğitim sistemi her yıl değişiyor, çocuklar deney tahtası.</td><td class="code hide">Eğitim</td><td class="hum hide">Eğitim</td></tr>
+    <tr class="x"><td>Valla her şey çok güzel, hiçbir sorunumuz yok(!)</td><td class="code hide">Sorun yok</td><td class="hum hide">Memnuniyetsizlik</td></tr>
+  </table>
+  <div class="foot">Yanıtlar öğretim amaçlı kurgusaldır; gerçek bir araştırmadan alınmamıştır.</div>
+  <aside class="notes">
+    <p>Burada kurgusal altı yanıt var; gerçek bir araştırmadan değil, öğretim amaçlı yazdım. Soru: "Sizce Türkiye'nin bugün en önemli sorunu nedir?"</p>
+    <p>Önce "Modelle kodla" diyorum: Model her yanıta bir kategori veriyor. Çoğu gayet makul. Hayat pahalılığı ekonomi, deprem afet, eğitim eğitim.</p>
+    <p>Sonra "İnsan kodlarıyla karşılaştır" diyorum ve iki satır kırmızıya dönüyor. Birincisi tek kelimelik "Adalet." yanıtı. Model bağlam olmadığı için "belirsiz" diyor; Türkiye bağlamını bilen bir insan kodlayıcı bunu hukuk ve yargı kategorisine koyuyor. İkincisi ironi: "Valla her şey çok güzel, hiçbir sorunumuz yok" ve sonunda bir ünlem. Model bunu düz okuyup "sorun yok" diyor; insan kodlayıcı ironiyi fark edip "genel memnuniyetsizlik" diyor.</p>
+    <p>Bu iki hata türü tesadüfi değil. Kısa yanıtlar, ironi, yerel göndermeler ve lehçe farkları modellerin sistematik olarak zorlandığı yerler. Ve bu hatalar rastgele dağılmıyor: Belirli gruplarda, belirli konularda yoğunlaşabiliyor. O yüzden doğrulama yaparken sadece genel doğruluğa değil, hataların nerede yoğunlaştığına da bakmak gerekiyor.</p>
+  </aside>
+</section>
+
+<!-- 14 · DOĞRULAMA HESAPLAYICI (etkileşimli) -->
+<section class="slide">
+  <div class="kicker">Etkileşimli · Doğrulama</div>
+  <h2>Doğrulama örnekleminin büyüklüğü</h2>
+  <div class="cols c2" style="margin-top:40px;gap:90px">
+    <div>
+      <div class="ctl"><div class="label">Elle kodlanan rastgele örneklem (n) <span id="nV">300</span></div>
+        <input type="range" id="nR" min="50" max="1000" step="10" value="300"></div>
+      <div class="ctl" style="margin-top:28px"><div class="label">Gözlenen model–insan uyumu <span id="pV">%88</span></div>
+        <input type="range" id="pR" min="60" max="99" step="1" value="88"></div>
+      <div class="ci" id="ci"><div class="band"></div><div class="pt"></div></div>
+      <p class="small muted" style="margin-top:56px">%95 güven aralığı, normal yaklaşımla: p ± 1,96 · √(p(1−p)/n)</p>
+    </div>
+    <div>
+      <div class="label">Gerçek doğruluk büyük olasılıkla bu aralıkta</div>
+      <div class="bigstat" id="ciText" style="font-size:96px;margin-top:20px">%84 – %92</div>
+      <p style="margin-top:26px" id="ciMsg"></p>
+      <p class="small" style="margin-top:22px">İki insan kodlayıcının uyumuna da bakın. Krippendorff α <b>0,80 ve üstü</b> güvenilir. 0,67–0,80 arası sadece temkinli sonuçlar için.</p>
+    </div>
+  </div>
+  <div class="foot">Krippendorff (2004). <em>Content Analysis: An Introduction to Its Methodology</em> (2. baskı). Sage.</div>
+  <aside class="notes">
+    <p>En sık aldığım soru şu: "Modelin doğruluğunu test etmek için kaç yanıtı elle kodlamam gerekiyor?" Bu etkileşimli hesaplayıcı bunun için.</p>
+    <p>Diyelim ki rastgele 300 yanıtı elle kodladınız ve modelin yüzde 88'inde insanla aynı etiketi verdiğini gördünüz. Gerçek doğruluk büyük olasılıkla yüzde 84 ile 92 arasında. Kaydırıcıyı 100'e çektiğimde aralık genişliyor: yüzde 82'den 94'e. Bin yanıta çıktığımda daralıyor.</p>
+    <p>Bu basit bir binom güven aralığı; istatistik giriş dersinde öğrettiğimiz formül. Ama pratikte çok önemli bir mesajı var: 50 yanıtla yapılan bir "doğrulama", modelin yüzde 80 mi yüzde 95 mi başarılı olduğunu ayırt etmenize yetmiyor.</p>
+    <p>Bir de şunu ekleyeyim: Model–insan uyumu, ancak insanlar kendi aralarında anlaşıyorsa anlamlıdır. Krippendorff'un alfa katsayısı için yaygın eşik 0,80. İki insan kodlayıcı bile 0,67'nin altında anlaşıyorsa sorun modelde değil, kod kitabınızdadır. Önce kod kitabını düzeltin.</p>
+    <p>Pratik önerim: En az 200–300 yanıt, iki bağımsız insan kodlayıcı, ve alt gruplara göre ayrı ayrı doğruluk.</p>
+  </aside>
+</section>
+
+<!-- 15 · BÖLÜM IV -->
+<section class="slide section-slide">
+  <div class="big">IV</div>
+  <h2>Sentetik örneklemler</h2>
+  <p>Dil modeli yanıtları insan yanıtlarının yerine geçebilir mi?</p>
+  <aside class="notes"><p>Dördüncü bölüm, en tartışmalı kısım: Sentetik örneklemler. Yani anketi hiç insana sormadan, dil modeline "şu özelliklerde bir seçmen olsan ne derdin" diye sorarak yapmak.</p></aside>
+</section>
+
+<!-- 16 · ARGYLE -->
+<section class="slide">
+  <div class="kicker">Fikir · Algoritmik sadakat</div>
+  <h2>Sentetik örneklem ve “algoritmik sadakat”</h2>
+  <div class="cols c64">
+    <div class="col">
+      <p class="lede" style="margin-top:0">Modele gerçek katılımcıların yaşı, cinsiyeti, ideolojisi, eğitimi ve bölgesi verilir. Model bu kişilermiş gibi yanıt verir.</p>
+      <p style="margin-top:26px">Argyle vd. (2023) bunu ABD Ulusal Seçim Araştırması (ANES) ile denedi. Bu “silikon örneklem” grupların oy tercihlerini <b>büyük ölçüde</b> tutturdu. Yazarlar buna <b>algoritmik sadakat</b> dedi.</p>
+    </div>
+    <div class="col">
+      <div class="card"><span class="label">Örnek arka plan istemi</span>
+<pre class="code" style="margin-top:12px;white-space:pre-wrap;font-size:16px">Ben 45 yaşında, lise mezunu, Konya'da
+yaşayan bir kadınım. Kendimi muhafazakâr
+olarak tanımlıyorum. Bir sonraki seçimde
+oyumu ... </pre></div>
+      <div style="margin-top:22px"><figure class="paper"><img src="assets/makaleler/argyle2023.png" alt="Argyle vd. (2023), Political Analysis makalesinin ekran görüntüsü"><figcaption>Argyle vd. (2023), Political Analysis · <a href="https://arxiv.org/abs/2209.06899" target="_blank" rel="noopener">https://arxiv.org/abs/2209.06899</a></figcaption></figure></div>
+      <p class="muted" style="margin-top:12px;font-size:16px">Ayrıca: Horton (2023), “Homo silicus”; Aher, Arriaga &amp; Kalai (2023).</p>
+    </div>
+  </div>
+  <div class="foot">Argyle, Busby, Fulda, Gubler, Rytting &amp; Wingate (2023). Out of one, many: Using language models to simulate human samples. <em>Political Analysis</em> 31(3), 337–351.</div>
+  <aside class="notes">
+    <p>Bu alandaki öncü çalışma Brigham Young Üniversitesi'nden Argyle ve arkadaşlarının 2023'te Political Analysis'te yayımlanan "Out of One, Many" makalesi. Türkçeye "Birden, çok" diye çevirebiliriz.</p>
+    <p>Fikir şu: Modele gerçek anket katılımcılarının demografik özelliklerini birinci tekil şahısla bir arka plan hikâyesi olarak veriyorsunuz. Ekranda bir Türkiye örneği yazdım: "Ben 45 yaşında, lise mezunu, Konya'da yaşayan bir kadınım, kendimi muhafazakâr olarak tanımlıyorum. Bir sonraki seçimde oyumu..." ve modelin cümleyi tamamlamasını istiyorsunuz.</p>
+    <p>Argyle ve arkadaşları bunu ABD Ulusal Seçim Araştırması verisiyle yaptılar ve silikon örneklemin farklı alt grupların oy tercihi örüntülerini şaşırtıcı ölçüde yeniden ürettiğini gördüler. Bunu "algoritmik sadakat" olarak adlandırdılar: Model, belirli insan gruplarının düşünce ve tutum örüntülerini ne ölçüde yansıtabiliyor?</p>
+    <p>Ekonomide Horton "Homo silicus" kavramıyla, psikolojide Aher ve arkadaşları klasik deneyleri modelle yeniden üreterek benzer sorular sordular. Ve doğal olarak çok heyecan yarattı: Anketler pahalı, yavaş ve yanıt oranları düşüyor. Ya bu iş insansız yapılabilirse?</p>
+  </aside>
+</section>
+
+<!-- 17 · ELEŞTİRİLER -->
+<section class="slide">
+  <div class="kicker">Eleştiri</div>
+  <h2>Eleştiriler: ortalamalar ve dağılımlar</h2>
+  <table class="t">
+    <tr><th style="width:30%">Çalışma</th><th>Bulgu</th></tr>
+    <tr class="step"><td>Bisbee vd. (2024), <i>Political Analysis</i></td><td>Ortalamalar insanlara yakın. Ama yanıtlar <b class="red">birbirine çok benziyor</b> (varyans düşük). Regresyon sonuçları farklı. Aynı istem birkaç ay sonra başka sonuç veriyor.</td></tr>
+    <tr class="step"><td>Anthis vd. (2025), <i>ICML</i></td><td>Daha iyimser bir görüş: Simülasyon <b>pilot ve keşif</b> için umut verici. Ama beş sorun çözülmeden olmaz: çeşitlilik, yanlılık, dalkavukluk, yabancılık, genelleme.</td></tr>
+    <tr class="step"><td>Dominguez-Olmedo, Hardt &amp; Mendler-Dünner (2024), <i>NeurIPS</i></td><td>Yanıtlar seçeneklerin sırasına ve etiketine bağlı. Bu etki düzeltilince yanıtlar <b class="red">rastgeleye yaklaşıyor.</b></td></tr>
+    <tr class="step"><td>Wang, Morgenstern &amp; Dickerson (2025), <i>Nature Machine Intelligence</i></td><td>Modeller kimlik gruplarını yanlış yansıtıyor ve <b class="red">düzleştiriyor.</b> Grup içindeki farklılıkları siliyor.</td></tr>
+  </table>
+  <aside class="notes">
+    <p>Ama heyecanı hızla eleştiriler izledi. Dört önemli çalışma; en güncel test bir sonraki slaytta.</p>
+    <p>Bisbee ve arkadaşları, yine Political Analysis'te, ChatGPT'ye ANES'teki duygu termometresi sorularını farklı kişilikler olarak yanıtlattılar. Ortalamalar gerçek insanlara oldukça yakındı. Ama varyans çok düşüktü; yani model herkesi birbirine benzetiyordu. Değişkenler arasındaki ilişkiler, yani regresyon katsayıları, gerçek veridekinden farklıydı. Sonuçlar istemin ifadesindeki küçük değişikliklere duyarlıydı. Ve en çarpıcısı: Aynı istem birkaç ay arayla farklı sonuçlar verdi. Bilimsel bir ölçüm aracından beklediğimiz şey bunun tam tersi.</p>
+    <p>Anthis ve arkadaşları 2025'te daha iyimser bir pozisyon yazısı yayımladı: Simülasyonlar pilot çalışma ve keşif için şimdiden kullanılabilir. Ama aynı yazı beş sorunu da sayıyor: çeşitlilik, yanlılık, modelin size hak verme eğilimi, insan gibi düşünmemesi ve genelleme. Dominguez-Olmedo ve arkadaşları ise daha temel bir şey buldu: Modelin yanıtları büyük ölçüde seçeneklerin sırası ve etiketlenmesi gibi biçimsel özelliklere bağlı. Bu yanlılıklar düzeltildiğinde yanıtlar rastgele dağılıma yaklaşıyor.</p>
+    <p>Son olarak Wang ve arkadaşlarının 2025'te Nature Machine Intelligence'ta yayımlanan çalışması: Modeller kimlik gruplarını yanlış temsil ediyor ve düzleştiriyor. Yani "bir Kürt seçmen", "bir Alevi seçmen", "bir genç kadın" dediğinizde, model o grubun içindeki çeşitliliği silip tek bir kalıp yargı üretiyor. Şimdi bu "düzleşme"nin neye benzediğini görsel olarak göstereyim.</p>
+  </aside>
+</section>
+
+<!-- 17a · PEW 2026 -->
+<section class="slide">
+  <div class="kicker">En güncel test · Eylül 2026</div>
+  <h2>Pew 2026: Yapay zekâ ankete katılabilir mi? <em>Pek değil.</em></h2>
+  <p class="lede" style="margin-top:20px">Pew, panelindeki <b>6.700 gerçek katılımcının</b> her biri için bir “dijital ikiz” kurdu ve üç anket dalgasını bu ikizlere yeniden yanıtlattı. Model: <b>Claude Opus 4.6</b>; karşılaştırma için <b>GPT-5.1</b>.</p>
+  <div class="cols c3" style="margin-top:40px">
+    <div class="col step"><div class="bigstat">12 puan</div><p style="margin-top:14px">Yaklaşık <b>300 soruda</b> sentetik ve gerçek sonuçlar arasındaki <b class="red">ortalama fark.</b></p></div>
+    <div class="col step"><div class="bigstat">%28</div><p style="margin-top:14px">Soruların yaklaşık bu kadarında fark <b>15 puanı aştı.</b> Bazı yanıtlarda 30–40 puan.</p></div>
+    <div class="col step"><span class="label red">Desen</span><p class="small" style="margin-top:10px">Yaygın bir grup görüşünü <b class="red">herkesin görüşü</b> gibi sundu. Hatalar Cumhuriyetçilerde ve Siyah yetişkinlerde daha büyük. GPT-5.1 görüşleri uçlaştırdı, Opus 4.6 ılımlılaştırdı.</p></div>
+  </div>
+  <p class="lede step" style="margin-top:38px"><b>Bu makaleden ders:</b> En yeni modellerle ve kişi başına zengin bilgiyle bile sentetik anket <b class="red">kamuoyunu ölçmüyor.</b> Model büyüdü, sorun aynı kaldı.</p>
+  <div class="foot">Chapekis, Lau, Bestvater, Shah, Mercer &amp; Smith (2026). <em>Can AI Stand In for Human Survey-Takers? Not Really.</em> Pew Research Center, 30 Eylül 2026.</div>
+  <aside class="notes">
+    <p>Bu tartışmanın en güncel ve bence en önemli halkası Pew'in Eylül 2026'da yayımladığı çalışma. Pew, kendi panelindeki yaklaşık 6.700 gerçek katılımcının her biri için bir "dijital ikiz" kurdu. Yani sadece yaş ve cinsiyet değil, kişinin daha önceki anketlerdeki yanıtları da modele verildi. Sonra üç gerçek anket dalgasını bu ikizlere yeniden yanıtlattılar. Kullandıkları model Anthropic'in Claude Opus 4.6'sı; karşılaştırma için OpenAI'ın GPT-5.1'i de denendi. Yani 2023'ün ChatGPT'si değil, bugünün en güçlü modelleri.</p>
+    <p>Sonuç: Yaklaşık 300 soruda sentetik ve gerçek sonuçlar arasında ortalama 12 puan fark var. Soruların yaklaşık yüzde 28'inde fark 15 puanı aşıyor. Bazı yanıtlarda 30, 40 puan.</p>
+    <p>Hatanın deseni de tanıdık: Model, bir grupta yaygın olan bir görüşü o grubun neredeyse tamamının görüşü gibi sunuyor. Bu, az önce konuştuğumuz düzleşmenin ta kendisi. İki model de farklı yönde hata yapıyor: GPT görüşleri uçlaştırıyor, Opus ılımlılaştırıyor. Yani model değiştirince sonuç da değişiyor.</p>
+    <p>Mesaj net: Modeller 2023'ten bu yana çok gelişti. Ama sentetik anket hâlâ kamuoyunu ölçmüyor.</p>
+  </aside>
+</section>
+
+<!-- 17b · PARK VD. -->
+<section class="slide">
+  <div class="kicker">Güncel kanıt · Daha zengin bilgiyle simülasyon</div>
+  <h2>Demografik istem yerine kişinin kendi anlatımı</h2>
+  <div class="cols c2" style="margin-top:34px;gap:64px">
+    <div>
+      <p class="small">Park vd. <b>1.052</b> ABD'li yetişkinle iki saatlik mülakat yaptı. Her kişi için farklı bilgilerle bir simülasyon kurdu ve kişinin gerçek yanıtlarıyla karşılaştırdı.</p>
+      <table class="t" style="margin-top:22px">
+        <tr><th>Simülasyonun dayandığı bilgi</th><th style="width:28%">GSS doğruluğu</th></tr>
+        <tr class="step"><td>Yalnızca demografik özellikler</td><td class="mono">%60,4</td></tr>
+        <tr class="step"><td>Anket yanıtları</td><td class="mono">%69,3</td></tr>
+        <tr class="step"><td>Mülakat</td><td class="mono">%69,4</td></tr>
+        <tr class="step"><td>Mülakat + anket</td><td class="mono">%72,8</td></tr>
+        <tr class="step"><td>Kıyas: kişinin iki hafta sonra kendi yanıtını tekrarlaması</td><td class="mono">%79,5</td></tr>
+      </table>
+    </div>
+    <div>
+      <figure class="paper"><img src="assets/makaleler/park2024.png" alt="Park vd. (2024; güncel sürüm Kasım 2026) makalesinin ekran görüntüsü"><figcaption>Park vd. (2024; güncel sürüm Kasım 2026) · <a href="https://arxiv.org/abs/2411.10109" target="_blank" rel="noopener">https://arxiv.org/abs/2411.10109</a></figcaption></figure>
+      <p class="small step" style="margin-top:24px"><b>Sonuç:</b> Sadece demografik bilgiyle kurulan “silikon seçmen” hem kişiyi hem dağılımı yanlış tahmin ediyor. Zengin veri hatayı azaltıyor ama bitirmiyor. <b class="red">Dikkat!</b> O zengin veriyi toplamak için zaten bir insanla konuşmanız gerekiyor.</p>
+    </div>
+  </div>
+  <div class="foot">Park, J. S., Zou, C. Q., vd. (2024). arXiv:2411.10109, v4 (16 Kasım 2026). GSS: General Social Survey.</div>
+  <aside class="notes">
+    <p>Eleştirilerin ardından, tartışmayı dengelemek için güncel bir çalışma göstermek istiyorum. Stanford'dan Park ve arkadaşlarının çalışması; ilk sürümü 2024'te çıktı, Kasım 2026'da kapsamlı biçimde güncellendi.</p>
+    <p>Bin elli iki ABD'li yetişkinle, yapay zekâ destekli bir sesli mülakatçıyla iki saatlik görüşmeler yapıldı. Sonra her katılımcı için farklı bilgilerle simülasyonlar kuruldu: yalnızca demografik bilgi, kişinin anket yanıtları, mülakat dökümü ya da ikisi birden. Bu simülasyonların Genel Sosyal Araştırma sorularına verdiği yanıtlar, kişinin kendi yanıtlarıyla karşılaştırıldı.</p>
+    <p>Tablo şunu söylüyor: Yalnızca demografik bilgiyle doğruluk yüzde 60 civarında. Zengin bilgi verildiğinde yüzde 73'e çıkıyor. Kıyas noktası olarak, insanların iki hafta sonra aynı soruya aynı yanıtı verme oranı yüzde 79,5. Yani insanın kendi tutarlılığına yaklaşılıyor ama ulaşılmıyor.</p>
+    <p>Bence bu çalışmadan çıkan asıl ders şu: Argyle'ın "arka plan hikâyesi" yaklaşımı, yani demografik istem, hem bireyleri hem dağılımları bozuyor. Zengin bireysel veri bunu iyileştiriyor. Ama bu zengin veri zaten bir insanla iki saat konuşarak toplanıyor. Yani sentetik örneklem anketi ortadan kaldırmıyor; olsa olsa anketle toplanan verinin üzerine kurulabiliyor.</p>
+  </aside>
+</section>
+
+<!-- 18 · VARYANS SIKIŞMASI (etkileşimli) -->
+<section class="slide">
+  <div class="kicker">Etkileşimli · Temsilî örnek</div>
+  <h2>Varyansın daralması: ortalama aynı, dağılım farklı</h2>
+  <div style="display:flex;gap:12px;margin-top:26px">
+    <button class="btn on" id="hH">İnsan örneklemi</button>
+    <button class="btn" id="hS">Silikon örneklem</button>
+  </div>
+  <div class="cols c64" style="margin-top:34px;align-items:end">
+    <div>
+      <div class="hist" id="hist"></div>
+      <div class="hx"><span>Kesinlikle<br>katılmıyorum</span><span>Katılmıyorum</span><span>Kararsızım</span><span>Katılıyorum</span><span>Kesinlikle<br>katılıyorum</span></div>
+    </div>
+    <div>
+      <div class="card"><span class="label">Ortalama</span><div class="bigstat" id="hMean" style="font-size:80px">3,10</div></div>
+      <div class="card" style="margin-top:26px"><span class="label">Standart sapma</span><div class="bigstat" id="hSd" style="font-size:80px">1,61</div></div>
+    </div>
+  </div>
+  <div class="foot">Temsilî, öğretim amaçlı dağılımlardır; gerçek veri değildir. Örüntü Bisbee vd. (2024) ve Wang vd. (2025)'in bulgularını yansıtır.</div>
+  <aside class="notes">
+    <p>Bu grafik gerçek veri değil; öğretim amaçlı, temsilî bir örnek. Ama gösterdiği örüntü Bisbee ve Wang'ın bulgularını yansıtıyor.</p>
+    <p>Siyah çubuklar kutuplaşmış bir toplumu gösteriyor: İki uçta yığılma var, ortada daha az insan var. Ortalama yaklaşık 3,1, standart sapma yaklaşık 1,6.</p>
+    <p>Şimdi "Silikon örneklem"e tıklıyorum. Kırmızı çubuklara bakın: Ortalama neredeyse aynı kaldı. Ama dağılım tamamen değişti; herkes ortaya yığıldı. Standart sapma neredeyse yarıya indi: 1,6'dan 0,9'a.</p>
+    <p>Bir manşet yazarı sadece ortalamaya bakarsa "sentetik anket gerçek anketi tuttu" der. Ama bu iki toplum birbirinden çok farklı. Biri kutuplaşmış, diğeri uzlaşmacı. Türkiye gibi kutuplaşmanın temel siyasi gerçeklik olduğu bir ülkede, kutuplaşmayı silen bir ölçüm aracı, en önemli şeyi ölçmüyor demektir.</p>
+  </aside>
+</section>
+
+<!-- 19 · TÜRKİYE BAĞLAMI -->
+<section class="slide">
+  <div class="kicker">Türkiye bağlamı</div>
+  <h2>Türkiye bağlamında dil modelleri</h2>
+  <div class="cols c3 ruled">
+    <div class="col step"><span class="label">Veri dengesizliği</span><p class="small">Eğitim verisinde Türkçe az. Olan da çoğunlukla <b>kentli, eğitimli ve internette yazan</b> kesimden.</p></div>
+    <div class="col step"><span class="label">Hassas konular</span><p class="small">Kimlik, din, Kürt meselesi gibi konularda model ya yanıt vermiyor ya da <b class="red">kalıp yargıya</b> kayıyor.</p></div>
+    <div class="col step"><span class="label">Kıyas noktası</span><p class="small">Kullanmadan önce sonucu bilinen verilerle deneyin: Dünya Değerler Araştırması, ISSP, TÜİK, yayımlanmış olasılıklı anketler.</p></div>
+  </div>
+  <p class="lede step" style="margin-top:46px"><b>Durmus vd. (2023):</b> Modele “Türkiye'den biri gibi yanıt ver” deyince yanıtlar değişiyor. Ama çoğu zaman <b class="red">kalıp yargıya doğru.</b></p>
+  <div class="foot">Durmus vd. (2023), arXiv:2306.16388 · Haerpfer vd. (2022). World Values Survey Wave 7. · Lee vd. (2024), <em>PLOS Climate</em> 3(8).</div>
+  <aside class="notes">
+    <p>Peki bunlar Türkiye için ne anlama geliyor? Üç konu.</p>
+    <p>Bir: Veri dengesizliği. Modellerin eğitim verisinde Türkçe metnin payı İngilizceye göre çok küçük. Olan Türkçe metin de ağırlıklı olarak kentli, eğitimli, çevrimiçi kesimin ürettiği metinler. Kırsaldaki, yaşlı, internette yazmayan seçmenin sesi bu veride çok zayıf.</p>
+    <p>İki: Hassas konular. Kimlik, din, Kürt meselesi gibi Türkiye siyasetinin tam merkezindeki konularda modeller ya yanıt vermekten kaçınıyor ya da kalıp yargılara kayıyor.</p>
+    <p>Üç, ve bu bir öneri: Bir modeli Türkiye için kullanmadan önce, sonucunu bildiğimiz verilerle sınayın. Dünya Değerler Araştırması'nın Türkiye verisi, ISSP, TÜİK'in yaşam memnuniyeti araştırması, yayımlanmış olasılıklı anketler. Modelin bu bilinen dağılımları ne kadar yeniden ürettiğine bakın. Lee ve arkadaşları iklim değişikliği tutumları için ABD'de tam bunu yaptılar ve modelin bazı gruplar için iyi, bazıları için kötü performans gösterdiğini buldular.</p>
+    <p>Anthropic'ten Durmus ve arkadaşlarının çalışması Türkiye'yi de içeriyor: Modelden bir ülkenin bakış açısıyla yanıt vermesini istediğinizde yanıt değişiyor, ama çoğu zaman kalıp yargıya doğru değişiyor.</p>
+  </aside>
+</section>
+
+<!-- 20 · NE ZAMAN KULLANILIR -->
+<section class="slide">
+  <div class="kicker">Pratik sonuç</div>
+  <h2>Sentetik yanıtların uygun ve uygun olmayan kullanımları</h2>
+  <div class="cols c2">
+    <div class="col card"><span class="label">Makul kullanımlar</span>
+      <ul class="plain">
+        <li class="small step">Soru taslağını ve anket akışını ön-test etmek</li>
+        <li class="small step">Hipotez üretmek, pilot çalışma tasarlamak</li>
+        <li class="small step">Güç analizi ve analiz kodunu sahte veriyle sınamak</li>
+        <li class="small step">Eksik yanıtları tamamlamak. <b>Dikkatle ve doğrulayarak</b> (Kim &amp; Lee, 2024)</li>
+      </ul></div>
+    <div class="col card"><span class="label red">Kabul edilemez kullanımlar</span>
+      <ul class="plain">
+        <li class="small step">Yayımlanan bir anket sonucunun yerine geçmek</li>
+        <li class="small step">Seçim tahmini olarak sunulmak</li>
+        <li class="small step">Azınlık ya da az temsil edilen grupları “tamamlamak”</li>
+        <li class="small step">Hiç sorulmamış yeni sorulara yanıt üretmek</li>
+      </ul></div>
+  </div>
+  <div class="foot">Bail (2024), <em>PNAS</em> 121(21) · Kim &amp; Lee (2024). AI-augmented surveys. arXiv:2305.09620 · Anthis vd. (2025), <em>ICML</em> · Sanders, Ulinich &amp; Schneier (2023), <em>Harvard Data Science Review</em> 5(4).</div>
+  <aside class="notes">
+    <p>Pratik bir sonuç çıkaralım. Sentetik yanıtlar nerede kullanılabilir, nerede kullanılamaz?</p>
+    <p>Makul kullanımlar: Soru taslağını ve anket akışını gerçek insanlara gitmeden önce test etmek. Hipotez üretmek. Analiz kodunuzu sahte veriyle sınamak. Ve dikkatle, doğrulanarak: eksik yanıtları tamamlamak. Kim ve Lee'nin çalışması, Genel Sosyal Araştırma verisiyle ince ayar yapılan bir modelin, eksik yanıtları tamamlamada oldukça iyi olduğunu ama hiç sorulmamış yeni sorulara yanıt üretmede zayıf kaldığını gösteriyor.</p>
+    <p>Kabul edilemez kullanımlar: Yayımlanan bir anket sonucunun yerine geçmek. Seçim tahmini olarak sunulmak. Ve bence en tehlikelisi: Azınlık ya da az temsil edilen grupları "tamamlamak". Elinizde yeterli Kürt, Alevi ya da genç seçmen yok diye modelle sentetik yanıt üretmek, tam da modelin en kötü olduğu yerde ona en çok güvenmek demek.</p>
+    <p>Duke'tan Chris Bail'in PNAS'taki değerlendirmesi de benzer bir sonuca varıyor: Üretken yapay zekâ sosyal bilimi geliştirebilir, ama insanları ikame ederek değil, araştırma sürecini destekleyerek.</p>
+  </aside>
+</section>
+
+<!-- 21 · SOSYAL MEDYA VE MRP -->
+<section class="slide">
+  <div class="kicker">Anketin ötesi</div>
+  <h2>Sosyal medya ve küçük alan tahmini</h2>
+  <div class="cols c2">
+    <div class="col card"><span class="label">Temsilî olmayan veriden çıkarım</span>
+      <p class="small"><b>Wang, Rothschild, Goel &amp; Gelman (2015):</b> Örneklem Xbox kullanıcılarıydı, yani hiç temsilî değildi. Yine de MRP (çok düzeyli regresyon ve post-stratifikasyon) ile ABD seçim sonucunu <b>isabetle</b> tahmin ettiler.</p>
+      <p class="small" style="margin-top:14px"><b>Ders:</b> Temsilî olmayan veri de işe yarayabilir. Yeter ki iyi bir model ve iyi nüfus bilgisi olsun.</p></div>
+    <div class="col card"><span class="label">Dil modelinin yeri</span>
+      <p class="small">Sosyal medyada tutum ve konu tespiti (Beauchamp, 2017; Törnberg, 2023). Ama metin, kimin yazdığını söylemez. <b class="red">Bot mu, kampanya hesabı mı?</b> Sessiz çoğunluk hiç yazmıyor.</p>
+      <p class="small" style="margin-top:14px">Dil modeli <b>ölçümü</b> kolaylaştırır. <b class="red">Temsil sorununu çözmez.</b> O, istatistiğin işi.</p></div>
+  </div>
+  <div class="foot">Wang vd. (2015), <em>International Journal of Forecasting</em> 31(3), 980–991 · Beauchamp (2017), <em>American Journal of Political Science</em> 61(2), 490–503.</div>
+  <aside class="notes">
+    <p>Anketin ötesine kısaca bakalım. Wang, Rothschild, Goel ve Gelman'ın 2015'teki çalışması bu alanda çok öğretici bir örnek. 2012 ABD seçiminde Xbox oyun konsolu kullanıcılarına anket yaptılar. Düşünebileceğiniz en temsilî olmayan örneklem: ağırlıklı olarak genç erkekler. Ama çok düzeyli regresyon ve post-stratifikasyon, kısaca MRP ile, bu veriden ABD seçim sonuçlarını isabetle tahmin ettiler.</p>
+    <p>Ders şu: Temsilî olmayan veri, güçlü bir istatistiksel model ve iyi nüfus bilgisiyle işe yarayabilir. Dil modelleri burada ölçüm tarafında yardım ediyor: Sosyal medya metinlerinde tutum ve konu tespiti. Beauchamp'ın Twitter verisinden eyalet düzeyinde anket tahmini yaptığı çalışması bunun bir örneği.</p>
+    <p>Ama sağdaki son cümle bence bu oturumun özeti olabilir: Dil modeli ölçümü kolaylaştırır, temsil sorununu çözmez. Bir tweet'i kimin yazdığını, bir bot mu, bir kampanya hesabı mı, yoksa gerçek bir seçmen mi olduğunu söylemez. Ve hiç yazmayan sessiz çoğunluk hakkında hiçbir şey söylemez. Temsil sorunu, istatistiğin işidir.</p>
+  </aside>
+</section>
+
+<!-- 22 · ETİK VE RAPORLAMA -->
+<section class="slide">
+  <div class="kicker">Etik ve şeffaflık</div>
+  <h2>Raporlama standartları</h2>
+  <div class="cols c2" style="gap:90px">
+    <ol class="num">
+      <li class="small step">Model adı, sürümü ve erişim tarihi</li>
+      <li class="small step">İstem metninin tamamı ve sıcaklık gibi ayarlar</li>
+      <li class="small step">Hangi aşamada kullanıldığı: tasarım, toplama, kodlama, ağırlıklandırma</li>
+      <li class="small step">Doğrulama örneklemi, uyum oranı ve alt grup sonuçları</li>
+      <li class="small step">Sentetik veri kullanıldıysa bunu <b class="red">açıkça</b> yazın ve gerçek veriyle karıştırmayın</li>
+    </ol>
+    <div>
+      <div class="card"><span class="label">Neden?</span><p class="small">AAPOR'un şeffaflık ilkesi: Okuyucu sonucu değerlendirmek için yöntemi bilmeli. Ticari modeller <b>haber vermeden değişir.</b> Kayıt tutmadan tekrarlanamaz.</p></div>
+      <div class="card" style="margin-top:26px"><span class="label">Veri koruma</span><p class="small">Yanıtlar dışarıdaki bir modele gidiyorsa bunu <b class="red">onam formuna yazın</b> (KVKK; GDPR).</p></div>
+    </div>
+  </div>
+  <div class="foot">AAPOR Code of Professional Ethics and Practices · AAPOR Transparency Initiative · Spirling (2023), <em>Nature</em> 616.</div>
+  <aside class="notes">
+    <p>Etik ve şeffaflık. Yapay zekâ kullanan her kamuoyu araştırmasının raporlaması gereken beş şey öneriyorum.</p>
+    <p>Bir: Model adı, sürümü ve erişim tarihi. "ChatGPT kullandık" yeterli değil. İki: İstem metninin tamamı ve ayarlar. Üç: Hangi aşamada kullanıldığı. Dört: Doğrulama örneklemi, uyum oranı ve alt grup sonuçları. Beş: Sentetik veri kullanıldıysa, bunun açıkça, ayrı ve gerçek veriyle karıştırılmadan raporlanması.</p>
+    <p>Bunun arkasındaki mantık Amerikan Kamuoyu Araştırmaları Derneği AAPOR'un Şeffaflık Girişimi'nin ruhu: Okuyucu sonucu değerlendirebilmek için yöntemi bilmeli. Türkiye'de anket şirketlerinin yöntem raporlaması konusunda zaten ciddi bir şeffaflık sorunu olduğunu biliyoruz. Yapay zekâ bu sorunu derinleştirmemeli.</p>
+    <p>Veri koruma açısından da: Yanıtlayıcının verisi üçüncü taraf bir modele gönderiliyorsa, bu bilgilendirilmiş onam metninde yer almalı. Hem KVKK hem de Avrupa'da GDPR açısından.</p>
+  </aside>
+</section>
+
+<!-- 23 · ARAÇLAR -->
+<section class="slide">
+  <div class="kicker">Araç kutusu</div>
+  <h2>Araçlar</h2>
+  <table class="t">
+    <tr><th style="width:24%">Aşama</th><th style="width:40%">Araçlar</th><th>Not</th></tr>
+    <tr><td>Soru tasarımı</td><td>Claude, ChatGPT, Gemini · bilişsel mülakat protokolü</td><td>İlk okuyucu olarak. <b>Gerçek ön-testin yerine değil.</b></td></tr>
+    <tr><td>Veri toplama</td><td>LimeSurvey (açık kaynak), Qualtrics · Geiecke &amp; Jaravel platformu</td><td>Paradata toplamayı açın.</td></tr>
+    <tr><td>Kodlama</td><td><span class="mono">R: ellmer, quanteda</span> · <span class="mono">Python: BERTopic</span></td><td>Yapılandırılmış çıktı ve gerekçe alanı isteyin.</td></tr>
+    <tr><td>İnsan doğrulaması</td><td>Label Studio, Doccano · <span class="mono">irr</span> / <span class="mono">krippendorff</span> paketleri</td><td>Kör, bağımsız, iki kodlayıcı.</td></tr>
+    <tr><td>Ağırlıklandırma, MRP</td><td><span class="mono">R: survey, ranger, brms</span> · <span class="mono">Python: samplics, PyMC</span></td><td>Model yardımcıdır, karar vermez.</td></tr>
+    <tr><td>Eksik veri</td><td><span class="mono">R: mice, missForest</span> · <span class="mono">Python: IterativeImputer</span></td><td>Tek değerle doldurup geçmeyin.</td></tr>
+    <tr><td>İnce ayar</td><td><span class="mono">Python: transformers</span> (BERTurk)</td><td>Elle kodlanmış birkaç bin yanıt varsa.</td></tr>
+    <tr><td>Hassas veri</td><td>Ollama ile yerel açık modeller</td><td>Veri kurumdan çıkmaz. Sürüm sabitlenir.</td></tr>
+  </table>
+  <div class="foot">Lumley (2004). Analysis of complex survey samples. <em>Journal of Statistical Software</em> 9(8) · Bürkner (2017). brms. <em>Journal of Statistical Software</em> 80(1).</div>
+  <aside class="notes">
+    <p>Araç kutusu. Soru tasarımında genel amaçlı asistanlar, ama bir bilişsel mülakat protokolüyle birlikte. Veri toplamada açık kaynak LimeSurvey ya da Qualtrics; yapay zekâ mülakatları için Geiecke ve Jaravel'in açık kaynak platformu. Her durumda paradata toplamayı açın.</p>
+    <p>Kodlama için R'da ellmer ve quanteda, Python'da BERTopic. Modelden her zaman yapılandırılmış çıktı ve bir gerekçe alanı isteyin. İnsan doğrulaması için Label Studio ya da Doccano gibi etiketleme araçları ve uyum katsayıları için irr ya da krippendorff paketleri.</p>
+    <p>Ağırlıklandırma ve MRP için R'da Thomas Lumley'nin survey paketi, srvyr ve Bayesçi çok düzeyli modeller için brms. Burada yapay zekâ yardımcı, karar verici değil. Hassas veri için yine Ollama ile yerel modeller.</p>
+  </aside>
+</section>
+
+<!-- 24 · KAPANIŞ -->
+<section class="slide">
+  <div class="kicker">Özet</div>
+  <h2>İki oturumun özeti</h2>
+  <ol class="num" style="margin-top:40px;max-width:1280px">
+    <li class="step" style="font-size:33px">Dil modeli <b>ölçümü</b> kolaylaştırır. <b class="red">Temsil sorununu çözmez.</b></li>
+    <li class="step" style="font-size:33px">Ortalamaya değil <b>dağılıma</b> bakın. Sentetik yanıt ortalamayı tutturur ama <b class="red">farklılıkları siler.</b></li>
+    <li class="step" style="font-size:33px">Doğrulanmamış model çıktısı ölçüm değil, <b>iddiadır.</b> Raporlayın, paylaşın, tekrarlayın.</li>
+  </ol>
+  <div class="foot"><b>Ozancan Özdemir</b> · o.ozdemir@rug.nl · yapaygundemler.substack.com</div>
+  <aside class="notes">
+    <p>Toparlayayım. Bu oturumdan üç mesaj.</p>
+    <p>Bir: Dil modeli ölçümü kolaylaştırır; temsil sorununu çözmez. Açık uçlu yanıtları kodlamak, soru yazmak, çevirmek gibi işlerde büyük kazanımlar var. Ama kimin sesinin örneklemde olduğu sorusu, istatistiğin ve araştırma tasarımının sorusu olmaya devam ediyor.</p>
+    <p>İki: Ortalamaya değil, dağılıma bakın. Sentetik yanıtlar ortalamayı tutturabilir ama toplumu düzleştirebilir. Kutuplaşmış bir ülkede bu, en önemli bilgiyi kaybetmek demek.</p>
+    <p>Üç: Doğrulanmamış model çıktısı bir ölçüm değil, bir iddiadır. Raporlayın, paylaşın, başkalarının tekrar etmesine izin verin.</p>
+    <p>İki oturum boyunca aslında aynı şeyi söyledim: Bu araçlar güçlü ve kullanılmalı. Ama istatistikçilerin yüz yıldır söylediği şey değişmedi: Ölçtüğünüz şeyin hatasını bilmiyorsanız, ne ölçtüğünüzü de bilmiyorsunuz. Teşekkür ederim. Bu konuları Yapay Gündemler'de yazmaya devam ediyorum; sorularınızı alabilirim.</p>
+  </aside>
+</section>
+
+<!-- 25 · KAYNAKÇA -->
+<section class="slide">
+  <div class="kicker">Kaynakça</div>
+  <h2 style="font-size:44px">Kaynaklar</h2>
+  <div class="refs">
+    <p>Aher, G., Arriaga, R. I., &amp; Kalai, A. T. (2023). Using large language models to simulate multiple humans and replicate human subject studies. <i>ICML 2023</i>, PMLR 202.</p>
+    <p>American Association for Public Opinion Research. (2021). <i>AAPOR Code of Professional Ethics and Practices.</i></p>
+    <p>Anthis, J. R., vd. (2025). Position: LLM social simulations are a promising research method. <i>Proceedings of ICML 2025</i>, PMLR 267, 81005–81034.</p>
+    <p>Argyle, L. P., Busby, E. C., Fulda, N., Gubler, J. R., Rytting, C., &amp; Wingate, D. (2023). Out of one, many: Using language models to simulate human samples. <i>Political Analysis, 31</i>(3), 337–351.</p>
+    <p>Bail, C. A. (2024). Can generative AI improve social science? <i>PNAS, 121</i>(21), e2314021121.</p>
+    <p>Baumann, J., Röttger, P., Urman, A., Wendsjö, A., Plaza-del-Arco, F. M., Gruber, J. B., &amp; Hovy, D. (2025). Large language model hacking: Quantifying the hidden risks of using LLMs for text annotation. arXiv:2509.08825.</p>
+    <p>Beauchamp, N. (2017). Predicting and interpolating state-level polls using Twitter textual data. <i>American Journal of Political Science, 61</i>(2), 490–503.</p>
+    <p>Bisbee, J., Clinton, J. D., Dorff, C., Kenkel, B., &amp; Larson, J. M. (2024). Synthetic replacements for human survey data? The perils of large language models. <i>Political Analysis, 32</i>(4), 401–416.</p>
+    <p>Bucher, M. J. J., &amp; Martini, M. (2024). Fine-tuned “small” LLMs (still) significantly outperform zero-shot generative AI models in text classification. arXiv:2406.08660.</p>
+    <p>Bürkner, P.-C. (2017). brms: An R package for Bayesian multilevel models using Stan. <i>Journal of Statistical Software, 80</i>(1), 1–28.</p>
+    <p>Chapekis, A., Lau, A., Bestvater, S., Shah, S., Mercer, A., &amp; Smith, A. (2026). <i>Can AI stand in for human survey-takers? Not really.</i> Pew Research Center, 30 Eylül 2026.</p>
+    <p>Devlin, J., Chang, M.-W., Lee, K., &amp; Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. <i>NAACL-HLT 2019</i>, 4171–4186.</p>
+    <p>Dominguez-Olmedo, R., Hardt, M., &amp; Mendler-Dünner, C. (2024). Questioning the survey responses of large language models. <i>NeurIPS 2024</i>.</p>
+    <p>Durmus, E., vd. (2023). Towards measuring the representation of subjective global opinions in language models. arXiv:2306.16388.</p>
+    <p>Fay, R. E., &amp; Herriot, R. A. (1979). Estimates of income for small places: An application of James–Stein procedures to census data. <i>Journal of the American Statistical Association, 74</i>(366), 269–277.</p>
+    <p>Geiecke, F., &amp; Jaravel, X. (2024). Conversations at scale: Robust AI-led interviews with a simple open-source platform. LSE Working Paper.</p>
+    <p>Gilardi, F., Alizadeh, M., &amp; Kubli, M. (2023). ChatGPT outperforms crowd workers for text-annotation tasks. <i>PNAS, 120</i>(30), e2305016120.</p>
+    <p>Groves, R. M., &amp; Lyberg, L. (2010). Total survey error: Past, present, and future. <i>Public Opinion Quarterly, 74</i>(5), 849–879.</p>
+    <p>Haerpfer, C., vd. (Eds.). (2022). <i>World Values Survey: Round Seven.</i> JD Systems Institute &amp; WVSA Secretariat.</p>
+    <p>Harkness, J. A. (2003). Questionnaire translation. In J. A. Harkness, F. J. R. van de Vijver, &amp; P. Ph. Mohler (Eds.), <i>Cross-Cultural Survey Methods</i> (pp. 35–56). Wiley.</p>
+    <p>Heseltine, M., &amp; Clemm von Hohenberg, B. (2024). Large language models as a substitute for human experts in annotating political text. <i>Research &amp; Politics, 11</i>(1). https://doi.org/10.1177/20531680241236239</p>
+    <p>Horton, J. J. (2023). Large language models as simulated economic agents: What can we learn from homo silicus? NBER Working Paper 31122.</p>
+    <p>Kim, J., &amp; Lee, B. (2024). AI-augmented surveys: Leveraging large language models and surveys for opinion prediction. arXiv:2305.09620.</p>
+    <p>Krippendorff, K. (2004). <i>Content Analysis: An Introduction to Its Methodology</i> (2nd ed.). Sage.</p>
+    <p>Lee, S., Peng, T.-Q., Goldberg, M. H., vd. (2024). Can large language models estimate public opinion about global warming? <i>PLOS Climate, 3</i>(8), e0000429.</p>
+    <p>Lumley, T. (2004). Analysis of complex survey samples. <i>Journal of Statistical Software, 9</i>(8), 1–19.</p>
+    <p>Mellon, J., Bailey, J., Scott, R., Breckwoldt, J., Miori, M., &amp; Schmedeman, P. (2024). Do AIs know what the most important issue is? Using language models to code open-text social survey responses at scale. <i>Research &amp; Politics, 11</i>(1).</p>
+    <p>Mercer, A., Lau, A., &amp; Kennedy, C. (2018). <i>For weighting online opt-in samples, what matters most?</i> Pew Research Center.</p>
+    <p>Özdemir, O. (2026). From perceptions to evidence: Detecting AI-generated content in Turkish news media with a fine-tuned BERT classifier. Hakem değerlendirmesinde.</p>
+    <p>Özdemir, O., Korkmaz, S. S., &amp; Şar, E. (2025). <i>Türkiye’nin değişen seçmen haritası: İlçeler düzeyinde sosyoekonomik ve siyasi dönüşüm (2018–2024).</i> İstanPol.</p>
+    <p>Pangakis, N., Wolken, S., &amp; Fasching, N. (2023). Automated annotation with generative AI requires validation. arXiv:2306.00176.</p>
+    <p>Park, J. S., Zou, C. Q., Kamphorst, J., Egan, N., Shaw, A., Hill, B. M., Cai, C., Morris, M. R., Liang, P., Willer, R., &amp; Bernstein, M. S. (2024). AI simulations grounded in rich self-reports increase accuracy and reduce distortion. arXiv:2411.10109 (v4, Kasım 2026; ilk başlık: Generative agent simulations of 1,000 people).</p>
+    <p>Reiss, M. V. (2023). Testing the reliability of ChatGPT for text annotation and classification: A cautionary remark. arXiv:2304.11085.</p>
+    <p>Rytting, C. M., Sorensen, T., Argyle, L., vd. (2023). Towards coding social science datasets with language models. arXiv:2306.02177.</p>
+    <p>Sanders, N. E., Ulinich, A., &amp; Schneier, B. (2023). Demonstrations of the potential of AI-based political issue polling. <i>Harvard Data Science Review, 5</i>(4).</p>
+    <p>Santurkar, S., Durmus, E., Ladhak, F., Lee, C., Liang, P., &amp; Hashimoto, T. (2023). Whose opinions do language models reflect? <i>ICML 2023</i>, PMLR 202.</p>
+    <p>Schuman, H., &amp; Presser, S. (1981). <i>Questions and Answers in Attitude Surveys.</i> Academic Press.</p>
+    <p>Spirling, A. (2023). Why open-source generative AI models are an ethical way forward for science. <i>Nature, 616</i>, 413.</p>
+    <p>Stekhoven, D. J., &amp; Bühlmann, P. (2012). MissForest: Non-parametric missing value imputation for mixed-type data. <i>Bioinformatics, 28</i>(1), 112–118.</p>
+    <p>Törnberg, P. (2023). ChatGPT-4 outperforms experts and crowd workers in annotating political Twitter messages with zero-shot learning. arXiv:2304.06588.</p>
+    <p>Tourangeau, R., Rips, L. J., &amp; Rasinski, K. (2000). <i>The Psychology of Survey Response.</i> Cambridge University Press.</p>
+    <p>van Buuren, S., &amp; Groothuis-Oudshoorn, K. (2011). mice: Multivariate imputation by chained equations in R. <i>Journal of Statistical Software, 45</i>(3), 1–67.</p>
+    <p>Veselovsky, V., Ribeiro, M. H., &amp; West, R. (2023). Artificial artificial artificial intelligence: Crowd workers widely use large language models for text production tasks. arXiv:2306.07899.</p>
+    <p>Wang, A., Morgenstern, J., &amp; Dickerson, J. P. (2025). Large language models that replace human participants can harmfully misportray and flatten identity groups. <i>Nature Machine Intelligence, 7</i>, 400–411.</p>
+    <p>Wang, W., Rothschild, D., Goel, S., &amp; Gelman, A. (2015). Forecasting elections with non-representative polls. <i>International Journal of Forecasting, 31</i>(3), 980–991.</p>
+    <p>Westwood, S. J. (2025). The potential existential threat of large language models to online survey research. <i>PNAS</i>.</p>
+    <p>Xiao, Z., Zhou, M. X., Liao, Q. V., Mark, G., Chi, C., Chen, W., &amp; Yang, H. (2020). Tell me about yourself: Using an AI-powered chatbot to conduct conversational surveys with open-ended questions. <i>ACM TOCHI, 27</i>(3), 1–37.</p>
+    <p>Ziems, C., Held, W., Shaikh, O., Chen, J., Zhang, Z., &amp; Yang, D. (2024). Can large language models transform computational social science? <i>Computational Linguistics, 50</i>(1), 237–291.</p>
+  </div>
+  <aside class="notes"><p>Kaynakça. Tüm kaynaklar paylaşılan dosyada.</p></aside>
+</section>
+
+</div></div>
+
+<script src="assets/deck.js"></script>
+<script>
+  // Önce / sonra soru
+  (function(){
+    const before = `<span class="label red">Önce</span>
+      <p class="qtext" style="margin-top:16px">“Hükümetin <mark>başarılı</mark> ekonomi politikalarının <mark>ve</mark> vergi indirimlerinin devam etmesini <mark>destekliyor musunuz?</mark>”</p>
+      <div class="opts">○ Evet &nbsp;&nbsp; ○ Hayır</div>
+      <div class="issues">
+        <div class="issue"><b>Yönlendirme</b>“Başarılı” sıfatı yanıtı önceden belirliyor.</div>
+        <div class="issue"><b>Çift namlu</b>İki ayrı konu tek soruda: politikalar ve vergiler.</div>
+        <div class="issue"><b>Kabullenme</b>Evet/hayır biçimi “evet” yanıtını kolaylaştırıyor.</div>
+      </div>`;
+    const after = `<span class="label">Sonra · iki ayrı soru</span>
+      <p class="qtext" style="margin-top:16px;font-size:30px">1. “Hükümetin ekonomi politikalarını ne kadar başarılı buluyorsunuz?”</p>
+      <div class="opts">Çok başarılı · Başarılı · Ne başarılı ne başarısız · Başarısız · Çok başarısız · Fikrim yok</div>
+      <p class="qtext" style="margin-top:22px;font-size:30px">2. “Vergi oranları konusunda aşağıdakilerden hangisine daha yakınsınız?”</p>
+      <div class="opts">Düşürülmeli · Aynı kalmalı · Artırılmalı · Fikrim yok</div>`;
+    const box = document.getElementById('qShow'), b1=document.getElementById('qBefore'), b2=document.getElementById('qAfter');
+    const set = a => { box.innerHTML = a?after:before; b1.classList.toggle('on',!a); b2.classList.toggle('on',a); };
+    b1.onclick=()=>set(false); b2.onclick=()=>set(true); set(false);
+  })();
+  // Kodlama demosu
+  (function(){
+    const t=document.getElementById('demo'), s=document.getElementById('dScore');
+    document.getElementById('dM').onclick=function(){ t.classList.add('m'); this.classList.add('on'); };
+    document.getElementById('dH').onclick=function(){ t.classList.add('m','h'); this.classList.add('on');
+      const rows=t.querySelectorAll('tr').length-1, bad=t.querySelectorAll('tr.x').length;
+      s.textContent='Uyum: '+(rows-bad)+' / '+rows+'  ·  %'+Math.round((rows-bad)/rows*100); };
+    t.closest('.slide').addEventListener('enter',()=>{ t.classList.remove('m','h'); s.textContent='';
+      document.getElementById('dM').classList.remove('on'); document.getElementById('dH').classList.remove('on'); });
+  })();
+  // Doğrulama hesaplayıcı
+  (function(){
+    const nR=document.getElementById('nR'), pR=document.getElementById('pR');
+    const band=document.querySelector('#ci .band'), pt=document.querySelector('#ci .pt'), ci=document.getElementById('ci');
+    [50,60,70,80,90,100].forEach(v=>{ const d=document.createElement('span'); d.className='tick'; d.style.left=((v-50)/50*100)+'%'; d.textContent='%'+v; ci.appendChild(d); });
+    const pos=v=>Math.max(0,Math.min(100,(v-50)/50*100));
+    function upd(){
+      const n=+nR.value, p=+pR.value/100, m=1.96*Math.sqrt(p*(1-p)/n);
+      const lo=Math.max(0,p-m)*100, hi=Math.min(1,p+m)*100;
+      document.getElementById('nV').textContent=n; document.getElementById('pV').textContent='%'+pR.value;
+      document.getElementById('ciText').textContent='%'+lo.toFixed(0)+' – %'+hi.toFixed(0);
+      band.style.left=pos(lo)+'%'; band.style.width=(pos(hi)-pos(lo))+'%'; pt.style.left=pos(p*100)+'%';
+      document.getElementById('ciMsg').innerHTML = 'Hata payı: <b class="red">± '+(m*100).toFixed(1).replace('.',',')+' puan.</b> ' +
+        (m>0.06?'Bu aralık, “iyi” bir modeli “vasat” bir modelden ayırmaya yetmez.':m>0.03?'Çoğu uygulama için makul; alt gruplar için yine geniş kalabilir.':'Dar bir aralık; ama alt gruplara göre ayrıca bakmayı unutmayın.');
+    }
+    nR.oninput=upd; pR.oninput=upd; upd();
+  })();
+  // Histogram
+  (function(){
+    const H=[.27,.13,.12,.17,.31], S=[.04,.17,.52,.22,.05];
+    const el=document.getElementById('hist');
+    el.innerHTML=H.map(()=>'<div class="b"><div class="v"></div><div class="bar"></div></div>').join('');
+    const stats=d=>{ const m=d.reduce((a,p,i)=>a+p*(i+1),0); const v=d.reduce((a,p,i)=>a+p*Math.pow(i+1-m,2),0); return [m,Math.sqrt(v)]; };
+    function set(syn){
+      const d=syn?S:H; el.classList.toggle('syn',syn);
+      el.querySelectorAll('.b').forEach((b,i)=>{ b.querySelector('.bar').style.height=(d[i]/.55*100)+'%'; b.querySelector('.v').textContent='%'+Math.round(d[i]*100); });
+      const [m,s]=stats(d);
+      document.getElementById('hMean').textContent=m.toFixed(2).replace('.',',');
+      document.getElementById('hSd').textContent=s.toFixed(2).replace('.',',');
+      document.getElementById('hH').classList.toggle('on',!syn); document.getElementById('hS').classList.toggle('on',syn);
+    }
+    document.getElementById('hH').onclick=()=>set(false); document.getElementById('hS').onclick=()=>set(true); set(false);
+  })();
+</script>
+</body>
+</html>

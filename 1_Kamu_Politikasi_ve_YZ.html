@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamu Politikası ve Yapay Zekâ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck.css">
+<style>
+  /* risk matrisi */
+  .matrix{display:grid;grid-template-columns:60px 1fr 1fr;grid-template-rows:1fr 1fr 50px;gap:0;height:470px}
+  .matrix .ax{font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;justify-content:center}
+  .matrix .ay{writing-mode:vertical-rl;transform:rotate(180deg)}
+  .q{border:1px solid var(--rule);padding:22px 24px;transition:background .25s,border-color .25s;position:relative}
+  .q .label{display:block;margin-bottom:10px}
+  .q p{font-size:21px;line-height:1.35}
+  .q.on{background:var(--accent-soft);border-color:var(--accent)}
+  .q.on .label{color:var(--accent)}
+  .chips{display:flex;flex-direction:column;gap:10px}
+  .chip{all:unset;cursor:pointer;font:500 21px/1.3 var(--sans);padding:12px 0;border-bottom:1px solid var(--rule);color:var(--ink-2)}
+  .chip:hover{color:var(--ink)}
+  .chip.on{color:var(--accent)}
+  .chip.on::before{content:"● ";font-size:14px;vertical-align:middle}
+  /* AB YZ Yasası basamakları */
+  .tiers{display:flex;flex-direction:column;gap:8px;align-items:center}
+  .tier{all:unset;cursor:pointer;text-align:center;padding:20px 0;font:500 15px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink);transition:background .2s,color .2s}
+  .tier:nth-child(1){width:44%}.tier:nth-child(2){width:62%}.tier:nth-child(3){width:80%}.tier:nth-child(4){width:98%}
+  .tier.on{background:var(--ink);color:#fff}
+  .tier.ban.on{background:var(--accent);border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck" data-run="Kamu politikası × Büyük dil modelleri · Oturum I">
+
+<!-- 1 · KAPAK -->
+<section class="slide title-slide" data-run="Oturum I / II">
+  <div>
+    <div class="kicker">Oturum I · Kamu politikası</div>
+    <h1>Kamu politikası yapımında <em>büyük dil modelleri</em></h1>
+    <p class="sub">Ne zaman yardımcı olurlar, nerede yanıltırlar, hangi araçlarla ve nasıl çalışılır?</p>
+  </div>
+  <div class="meta">
+    <div><b>Ozancan Özdemir</b><br>Bernoulli Institute · University of Groningen</div>
+    <div style="text-align:right">Aralık 2026</div>
+  </div>
+  <aside class="notes">
+    <p>Herkese hoş geldiniz. Önümüzdeki iki oturumda tek bir soru etrafında dolaşacağız: Büyük dil modelleri dediğimiz bu yeni araçlar kamusal kararların nasıl alındığını ve kamuoyunu nasıl ölçtüğümüzü değiştirebilir mi, değiştirirse bunu iyi mi kötü mü yapar?</p>
+    <p>Bugünkü ilk oturum kamu politikası yapımı üzerine. İkinci oturumda aynı mercekle kamuoyu araştırmalarına bakacağız. İki oturumu birbirini tamamlayacak şekilde kurdum: Birincisinde "devlet bu araçlarla ne yapabilir" diyeceğiz, ikincisinde "toplumu bu araçlarla nasıl dinleyebiliriz".</p>
+    <p>Baştan söyleyeyim: Bu bir teknoloji coşkusu sunumu değil. Ben bir istatistikçiyim; bir aracı gördüğümde ilk sorduğum şey "hata payı ne" oluyor. Bugün de bu gözle bakacağız.</p>
+  </aside>
+</section>
+
+<!-- 2 · TANIŞMA -->
+<section class="slide">
+  <div class="kicker">Ben kimim?</div>
+  <h2>Ozancan Özdemir</h2>
+  <div class="intro">
+    <div>
+      <img class="avatar" src="assets/kapali.png" data-talk="assets/kapali.png,assets/yari.png,assets/acik.png,assets/yari.png" alt="Ozancan Özdemir'in 8-bit portresi">
+      <div class="avatar-cap">8-bit hâlim · <i>Yapay Gündemler</i> videolarının anlatıcısı</div>
+    </div>
+    <div class="timeline">
+      <div class="tl"><span class="yr">Lisans</span><span class="dot"></span>
+        <div class="what"><h3>ODTÜ İstatistik</h3><p>Orta Doğu Teknik Üniversitesi, İstatistik Bölümü mezunu</p></div>
+        <div class="logo"><img src="assets/odtu.png" alt="ODTÜ"></div></div>
+      <div class="tl step"><span class="yr">2017–2023</span><span class="dot"></span>
+        <div class="what"><h3>Araştırma Görevlisi</h3><p>ODTÜ İstatistik Bölümü · ders, veri bilimi, istatistiksel öğrenme</p></div>
+        <div class="logo"><img src="assets/odtu.png" alt="ODTÜ"></div></div>
+      <div class="tl step"><span class="yr">2023–</span><span class="dot"></span>
+        <div class="what"><h3>Bernoulli Institute</h3><p>University of Groningen · Matematik, bilgisayar bilimi ve yapay zekâ enstitüsü</p></div>
+        <div class="logo"><img src="assets/rug.png" alt="University of Groningen" ></div></div>
+      <div class="tl step"><span class="yr">2024–</span><span class="dot"></span>
+        <div class="what"><h3>T24 yazarı</h3><p>Yapay zekâ, veri ve toplum üzerine düzenli yazılar</p></div>
+        <div class="logo"><svg class="logo-t24" viewBox="0 0 1090 509" role="img" aria-label="T24"><rect width="1090" height="509" rx="90" fill="#0181C2"/><text x="250" y="378" fill="#fff" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="350" textLength="593" lengthAdjust="spacingAndGlyphs">T24</text></svg></div></div>
+      <div class="tl now step"><span class="yr">Bugün</span><span class="dot"></span>
+        <div class="what"><h3>Yapay Gündemler</h3><p>Substack bülteni ve kısa videolar · “Yapay zekâ gündemi, abartısız.”</p></div>
+        <div class="logo" style="gap:14px"><img src="assets/yg.png" alt="Yapay Gündemler" style="max-height:52px">
+          <svg width="40" height="44" viewBox="0 0 24 24" aria-label="Substack"><path fill="#FF6719" d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Kısaca kendimden bahsedeyim. Ekranda gördüğünüz piksel adam benim; Yapay Gündemler videolarında bu 8-bit hâlimle anlatıyorum. Fareyle üzerine gelirseniz konuşuyor da.</p>
+    <p>ODTÜ İstatistik mezunuyum. 2017'den 2023'e kadar aynı bölümde araştırma görevlisi olarak çalıştım; ders verdim, öğrencilerle veri bilimi ve istatistiksel öğrenme üzerine çalıştım. 2023'ten bu yana Hollanda'da, Groningen Üniversitesi'nin Bernoulli Enstitüsü'ndeyim.</p>
+    <p>Akademinin dışında iki yerde yazıyorum. Biri T24: Orada yapay zekâ, veri ve toplum kesişiminde düzenli yazılar yazıyorum. Diğeri Yapay Gündemler: Bir Substack bülteni ve ona eşlik eden kısa videolar. Mottomuz "yapay zekâ gündemi, abartısız". Bugün anlatacaklarımın bir kısmı da o yazılarda tartıştığım çalışmalardan geliyor.</p>
+    <p>Neden bunu söylüyorum: Çünkü bu sunum iki şapkayla hazırlandı. Biri yöntemci şapkası: Bu araç neyi ölçüyor, ne kadar hata yapıyor? Diğeri kamusal yazar şapkası: Bu araç toplumda kimin sesini büyütüyor, kiminkini kısıyor?</p>
+  </aside>
+</section>
+
+<!-- 2b · BEN KİMİM · ÇALIŞMALAR -->
+<section class="slide">
+  <div class="kicker">Ben kimim? · Akademinin dışında</div>
+  <h2>İş birlikleri ve kamusal çalışmalar</h2>
+  <div class="works">
+    <div class="snap step">
+      <img class="cov logo" src="assets/logolar/istanpol-logo.svg" alt="İstanPol">
+      <div><div class="kind">Rapor · İstanPol · 2025</div><div class="hd">Türkiye’nin Değişen Seçmen Haritası (2018–2024)</div></div>
+      <div class="tx"><b>Edgar Şar</b> ve <b>Seren Selvin Korkmaz</b> ile. Dört seçimi ilçe düzeyinde, ilçelerin sosyoekonomik gelişmişliğiyle birlikte inceledik. Bulgu: Parti tabanları <b class="red">sınıfsal hatlar</b> boyunca ayrışıyor.</div>
+      <div class="ln"><a href="https://static.bianet.org/2025/12/turkiyenin-degisen-secmen-haritasi-2018-2024.pdf" target="_blank" rel="noopener">static.bianet.org/2025/12/turkiyenin-degisen-secmen-haritasi-2018-2024.pdf</a></div>
+    </div>
+    <div class="snap step">
+      <img class="cov" src="assets/makaleler/kapak_erg2022.jpg" alt="ERG raporu kapağı">
+      <div><div class="kind">Rapor · ERG · 2022</div><div class="hd">Okuma Becerilerinin Toplumsal Cinsiyet Bağlamında Değerlendirilmesi</div></div>
+      <div class="tx"><b>Melis Cin</b> ve <b>Ali O. İlhan</b> ile, Eğitim Reformu Girişimi için. PISA 2018 verisiyle kız ve erkek öğrencilerin okuma becerisindeki farkları inceledik.</div>
+      <div class="ln"><a href="https://egitimreformugirisimi.org/yayinlar/okuma-becerilerinin-toplumsal-cinsiyet-baglaminda-degerlendirilmesi-pisa-2018-verileriyle-bir-analiz/" target="_blank" rel="noopener">egitimreformugirisimi.org/yayinlar</a></div>
+    </div>
+    <div class="snap step">
+      <img class="cov" src="assets/makaleler/kapak_sosyalveribilimi.jpg" alt="Sosyal Veri Bilimi kitabının kapağı">
+      <div><div class="kind">Kitap bölümü · 2026</div><div class="hd"><i>Sosyal Veri Bilimi</i> (der. H. Akın Ünver)</div></div>
+      <div class="tx">Bölüm 19: <b>Türkiye’deki açık veri kaynakları</b> ve sosyal bilimlerde kullanımı. Ağaç tabanlı modellerle <b class="red">seçim sonuçlarını etkileyen</b> ekonomik göstergeler.</div>
+      <div class="ln">İstanbul Bilgi Üniversitesi Yayınları, Mart 2026</div>
+    </div>
+  </div>
+  <div class="addict step">
+    <div class="big">Kısacası:<br><b>sosyal veri bağımlısı.</b></div>
+    <div class="chips"><span class="r">Seçim bağımlısı</span><span>Sandık sonuçları</span><span>Açık veri</span><span>TÜİK tabloları</span><span>Anketler</span><span>Haber metinleri</span></div>
+  </div>
+  <aside class="notes">
+    <p>Akademik çalışmaların yanında iş birlikleri de yapıyorum. Üçünden bahsedeyim.</p>
+    <p>Birincisi 2025'te İstanbul Politik Araştırmalar Enstitüsü, yani İstanPol için Edgar Şar ve Seren Selvin Korkmaz ile hazırladığımız "Türkiye'nin Değişen Seçmen Haritası" raporu. 2018 ve 2023 genel seçimleriyle 2019 ve 2024 yerel seçimlerini ilçe düzeyinde, ilçelerin sosyoekonomik gelişmişlik sıralamasıyla birlikte inceledik. Ana bulgu, parti tabanlarının giderek sınıfsal hatlar boyunca ayrışması.</p>
+    <p>İkincisi Eğitim Reformu Girişimi için Melis Cin ve Ali İlhan ile yaptığımız çalışma. PISA 2018 verisiyle kız ve erkek öğrencilerin okuma becerilerini toplumsal cinsiyet açısından inceledik.</p>
+    <p>Üçüncüsü bu yıl çıkan, Akın Ünver'in derlediği Sosyal Veri Bilimi kitabındaki bölümüm. Türkiye'deki açık veri kaynaklarını anlatıyorum ve bunları seçim sonuçlarıyla ekonomik göstergeleri ilişkilendirmek için nasıl kullanabileceğimizi gösteriyorum.</p>
+    <p>Ortak noktası şu: Ben bir seçim bağımlısıyım. Seçim gecesi sandık verisi, açık veri setleri, TÜİK tabloları, anketler, haber metinleri... Kısacası sosyal veri bağımlısıyım. Bugün anlatacaklarıma da bu gözle bakıyorum: Bu araçlar sosyal veriyle çalışan biri için neyi kolaylaştırıyor, neyi riske atıyor?</p>
+  </aside>
+</section>
+
+<!-- 3 · YOL HARİTASI -->
+<section class="slide">
+  <div class="kicker">İçerik</div>
+  <h2>Ne konuşacağız?</h2>
+  <div class="cols c4 ruled">
+    <div class="col step"><span class="label">Bölüm I</span><h3>Kavramlar</h3><p>Yapay zekâ yöntemlerinin yelpazesi. Dil modeli ne yapar, ne yapamaz?</p></div>
+    <div class="col step"><span class="label">Bölüm II</span><h3>Politika döngüsü</h3><p>Gündemden değerlendirmeye, her aşamada somut örnekler.</p></div>
+    <div class="col step"><span class="label">Bölüm III</span><h3>Dikkat</h3><p>Halüsinasyon, önyargı, otomasyon yanlılığı, mahremiyet, düzenleme.</p></div>
+    <div class="col step"><span class="label">Bölüm IV</span><h3>Araçlar</h3><p>Hangi iş için hangi araç? Örnek iş akışı ve kontrol listesi.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Oturum dört bölümden oluşuyor. Önce kavramları netleştireceğiz; çünkü "yapay zekâ" kelimesi o kadar geniş kullanılıyor ki, aynı odada farklı şeylerden bahsediyor olabiliriz.</p>
+    <p>Sonra klasik politika döngüsünü alıp her aşamada bu araçların nerede işe yaradığına bakacağız. Üçüncü bölüm en uzun tuttuğum kısım: nelere dikkat etmeliyiz. Son olarak da araçları ve somut bir iş akışını göstereceğim. Sonda yaklaşık 2 dakikalık bir soru payı bıraktım; ama sorularınızı aradan da sorabilirsiniz.</p>
+  </aside>
+</section>
+
+<!-- 4 · BÖLÜM I -->
+<section class="slide section-slide">
+  <div class="big">I</div>
+  <h2>Temel kavramlar</h2>
+  <p>Yöntem yelpazesi ve dil modelleri</p>
+  <aside class="notes"><p>Birinci bölüm: kavramlar.</p></aside>
+</section>
+
+<!-- YELPAZE · BÜYÜK CÜMLE -->
+<section class="slide say">
+  <div class="big-say">Yapay zekâ, sohbet botundan <em>ibaret değil.</em></div>
+  <div class="sub-say">Kamuda bugün en çok kullanılanlar hâlâ tahmin ve sınıflandırma modelleri.</div>
+  <aside class="notes">
+    <p>Dil modellerine geçmeden önce bir adım geri çekilmek istiyorum. Bugün "yapay zekâ" deyince herkesin aklına ChatGPT geliyor. Ama kamuda yıllardır kullanılan yapay zekâ çoğunlukla başka bir şey: risk puanı üreten, başvuruları önceliklendiren, talep tahmin eden modeller. Birazdan konuşacağımız Hollanda ve Avustralya vakaları da dil modeli değildi. O yüzden önce yelpazenin tamamına bakalım.</p>
+  </aside>
+</section>
+
+<!-- YELPAZE · YÖNTEMLER -->
+<section class="slide">
+  <div class="kicker">Yöntem yelpazesi</div>
+  <h2>Kurallardan büyük dil modellerine</h2>
+  <div class="path">
+    <div class="st"><h3>Kurallar</h3><div class="ex">“Geliri X'in altındaysa öncelikli.” Uzmanın yazdığı eşikler ve sözlükler.</div>
+      <span class="tag">Şeffaflık</span><div class="meter"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div>
+      <span class="tag">Esneklik</span><div class="meter r"><i class="f"></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="st step"><h3>Klasik makine öğrenmesi</h3><div class="ex">Lojistik regresyon, random forest, gradient boosting. Risk puanı, dolandırıcılık tespiti, talep tahmini.</div>
+      <span class="tag">Şeffaflık</span><div class="meter"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div>
+      <span class="tag">Esneklik</span><div class="meter r"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div></div>
+    <div class="st step"><h3>Derin öğrenme</h3><div class="ex">Görüntü, ses, zaman serisi. Uydu görüntüsünden yoksulluk haritası, trafik ve enerji tahmini.</div>
+      <span class="tag">Şeffaflık</span><div class="meter"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div>
+      <span class="tag">Esneklik</span><div class="meter r"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></div></div>
+    <div class="st step"><h3>İnce ayarlı dil modeli</h3><div class="ex">BERT gibi küçük modeller, kendi etiketli verinizle eğitilir. Metin sınıflandırma.</div>
+      <span class="tag">Şeffaflık</span><div class="meter"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div>
+      <span class="tag">Esneklik</span><div class="meter r"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div></div>
+    <div class="st step hl"><h3>Büyük dil modeli</h3><div class="ex">Etiketli veri gerekmeden istemle çalışır. Özet, taslak, sınıflandırma, sohbet.</div>
+      <span class="tag">Şeffaflık</span><div class="meter"><i class="f"></i><i></i><i></i><i></i><i></i></div>
+      <span class="tag">Esneklik</span><div class="meter r"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div></div>
+  </div>
+  <div class="gc-row">
+    <p class="small step gc-ders"><b>Ders:</b> Sağa gittikçe model esnekleşir ama <b class="red">neden o kararı verdiğini görmek zorlaşır.</b> İş için gereken en basit yöntemle başlayın.</p>
+    <div class="gc step" data-o="2.5">
+      <div class="gc-arrow"><span class="ar">↓</span><span class="lb">Oyun değiştirici · 2017</span></div>
+      <div class="gc-card">
+        <img class="gc-face" src="assets/tatar_ramazan.webp" alt="Tatar Ramazan (1990) film afişi">
+        <div class="gc-tx">
+          <div class="gc-say">“Bundan sonra bu cümlede <b>herkes herkese dikkat edecek!</b>”</div>
+          <div class="gc-who">— Tatar Ramazan, <i>self-attention</i>'ı anlatırken</div>
+          <div class="gc-pap"><b>Attention Is All You Need</b> · Vaswani vd. (2017), <em>NeurIPS</em>. Transformer mimarisi: kelimeler sırayla değil, <b class="red">hepsi birbirine bakarak</b> işlenir. BERT de GPT de Claude da bu mimarinin üstüne kurulu.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Puanlar öğretim amaçlı, kabaca bir karşılaştırma · Jean vd. (2016), <em>Science</em> 353(6301) · Kleinberg vd. (2015), <em>AER</em> 105(5) · Vaswani vd. (2017), <em>NeurIPS</em> · Devlin vd. (2019), <em>NAACL</em>.</div>
+  <aside class="notes">
+    <p>Bu yelpazeyi soldan sağa okuyalım. En solda kurallar var: Bir uzman "geliri şu eşiğin altındaysa öncelikli" diye yazar. Tamamen şeffaf ama esnek değil. Sonra klasik makine öğrenmesi: lojistik regresyon, random forest, gradient boosting. Kamuda bugün en yaygın olanlar bunlar; risk puanı, dolandırıcılık tespiti, talep tahmini.</p>
+    <p>Derin öğrenme görüntü, ses ve zaman serisi gibi karmaşık verilerde öne çıkıyor. Güzel bir örnek Jean ve arkadaşlarının 2016 Science makalesi: Uydu görüntülerinden Afrika ülkelerinde yoksulluğu tahmin ettiler. Anket verisi olmayan yerler için bir harita çıkarabildiler.</p>
+    <p>Burada bir parantez açayım, çünkü derin öğrenmeden sağa geçişte oyunu değiştiren bir makale var: 2017'de Google'dan Vaswani ve arkadaşlarının "Attention Is All You Need" makalesi. Transformer mimarisini bu makale getirdi. Eskiden model cümleyi kelime kelime, sırayla okuyordu. Transformer'da her kelime cümledeki bütün kelimelere aynı anda bakıyor ve hangisine ne kadar "dikkat" edeceğini öğreniyor. Tatar Ramazan'ın deyişiyle: Bu cümlede herkes herkese dikkat edecek. Sağdaki iki kutunun ikisi de bu mimariye dayanıyor: BERT, Transformer'ın kodlayıcı kısmını; GPT, Claude, Gemini gibi büyük dil modelleri ise kod çözücü kısmını kullanıyor.</p>
+    <p>Sonra ince ayarlı dil modelleri, yani BERT gibi küçük modeller. Bunları kendi etiketli verinizle eğitiyorsunuz. Birazdan kendi çalışmamdan bir örnek göstereceğim. En sağda büyük dil modelleri: Etiketli veriye ihtiyaç duymadan, sadece istemle çalışıyorlar.</p>
+    <p>Altındaki çubuklar kesin ölçüm değil, kabaca bir karşılaştırma. Mesaj şu: Sağa gittikçe model esnekleşiyor ama neden o kararı verdiğini görmek zorlaşıyor. Kamuda bu çok önemli, çünkü kararın gerekçesi açıklanamıyorsa itiraz da edilemiyor. O yüzden önerim: İş için gereken en basit yöntemle başlayın.</p>
+  </aside>
+</section>
+
+<!-- TAHMİN VE NEDENSELLİK -->
+<section class="slide">
+  <div class="kicker">Klasik ve nedensel makine öğrenmesi</div>
+  <h2>Tahmin mi, nedensellik mi? İki farklı politika sorusu</h2>
+  <div class="cols c2" style="margin-top:44px;gap:80px">
+    <div class="step">
+      <span class="label">Tahmin problemi</span>
+      <h3 style="margin:12px 0 14px">“Kim risk altında?”</h3>
+      <p class="small">Kleinberg vd. (2015) bunlara <b>tahmin politikası problemleri</b> diyor. Örnek: ABD'de kefalet kararları. Makine öğrenmesi modeli, hâkimlerle aynı tutukluluk oranında <b>suç oranını belirgin biçimde düşürebiliyordu</b> (Kleinberg vd., 2018).</p>
+      <p class="small" style="margin-top:14px"><b class="red">Dikkat!</b> Hollanda'daki skandal da bir risk modeliydi. Tahmin iyi olsa bile hedef değişken ve itiraz yolu yanlışsa sonuç felaket.</p>
+    </div>
+    <div class="step">
+      <span class="label">Nedensel problem</span>
+      <h3 style="margin:12px 0 14px">“Politika kime işe yarıyor?”</h3>
+      <p class="small">Ortalama etki yetmez. <b>Causal forest</b> (Wager &amp; Athey, 2018) ve <b>double machine learning</b> (Chernozhukov vd., 2018), etkinin kişiden kişiye nasıl değiştiğini tahmin eder.</p>
+      <p class="small" style="margin-top:14px">Örnek soru: Bir istihdam programı en çok hangi gruba fayda sağlıyor? Programı önce kime vermeliyiz?</p>
+    </div>
+  </div>
+  <p class="lede step" style="margin-top:40px;font-size:26px"><b>Ders:</b> İyi bir tahmin, iyi bir nedensel açıklama değildir. <b class="red">Sorunuz hangisi, önce onu bilin.</b></p>
+  <div class="foot">Kleinberg, Ludwig, Mullainathan &amp; Obermeyer (2015), <em>AER</em> 105(5) · Kleinberg vd. (2018), <em>QJE</em> 133(1) · Wager &amp; Athey (2018), <em>JASA</em> 113(523) · Chernozhukov vd. (2018), <em>Econometrics Journal</em> 21(1).</div>
+  <aside class="notes">
+    <p>Klasik makine öğrenmesine biraz daha yakından bakalım, çünkü kamuda iki farklı soru için kullanılıyor ve bunlar sık sık karıştırılıyor.</p>
+    <p>Birincisi tahmin sorusu: Kim risk altında, kimin başvurusu önce incelenmeli? Kleinberg ve arkadaşları bunlara "tahmin politikası problemleri" diyor. En bilinen örnekleri ABD'deki kefalet kararları. Modelin, hâkimlerle aynı tutukluluk oranını korurken suç oranını belirgin biçimde düşürebileceğini gösterdiler. Ama dikkat: Hollanda'daki skandal da bir risk modeliydi. Tahmin ne kadar iyi olursa olsun, hedef değişken yanlış seçildiyse ve itiraz yolu kapalıysa sonuç felaket olabiliyor.</p>
+    <p>İkincisi nedensel soru: Bu politika kime işe yarıyor? Burada ortalama etki yetmiyor. Causal forest ve double machine learning gibi yöntemler etkinin kişiden kişiye nasıl değiştiğini tahmin etmeye çalışıyor. Örneğin bir istihdam programının en çok hangi gruba fayda sağladığını.</p>
+    <p>Ders şu: İyi bir tahmin iyi bir nedensel açıklama değildir. Önce sorunuzun hangisi olduğunu bilin.</p>
+  </aside>
+</section>
+
+<!-- 5a · TOKEN ÖRNEĞİ -->
+<section class="slide">
+  <div class="kicker">Temel mekanizma · Örnek</div>
+  <h2>Bir kanun maddesi token'lara nasıl ayrılır?</h2>
+  <p class="src-text" style="margin-top:30px">“Bu Kanunun amacı, kişisel verilerin işlenmesinde başta özel hayatın gizliliği olmak üzere kişilerin temel hak ve özgürlüklerini korumak <span class="el">…</span>”</p>
+  <p class="small muted" style="margin-top:6px;font-size:16px">6698 sayılı Kişisel Verilerin Korunması Kanunu, Madde 1</p>
+  <div class="toks step" style="margin-top:26px"><span class="tok"><span class="tt">Bu</span><small>29920</small></span><span class="tok"><span class="tt"><span class="sp">·</span>Kan</span><small>22528</small></span><span class="tok"><span class="tt">unun</span><small>35633</small></span><span class="tok"><span class="tt"><span class="sp">·</span>amacı</span><small>165032</small></span><span class="tok"><span class="tt">,</span><small>11</small></span><span class="tok"><span class="tt"><span class="sp">·</span>kiş</span><small>57334</small></span><span class="tok"><span class="tt">isel</span><small>37194</small></span><span class="tok"><span class="tt"><span class="sp">·</span>ver</span><small>1245</small></span><span class="tok"><span class="tt">ilerin</span><small>74807</small></span><span class="tok"><span class="tt"><span class="sp">·</span>iş</span><small>13739</small></span><span class="tok"><span class="tt">len</span><small>3303</small></span><span class="tok"><span class="tt">mes</span><small>4613</small></span><span class="tok"><span class="tt">inde</span><small>8561</small></span><span class="tok"><span class="tt"><span class="sp">·</span>baş</span><small>13777</small></span><span class="tok"><span class="tt">ta</span><small>1524</small></span><span class="tok"><span class="tt"><span class="sp">·</span>özel</span><small>84521</small></span><span class="tok"><span class="tt"><span class="sp">·</span>hayat</span><small>78192</small></span><span class="tok"><span class="tt">ın</span><small>3681</small></span><span class="tok"><span class="tt"><span class="sp">·</span>giz</span><small>97985</small></span><span class="tok"><span class="tt">l</span><small>75</small></span><span class="tok"><span class="tt">ili</span><small>2751</small></span><span class="tok"><span class="tt">ği</span><small>20716</small></span><span class="tok"><span class="tt"><span class="sp">·</span>olmak</span><small>79360</small></span><span class="tok"><span class="tt"><span class="sp">·</span>üzere</span><small>94586</small></span><span class="tok"><span class="tt"><span class="sp">·</span>kiş</span><small>57334</small></span><span class="tok"><span class="tt">ilerin</span><small>74807</small></span><span class="tok"><span class="tt"><span class="sp">·</span>temel</span><small>104621</small></span><span class="tok"><span class="tt"><span class="sp">·</span>hak</span><small>24396</small></span><span class="tok"><span class="tt"><span class="sp">·</span>ve</span><small>1743</small></span><span class="tok"><span class="tt"><span class="sp">·</span>özg</span><small>148453</small></span><span class="tok"><span class="tt">ür</span><small>1948</small></span><span class="tok"><span class="tt">lük</span><small>88029</small></span><span class="tok"><span class="tt">lerini</span><small>41688</small></span><span class="tok"><span class="tt"><span class="sp">·</span>kor</span><small>11171</small></span><span class="tok"><span class="tt">um</span><small>394</small></span><span class="tok"><span class="tt">ak</span><small>422</small></span></div>
+  <div class="cols step" style="grid-template-columns:auto 1fr;gap:90px;margin-top:34px;align-items:center">
+    <div class="statrow"><div><div class="n">18</div><div class="t">kelime</div></div><div><div class="n r">36</div><div class="t">token</div></div></div>
+    <div class="nexttok"><span>Bu Kanunun amacı, kişisel ver</span><span class="qbox">?</span><span class="step" style="color:var(--accent);font-weight:700">→ ilerin</span><span class="small" style="font-family:var(--sans);font-size:19px;color:var(--muted);flex-basis:100%">Model her adımda yalnızca bunu tahmin eder: sıradaki token ne? Sonra ekler ve bir sonrakine geçer.</span></div>
+  </div>
+  <div class="foot">Token'lar GPT-4o'nun tokenizer'ı (o200k_base, <span class="mono">tiktoken</span>) ile ayrıldı. Kutuların altındaki sayılar token kimlikleridir; “·” kelime başındaki boşluğu gösterir.</div>
+  <aside class="notes">
+    <p>Yelpazenin soldaki kısmını gördük. Şimdi en sağa, büyük dil modellerine geçelim ve önce bu modellerin metni nasıl gördüğüne bakalım. "Token" kelimesini somut hâle getirelim. Ekranda KVKK'nın birinci maddesinin ilk kısmı var. Bunu GPT-4o'nun kullandığı tokenizer'la, yani metni parçalara ayıran araçla böldüm.</p>
+    <p>Gördüğünüz gibi model kelimeleri görmüyor, parçaları görüyor. "Kanunun" kelimesi "Kan" ve "unun" diye ikiye bölünüyor. "Kişisel" "kiş" ve "isel" oluyor. "Özgürlüklerini" dört parçaya ayrılıyor. Her parçanın bir numarası var; model aslında bu numaralarla çalışıyor.</p>
+    <p>18 kelimelik bu cümle 36 token ediyor, yani kelime başına iki token. Bunun sebebi Türkçenin eklemeli bir dil olması ve eğitim verisinde Türkçenin az olması. İngilizcede bu oran kelime başına bir token civarında. Pratik sonucu şu: Aynı metin Türkçede daha çok token tutuyor. Ücretli servislerde daha pahalı, modelin bağlam penceresine daha az metin sığıyor.</p>
+    <p>Alt satırda modelin asıl işi var. Metni "Bu Kanunun amacı, kişisel ver" noktasına kadar veriyoruz. Model şimdi tek bir şeyi tahmin ediyor: Sıradaki token ne? Burada doğru cevap "ilerin". Model bunu bir kez tahmin ediyor, metne ekliyor, sonra bir sonrakini tahmin ediyor. Uzun bir yanıt, bu adımın binlerce kez tekrarlanmasından ibaret.</p>
+  </aside>
+</section>
+
+<!-- 5 · LLM NEDİR -->
+<section class="slide">
+  <div class="kicker">Temel mekanizma</div>
+  <h2>Temel mekanizma: bir sonraki <em>token</em>ın tahmini</h2>
+  <div class="cols c3 ruled">
+    <div class="col step"><span class="label">İyi olduğu işler</span><p>Özetlemek, sınıflandırmak, çevirmek, taslak yazmak, binlerce metinde ortak örüntüyü bulmak.</p></div>
+    <div class="col step"><span class="label">Garanti etmediği şeyler</span><p>Bilginin doğru olması, güncel olması, kaynağın gerçekten var olması. Aynı soruya hep aynı yanıtı vermesi.</p></div>
+    <div class="col step"><span class="label">Kamu için anlamı</span><p><b class="red">Akıcı yazmak, doğru yazmak demek değil.</b> Model emin görünebilir. Bu, yanıtın doğru olduğunu göstermez.</p></div>
+  </div>
+  <div class="foot">Bender, Gebru, McMillan-Major &amp; Shmitchell (2021), <em>FAccT</em> · Huang vd. (2025), <em>ACM Transactions on Information Systems</em>.</div>
+  <aside class="notes">
+    <p>Bir büyük dil modeli, en yalın hâliyle, kendisine verilen metnin devamında hangi kelimenin gelme olasılığının yüksek olduğunu tahmin eden bir istatistiksel modeldir. Milyarlarca metin üzerinde eğitildiği için bu tahmin o kadar iyi hâle geliyor ki, ortaya çıkan şey bize "anlıyor" gibi görünüyor.</p>
+    <p>Bu mekanizmanın iki sonucu var. Birincisi, metin dönüştürme işlerinde olağanüstü iyiler: Bir raporu özetlemek, bin tane vatandaş yorumunu kategorilere ayırmak, bir mevzuat metnini sade dile çevirmek. İkincisi, doğruluk modelin hedefi değil. Model "doğru olanı" değil, "olası olanı" üretir. Çoğu zaman olası olan ile doğru olan örtüşür; örtüşmediği yerde ise halüsinasyon dediğimiz şey ortaya çıkar.</p>
+    <p>Bender ve arkadaşlarının 2021'deki meşhur "stokastik papağanlar" makalesi tam bu noktaya dikkat çekiyordu: Akıcı dil, anlamın ve doğruluğun garantisi değildir. Huang ve arkadaşlarının 2025'te yayımlanan kapsamlı taraması da halüsinasyonun bu modellerin yapısal bir özelliği olduğunu gösteriyor; tamamen ortadan kaldırılabilecek bir hata değil.</p>
+    <p>Kamu açısından mesaj şu: Modelin kendinden emin tonu bizi yanıltmamalı. Bir memurun yazdığı raporda dipnot uydurulması skandaldır; bir modelin dipnot uydurması ise, kontrol etmezsek, sıradan bir olaydır.</p>
+  </aside>
+</section>
+
+<!-- 5b · STOKASTİK PAPAĞAN TARTIŞMASI -->
+<section class="slide">
+  <div class="kicker">Tartışma · Stokastik papağan ve sonrası</div>
+  <h2>Dil modelleri yalnızca “stokastik papağan” mı?</h2>
+  <div class="cols c2" style="margin-top:34px;gap:64px">
+    <div>
+      <ul class="plain">
+        <li class="step small"><b>Bender vd. (2021):</b> Model, eğitim verisinde gördüğü kalıpları olasılıklara göre yeniden birleştirir. Anlamaz. Akıcı yazması anladığını göstermez.</li>
+        <li class="step small"><b>Sonraki çalışmalar</b> modelin içine baktı. Oyun tahtasının durumu (Li vd., 2023), şehirlerin konumu ve olayların tarihi (Gurnee &amp; Tegmark, 2024) modelin içinde temsil ediliyor. Model kafiyeli dize yazarken kafiyeyi <b>önceden seçiyor</b> (Lindsey vd., 2025).</li>
+        <li class="step small"><b>Yani:</b> “Sadece papağan” demek artık yetmiyor. Ama modelin insan gibi anladığı da kanıtlanmış değil. Tartışma sürüyor (Mitchell &amp; Krakauer, 2023).</li>
+        <li class="step small"><b class="red">Dikkat! Halüsinasyon hâlâ var.</b> Model ne kadar iyiyse, yanlışı da o kadar inandırıcı söyler.</li>
+      </ul>
+    </div>
+    <div>
+      <figure class="paper"><img src="assets/makaleler/bender2021.png" alt="Bender vd. (2021), FAccT makalesinin ekran görüntüsü"><figcaption>Bender vd. (2021), FAccT · <a href="https://doi.org/10.1145/3442188.3445922" target="_blank" rel="noopener">https://doi.org/10.1145/3442188.3445922</a></figcaption></figure>
+      <figure class="paper"><img src="assets/makaleler/mitchell2023.png" alt="Mitchell &amp; Krakauer (2023), PNAS makalesinin ekran görüntüsü"><figcaption>Mitchell &amp; Krakauer (2023), PNAS · <a href="https://arxiv.org/abs/2210.13966" target="_blank" rel="noopener">https://arxiv.org/abs/2210.13966</a></figcaption></figure>
+    </div>
+  </div>
+  <div class="foot">Li vd. (2023), <em>ICLR</em> · Gurnee &amp; Tegmark (2024), <em>ICLR</em> · Lindsey vd. (2025), <em>Transformer Circuits</em> · Mitchell &amp; Krakauer (2023), <em>PNAS</em> 120(13).</div>
+  <aside class="notes">
+    <p>Bir önceki slayttaki "bir sonraki kelimeyi tahmin eder" tanımı teknik olarak doğru, ama bu tanımdan modelin neler yapabileceğine dair güçlü sonuçlar çıkarmak konusunda dikkatli olmalıyız.</p>
+    <p>2021'de Bender ve arkadaşları bu modelleri "stokastik papağan" olarak nitelendirdi: Model, gördüğü metinlerdeki kalıpları olasılıklara göre yeniden birleştiriyor, ama söylediğinin ne anlama geldiğine dair bir temsili yok. Bu benzetme o dönem için çok yerindeydi ve özellikle akıcılığı anlamla karıştırmamamız gerektiği konusunda hâlâ geçerli.</p>
+    <p>Ancak son birkaç yılın yorumlanabilirlik çalışmaları tabloyu biraz karmaşıklaştırdı. Li ve arkadaşları yalnızca Othello hamle dizileriyle eğitilen bir modelin içinde tahtanın durumunu temsil eden yapılar buldu. Gurnee ve Tegmark, büyük modellerin iç temsillerinden şehirlerin koordinatlarını ve olayların tarihlerini doğrusal olarak okuyabildiklerini gösterdi. Anthropic'ten Lindsey ve arkadaşları da modelin kafiyeli bir dize yazarken kafiye sözcüğünü önceden seçip cümleyi ona göre kurduğunu gösterdi. Bunlar "yalnızca bir sonraki kelimeye bakan papağan" tablosuyla tam uyuşmuyor.</p>
+    <p>Bu yüzden bence şunu söylemek dürüst olur: Stokastik papağan noktasının ötesine geçmiş olabiliriz. Ama bu, modellerin insan gibi anladığı anlamına gelmiyor; Mitchell ve Krakauer'in PNAS'taki değerlendirmesi bu tartışmanın hâlâ açık olduğunu gayet iyi özetliyor.</p>
+    <p>Ve kamu açısından asıl önemli nokta değişmedi: Halüsinasyon sürüyor. Hatta model daha yetenekli hâle geldikçe yanlış bilgiyi daha akıcı ve daha ikna edici biçimde sunabiliyor. Halüsinasyona üçüncü bölümde ayrıca döneceğim.</p>
+  </aside>
+</section>
+
+<!-- 6 · JAGGED FRONTIER -->
+<section class="slide">
+  <div class="kicker">Kanıt · Saha deneyi</div>
+  <h2>“Pürüzlü sınır”: performans göreve göre değişir</h2>
+  <div class="cols c2" style="margin-top:40px;gap:72px">
+    <div>
+      <div class="step" style="display:flex;gap:28px;align-items:baseline"><div class="bigstat" style="font-size:80px;min-width:260px">+%40</div><p class="small">Modelin iyi olduğu görevlerde çıktı kalitesi. Danışmanlar ayrıca <b>%12 daha fazla</b> görevi <b>%25 daha hızlı</b> bitirdi.</p></div>
+      <div class="step" style="display:flex;gap:28px;align-items:baseline;margin-top:30px"><div class="bigstat" style="font-size:80px;min-width:260px">−19</div><p class="small">Modelin <b class="red">kötü olduğu</b> görevde doğru cevabı bulma olasılığı 19 puan <b class="red">düştü</b>.</p></div>
+      <p class="step small" style="margin-top:30px;border-left:2px solid var(--accent);padding-left:22px"><b>Sorun:</b> Modelin hangi işte iyi olduğunu önceden bilmiyoruz. <b class="red">Bunu kendi işlerimizde test etmeden öğrenemeyiz.</b></p>
+    </div>
+    <div>
+      <figure class="paper"><img src="assets/makaleler/dellacqua2023.png" alt="Dell'Acqua vd. (2023), HBS Working Paper 24-013 makalesinin ekran görüntüsü"><figcaption>Dell'Acqua vd. (2023), HBS Working Paper 24-013 · <a href="https://www.hbs.edu/faculty/Pages/item.aspx?num=64700" target="_blank" rel="noopener">https://www.hbs.edu/faculty/Pages/item.aspx?num=64700</a></figcaption></figure>
+    </div>
+  </div>
+  <div class="foot">Dell'Acqua, McFowland, Mollick vd. (2026). Navigating the jagged technological frontier. <em>Organization Science</em> (ilk sürüm: HBS Working Paper 24-013, 2023) · 758 BCG danışmanı.</div>
+  <aside class="notes">
+    <p>Bu modellerin performansını anlamak için en çok alıntılanan saha deneylerinden birine bakalım. Harvard'dan Dell'Acqua ve arkadaşları, Boston Consulting Group'ta çalışan 758 danışmanla bir deney yaptılar. Bir gruba GPT-4 erişimi verildi, diğerine verilmedi. Çalışma 2023'te çalışma makalesi olarak çıktı, 2026'da Organization Science'ta yayımlandı.</p>
+    <p>Modelin iyi olduğu görevlerde, yani "sınırın içinde" kalan görevlerde, yapay zekâ kullanan danışmanlar yaklaşık yüzde 12 daha fazla görev tamamladı, yüzde 25 daha hızlı çalıştı ve çıktılarının kalitesi yüzde 40'tan fazla yükseldi.</p>
+    <p>Ama işin asıl ilginç kısmı şu: Araştırmacılar bilerek bir görevi modelin yeteneğinin hemen dışına koydular. Bu görevde yapay zekâ kullanan danışmanların doğru sonuca ulaşma olasılığı yaklaşık 19 yüzde puan düştü. Çünkü model yanlış ama çok ikna edici bir yanıt verdi ve insanlar ona güvendi.</p>
+    <p>Yazarlar buna "pürüzlü sınır" diyor. Sınır düz bir çizgi değil; birbirine çok benzeyen iki görevden biri içeride, diğeri dışarıda olabilir. Kamu açısından ders şu: Bir bakanlıkta, bir belediyede bu araçları kullanmadan önce, kendi görevlerimiz üzerinde küçük testler yapmamız gerekiyor. Başka bir kurumun başarı hikâyesi bizim görevimizde de başarılı olacağı anlamına gelmiyor.</p>
+  </aside>
+</section>
+
+<!-- 7b · LAN, ZHANG & WANG (2026) -->
+<section class="slide">
+  <div class="kicker">Araştırma perspektifi · Lan, Zhang &amp; Wang (2026)</div>
+  <h2>Üç yöntem geleneğinde dil modelleri</h2>
+  <div class="cols c46" style="margin-top:34px;gap:56px">
+    <div>
+      <figure class="paper"><img src="assets/makaleler/lan2026_ust.png" alt="Lan, Zhang &amp; Wang (2026) makalesinin ekran görüntüsü"><figcaption>Lan, Zhang &amp; Wang (2026), <i>HSSC</i> 13, 2195 · <a href="https://www.nature.com/articles/s41599-026-08575-0" target="_blank" rel="noopener">https://www.nature.com/articles/s41599-026-08575-0</a></figcaption></figure>
+    </div>
+    <div>
+      <table class="t compact" style="margin-top:0">
+        <tr><th style="width:20%">Gelenek</th><th style="width:42%">Dil modelinin katkısı</th><th>Sınır</th></tr>
+        <tr class="step"><td>Nitel</td><td>Metinleri tanımak, ilgili pasajları bulmak, ön kodlama. Hazır bir kod şemasını tutarlı uygulamak.</td><td>Yorumlamak araştırmacının işi.</td></tr>
+        <tr class="step"><td>Nicel</td><td>Politika metninden değişken üretmek. Ucuz etiketleme.</td><td><b class="red">Model etiketi hatalıdır.</b> Regresyona doğrudan koyarsanız sonuç yanlı çıkabilir.</td></tr>
+        <tr class="step"><td>Simülasyon</td><td>Rolü, hedefi ve belleği olan ajanlar. Senaryo ve hipotez üretmek.</td><td>Yanıtlar birbirine çok benzer. <b>Keşif için kullanılır, çıkarım için değil.</b></td></tr>
+      </table>
+      <p class="small step" style="margin-top:18px;font-size:19px"><b>Yazarlara göre</b> dil modelleri yeni bir paradigma değil. Büyük veriyle başlayan araştırmanın bir devamı. İşe yarayıp yaramadıkları <b>doğrulamaya</b> bağlı.</p>
+    </div>
+  </div>
+  <div class="foot">Lan, Zhang &amp; Wang (2026), <em>Humanities and Social Sciences Communications</em> 13, 2195 · “Methodological opportunities” bölümü.</div>
+  <aside class="notes">
+    <p>Kamu politikası araştırması açısından son dönemde çıkan derli toplu bir çerçeve çalışması var: Lan, Zhang ve Wang'ın 2026'da Humanities and Social Sciences Communications'ta yayımlanan makalesi. Sistematik bir tarama değil, kavramsal bir sentez; ama kamu politikası araştırması için dil modellerinin nerede işe yaradığını ve nerede durmamız gerektiğini düzenli biçimde ortaya koyuyor.</p>
+    <p>Yazarlar dil modellerini yeni ve bağımsız bir araştırma paradigması olarak görmüyor. Onlara göre bu modeller, büyük veri ile başlayan veri yoğun araştırmanın genişletilmiş bir uzantısı. Yani nitel araştırmanın, nicel analizin ve simülasyonun kendi geçerlilik ölçütleri hâlâ geçerli; dil modeli bu ölçütleri devre dışı bırakmıyor.</p>
+    <p>Tablodaki üç satır makalenin ana argümanını özetliyor. Nitel araştırmada model, binlerce sayfalık bir derlemde ilgili pasajları bulmak, ön kodlama yapmak ya da önceden tanımlanmış bir kod şemasını tutarlı uygulamak için kullanılabilir; ama anlamı kuran ve kuramla bağlantıyı yapan araştırmacıdır. Nicel analizde politika metinlerinden değişken üretmek mümkün; ama bu değişkenler ölçüm hatası taşır ve doğrudan regresyona konduğunda tahminleri yanlı hâle getirebilir. Simülasyonda ise ajanlar daha zengin, ama sentetik örneklemlerin varyansı düşük ve alt gruplar arasındaki farkları iyi yakalayamıyor; yazarlar bu yüzden simülasyonu keşif amaçlı bir araç olarak konumluyor.</p>
+  </aside>
+</section>
+
+<!-- 7c · OPB ÇERÇEVESİ -->
+<section class="slide">
+  <div class="kicker">Araştırma perspektifi · Normatif standartlar</div>
+  <h2>“Amaç–Yol–Sınır” (Objective–Path–Boundary) çerçevesi</h2>
+  <div class="cols c3 ruled" style="margin-top:40px">
+    <div class="col step"><span class="label">Amaç · Güvenilirlik</span><p>Model, sürüm ve istemi kaydedin. Sonuç başka model ya da istemle değişiyor mu, bakın. İnsan etiketiyle karşılaştırın. Önemli bilgileri kaynağından kontrol edin.</p></div>
+    <div class="col step"><span class="label">Yol · Standart protokoller</span><p>İstem yazmak da bir yöntem kararıdır. Pilot testle geliştirilir. Model adı, sürümü, tarih, istem ve doğrulama raporlanır. Hipotez test ediyorsanız <b>ön kayıt</b> yapın.</p></div>
+    <div class="col step"><span class="label">Sınır · Değer denetimi</span><p>Eğitim verisi ağırlıkla Batılı ve İngilizce. Güven, meşruiyet gibi kavramları yerel bağlama göre tanımlayın. <b class="red">Sorumluluk her zaman insanda ve kurumdadır.</b></p></div>
+  </div>
+  <p class="step lede" style="margin-top:40px"><b class="red">Riskle orantılı doğrulama:</b> Karar ne kadar önemli ve konu ne kadar hassassa, o kadar çok doğrulama.</p>
+  <div class="foot">Lan, Zhang &amp; Wang (2026), <em>Humanities and Social Sciences Communications</em> 13, 2195 · “Normative standards” bölümü.</div>
+  <aside class="notes">
+    <p>Makalenin ikinci katkısı normatif bir çerçeve. Yazarlar buna "Amaç–Yol–Sınır" diyor; İngilizcesiyle Objective–Path–Boundary.</p>
+    <p>Amaç güvenilirlik. Burada güvenilirlik, klasik ölçüm tutarlılığından daha geniş tanımlanıyor: Hangi modeli, hangi sürümle, hangi ayarlarla ve hangi istemle kullandığınızı kayıt altına almak; farklı modeller ve farklı istem ifadeleriyle sonucun değişip değişmediğine bakmak; model çıktısını insan etiketleriyle karşılaştırmak. Ayrıca önemli bir olgusal iddia varsa, kaynağından kontrol etmek.</p>
+    <p>Yol standart protokoller. İstem yazmak "teknik bir ayrıntı" değil, yöntemsel bir tercih. Bu yüzden raporlanmalı: model adı, sürümü, erişim tarihi, istem şablonları, doğrulama stratejisi. Doğrulayıcı çalışmalarda ön kayıt öneriliyor; çünkü istemi sonuç istediğimiz gibi çıkana kadar değiştirmek, p-hacking'in yeni bir biçimi olabilir.</p>
+    <p>Sınır değer denetimi. Eğitim verisinde Batı ve İngilizce metinlerin ağırlığı var. Türkiye gibi bir bağlamda güven, meşruiyet, katılım gibi kavramları ölçerken bunu özellikle dikkate almak gerekiyor. Ve sorumluluk her zaman insanda ve kurumda kalıyor; model akademik, hukuki ya da siyasi sorumluluk taşıyamaz.</p>
+    <p>Son satırdaki "riskle orantılı doğrulama" fikrini önemli buluyorum. Her çalışmanın tüm derlemi üç ticari modelle çalıştırması gerekmiyor; bu, kaynakları kısıtlı kurumları dışarıda bırakır. Doğrulamanın yoğunluğu sonucun ne kadar önemli olduğuna ve konunun ne kadar hassas olduğuna göre belirlenmeli, ve bu tercih gerekçesiyle raporlanmalı.</p>
+    <p>Sorumluluk insanda ve kurumda dedik. Peki kurumun içinde tam olarak kimde?</p>
+  </aside>
+</section>
+
+<!-- 7 · KAMU YÖNETİMİ -->
+<section class="slide">
+  <div class="kicker">Kamu yönetimi perspektifi</div>
+  <h2>Sokak düzeyinden sistem düzeyine bürokrasi</h2>
+  <div class="cols c64">
+    <div class="col">
+      <p class="lede" style="margin-top:0">Takdir yetkisi kaybolmuyor. <b>Memurun masasından sistemi tasarlayanın masasına geçiyor.</b> Kararı kimin verdiği görünmedikçe <b class="red">hesap sormak zorlaşıyor.</b></p>
+    </div>
+    <div class="col">
+      <ul class="plain">
+        <li class="step small"><b>Bovens &amp; Zouridis (2002):</b> “Sokak düzeyi” bürokrasiden “sistem düzeyi” bürokrasiye geçiş.</li>
+        <li class="step small"><b>Bullock (2019); Young, Bullock &amp; Lecy (2019):</b> Takdir yetkisini artık yapay zekâ da kullanıyor.</li>
+        <li class="step small"><b>Margetts &amp; Dorobantu (2019):</b> Asıl fırsat memurun yerine makine koymak değil. Devletin kendi verisini daha iyi tanıması.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot">Bovens &amp; Zouridis (2002), <em>Public Administration Review</em> 62(2) · Bullock (2019), <em>American Review of Public Administration</em> 49(7) · Young, Bullock &amp; Lecy (2019), <em>Perspectives on Public Management and Governance</em> 2(4) · Margetts &amp; Dorobantu (2019), <em>Nature</em> 568.</div>
+  <aside class="notes">
+    <p>Konuya kamu yönetimi literatürüyle bağlayalım. Michael Lipsky'nin klasik "sokak düzeyi bürokrasi" kavramını hatırlarsınız: Politikayı aslında sahadaki memur, öğretmen, polis uygular ve onların takdir yetkisi politikanın gerçekte ne olduğunu belirler.</p>
+    <p>Bovens ve Zouridis 2002'de, bilgisayarlaşmayla birlikte bu takdir yetkisinin sahadaki memurdan sistemi tasarlayanlara, yani yazılımcılara, veri analistlerine, hukukçulara kaydığını yazdılar ve buna "sistem düzeyi bürokrasi" dediler. Bullock ve Young ile arkadaşları da yapay zekânın takdir yetkisinin yeni bir taşıyıcısı olduğunu söylüyor: Bir modelin hangi başvuruyu "riskli" bulduğu, aslında bir takdir kararı.</p>
+    <p>Bunun pratik sonucu şu: Bir dil modeli bir başvuruyu özetlediğinde, neyi öne çıkarıp neyi dışarıda bırakacağına karar veriyor. Bu küçük bir teknik detay gibi görünse de aslında bir takdir kullanımıdır ve görünmezdir.</p>
+    <p>Margetts ve Dorobantu'nun Nature'daki yorum yazısı ise iyimser tarafı hatırlatıyor: Yapay zekânın devlete en büyük katkısı memurları ikame etmek değil; devletin kendi verisini, kendi vatandaşını daha iyi anlamasını sağlamak olabilir. Bugünkü sunumun geri kalanında bu iki tarafı dengede tutmaya çalışacağım.</p>
+  </aside>
+</section>
+
+<!-- 8 · BÖLÜM II -->
+<section class="slide section-slide">
+  <div class="big">II</div>
+  <h2>Politika döngüsünde yapay zekâ</h2>
+  <p>Gündem belirlemeden değerlendirmeye</p>
+  <aside class="notes"><p>İkinci bölüm: Politika döngüsü boyunca somut kullanım alanları.</p></aside>
+</section>
+
+<!-- 9 · POLİTİKA DÖNGÜSÜ (etkileşimli) -->
+<section class="slide">
+  <div class="kicker">Etkileşimli · Bir aşama seçin</div>
+  <h2>Politika döngüsünün aşamalarında kullanım alanları</h2>
+  <div class="pick">
+    <div class="pick-list">
+      <button class="pick-btn on" data-k="a"><span class="n">01</span>Gündem belirleme</button>
+      <button class="pick-btn" data-k="b"><span class="n">02</span>Politika tasarımı</button>
+      <button class="pick-btn" data-k="c"><span class="n">03</span>Karar ve müzakere</button>
+      <button class="pick-btn" data-k="d"><span class="n">04</span>Uygulama</button>
+      <button class="pick-btn" data-k="e"><span class="n">05</span>İzleme ve değerlendirme</button>
+    </div>
+    <div>
+      <div class="pick-panel on" data-k="a"><h3>Toplum neyi konuşuyor?</h3>
+        <p>Meclis tutanakları, haberler, vatandaş başvuruları, sosyal medya. Bunları konuya ve tutuma göre ayırmak.</p>
+        <div class="cols c2"><div class="col card"><span class="label">Kullanım</span><p>Sınıflandırma, konu modelleme, tutum analizi. Yeni sorunları erken görmek.</p></div>
+        <div class="col card"><span class="label red">Risk</span><p>İnternette sesi çok çıkanı <b class="red">kamuoyu sanmak.</b> Çevrimiçi metin toplumu temsil etmez.</p></div></div>
+        <p class="ref">Grimmer &amp; Stewart (2013) · Törnberg (2024) · Baumann vd. (2025)</p></div>
+      <div class="pick-panel" data-k="b"><h3>Hangi seçenekler var?</h3>
+        <p>Kanıtları derlemek, ülkelerin mevzuatını karşılaştırmak, etki analizi taslağı yazmak.</p>
+        <div class="cols c2"><div class="col card"><span class="label">Kullanım</span><p>Literatür taraması, uzun raporları karşılaştırmak, öneriye karşı argüman üretmek (“kırmızı takım”).</p></div>
+        <div class="col card"><span class="label red">Risk</span><p><b class="red">Var olmayan kaynak.</b> Eski veri. ABD deneyimini her yerde geçerli sanmak.</p></div></div>
+        <p class="ref">Bail (2024), <i>PNAS</i> · Huang vd. (2025), <i>ACM TOIS</i> · Park vd. (2024)</p></div>
+      <div class="pick-panel" data-k="c"><h3>Farklı görüşler nasıl buluşur?</h3>
+        <p>İstişare yanıtlarını özetlemek, ortak zemin metni hazırlamak, büyük çevrimiçi tartışmaları yönetmek.</p>
+        <div class="cols c2"><div class="col card"><span class="label">Kullanım</span><p>Habermas Makinesi gibi arabulucu sistemler. Polis gibi platformlarda görüş gruplarını özetlemek.</p></div>
+        <div class="col card"><span class="label red">Risk</span><p><b class="red">Azınlık görüşü ortalama metinde kaybolur.</b> Gündemi kim belirliyor?</p></div></div>
+        <p class="ref">Tessler vd. (2024), <i>Science</i> · Small vd. (2023)</p></div>
+      <div class="pick-panel" data-k="d"><h3>Hizmet vatandaşa nasıl ulaşır?</h3>
+        <p>Vatandaşın sorusunu yanıtlayan asistanlar, başvuru işleme, form doldurmaya yardım, iç yazışmaları özetlemek.</p>
+        <div class="cols c2"><div class="col card"><span class="label">Kullanım</span><p>Estonya'nın Bürokratt ağı. Memurlar için iç asistanlar.</p></div>
+        <div class="col card"><span class="label red">Risk</span><p>Yanlış bilgi yüzünden <b class="red">hak kaybı.</b> Hata olunca sorumlu kim, belli değil.</p></div></div>
+        <p class="ref">Alon-Barkat &amp; Busuioc (2023), <i>JPART</i> · Busuioc (2021), <i>PAR</i></p></div>
+      <div class="pick-panel" data-k="e"><h3>Politika işe yaradı mı?</h3>
+        <p>Açık uçlu geri bildirimleri kodlamak, uygulama raporlarını taramak.</p>
+        <div class="cols c2"><div class="col card"><span class="label">Kullanım</span><p>Binlerce şikâyetten tema çıkarmak. İnsan kodlayıcının yetişemediği hacimde çalışmak.</p></div>
+        <div class="col card"><span class="label red">Risk</span><p><b class="red">Doğrulanmamış etiket, ölçüm değildir.</b> İnsan etiketiyle karşılaştırın.</p></div></div>
+        <p class="ref">Ziems vd. (2024), <i>Computational Linguistics</i> · Baumann vd. (2025)</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Burada klasik politika döngüsünü kullanıyorum: gündem belirleme, politika tasarımı, karar ve müzakere, uygulama, izleme ve değerlendirme. Soldan bir aşamaya tıkladığımda sağda o aşamadaki kullanımlar ve riskler çıkıyor.</p>
+    <p>Gündem belirlemede en güçlü kullanım büyük metin yığınlarını anlamlandırmak. Meclis tutanakları, haberler, CİMER türü başvurular. Ama risk şu: Sosyal medyada sesi yüksek olan kesimi toplumun kendisi sanmak. Bunu ikinci oturumda ayrıntılı konuşacağız.</p>
+    <p>Politika tasarımında modeller iyi bir araştırma asistanı olabilir: Literatür taraması, farklı ülkelerin düzenlemelerini karşılaştırmak. Benim en sevdiğim kullanım "kırmızı takım": Hazırladığınız politika önerisini modele verip "bunun en güçlü üç eleştirisi ne olurdu" diye sormak.</p>
+    <p>Karar ve müzakerede, birazdan ayrıntısına gireceğim Habermas Makinesi gibi deneyler var. Uygulamada ise Estonya'nın Bürokratt adlı kamu hizmeti asistan ağı iyi bir örnek. Değerlendirme aşamasında da açık uçlu geri bildirimlerin kodlanması öne çıkıyor.</p>
+    <p>Her panelde kırmızı yazılı bir risk kutusu var; çünkü her kullanımın kendine özgü bir hata türü var. Şimdi bunlardan birkaçına daha yakından bakalım.</p>
+  </aside>
+</section>
+
+<!-- 10 · METİN VERİ OLDU -->
+<section class="slide">
+  <div class="kicker">Gündem belirleme · Metin olarak veri</div>
+  <h2>Metin, politika analizi için bir veri kaynağı</h2>
+  <div class="cols c46">
+    <div class="col">
+      <div class="label" style="margin-bottom:16px">2023 → 2025: ne değişti?</div>
+      <p class="small"><b>2023 · Gilardi vd.:</b> ChatGPT beş görevin dördünde kitle çalışanlarından iyi. Etiket başına <span class="mono red">&lt; 0,003 $</span>.</p>
+      <p class="small" style="margin-top:10px"><b>2024 · Törnberg:</b> GPT-4 siyasi paylaşımlarda <b>uzman kodlayıcıları</b> da geçti.</p>
+      <p class="small" style="margin-top:10px"><b class="red">Dikkat! 2025 · Baumann vd.:</b> 21 çalışmadaki 37 görevi 18 modelle tekrarladılar. En iyi modellerde bile hipotezlerin <b class="red">yaklaşık üçte birinde yanlış sonuç</b> çıktı.</p>
+      <div style="margin-top:18px"><figure class="paper"><img style="max-height:96px;object-fit:cover;object-position:top" src="assets/makaleler/gilardi2023.png" alt="Gilardi, Alizadeh &amp; Kubli (2023), PNAS makalesinin ekran görüntüsü"><figcaption>Gilardi, Alizadeh &amp; Kubli (2023), PNAS · <a href="https://doi.org/10.1073/pnas.2305016120" target="_blank" rel="noopener">https://doi.org/10.1073/pnas.2305016120</a></figcaption></figure></div>
+    </div>
+    <div class="col">
+      <div class="label" style="margin-bottom:16px">Metin-veri analizinin dört ilkesi</div>
+      <ol class="num">
+        <li class="step">Dilin tüm nicel modelleri yanlıştır, ama bazıları yararlıdır.</li>
+        <li class="step">Nicel yöntemler insanı <i>güçlendirir</i>, yerine geçmez.</li>
+        <li class="step">Her iş için en iyi tek bir yöntem yoktur.</li>
+        <li class="step"><b class="red">Doğrula, doğrula, doğrula.</b></li>
+      </ol>
+    </div>
+  </div>
+  <div class="foot">Grimmer &amp; Stewart (2013), <em>Political Analysis</em> 21(3) · Gilardi vd. (2023), <em>PNAS</em> 120(30) · Törnberg (2024), <em>Social Science Computer Review</em> · Baumann vd. (2025), arXiv:2509.08825.</div>
+  <aside class="notes">
+    <p>Gündem belirleme kısmına biraz daha yakından bakalım. 2023'te PNAS'ta yayımlanan Gilardi ve arkadaşlarının çalışması bir dönüm noktası oldu. Siyasi içerikli tweet'leri ve haber metinlerini konu, tutum gibi kategorilere ayırma görevlerinde ChatGPT'yi Amazon Mechanical Turk'teki kitle çalışanlarıyla karşılaştırdılar. Model, hiç örnek görmeden, yani sıfır örnekli öğrenmeyle, çoğu görevde kitle çalışanlarından daha iyi performans gösterdi ve etiket başına maliyeti 0,003 doların altındaydı. Bir yıl sonra Törnberg, GPT-4'ün siyasi paylaşımları kodlamada uzman kodlayıcıları da geçtiğini gösterdi.</p>
+    <p>Ama 2025'te gelen bir çalışma tabloyu dengeliyor. Baumann ve arkadaşları 21 yayımlanmış sosyal bilim çalışmasındaki 37 etiketleme görevini 18 farklı modelle yeniden yaptılar. En güçlü modellerde bile hipotezlerin yaklaşık üçte birinde yanlış sonuca varıldı; küçük modellerde bu oran yarıya çıkıyor. Bunun adını "LLM hacking" koydular: Hangi modeli, hangi istemi seçtiğiniz sonucu değiştirebiliyor. Yani etiketler tek tek iyi görünse bile, vardığınız bilimsel sonuç yanlış olabilir.</p>
+    <p>Bu ne demek? Eskiden bir bakanlığın bir yıl boyunca gelen 50 bin vatandaş başvurusunu okuyup kategorilere ayırması aylarca insan emeği gerektiriyordu. Bugün bu iş birkaç saatte ve çok düşük maliyetle yapılabiliyor.</p>
+    <p>Ama sağdaki dört ilkeye dikkatinizi çekmek istiyorum. Bunlar Grimmer ve Stewart'ın 2013'teki klasik makalesinden. Dil modelleri ortaya çıkmadan on yıl önce yazıldı ama bugün hâlâ geçerliliğini koruyor. Dördüncü ilke özellikle önemli: Doğrula, doğrula, doğrula. Model size bir etiket verdiğinde, o etiketin doğru olduğunu ancak bir insan örneklemiyle karşılaştırarak bilebilirsiniz. Bunun nasıl yapılacağını ikinci oturumda sayılarla göstereceğim.</p>
+  </aside>
+</section>
+
+<!-- KENDİ ÇALIŞMAM · BERT -->
+<section class="slide">
+  <div class="kicker">Kendi çalışmamdan · İnce ayarlı BERT</div>
+  <h2>Türk haber medyasında dil modeliyle yeniden yazılmış haberler</h2>
+  <div class="cols" style="grid-template-columns:1fr 1.15fr;gap:80px;margin-top:40px;align-items:end">
+    <div>
+      <ul class="plain">
+        <li class="small step"><b>Eğitim verisi:</b> 2021'den (ChatGPT öncesi) üç gazeteden insan yazımı haberler + aynı haberlerin ChatGPT ile yeniden yazılmış hâlleri. Toplam <b>3.600</b> haber.</li>
+        <li class="small step"><b>Model:</b> Türkçe BERT (<span class="mono" style="font-size:18px">dbmdz/bert-base-turkish-cased</span>), ince ayar. Test setinde F1 = <b>0,97</b>.</li>
+        <li class="small step"><b>Uygulama:</b> 2023–2026 arasından 3.600 yeni haber. Ortalama <b class="red">%2,5</b>'i dil modeliyle yeniden yazılmış ya da düzeltilmiş görünüyor.</li>
+        <li class="small step"><b class="red">Dikkat!</b> Yeni haberlerde gerçek etiket yok. Yani bu oran bir <b>tahmin</b>; insan etiketleriyle doğrulanması gerekiyor.</li>
+      </ul>
+    </div>
+    <div class="step">
+      <div class="label" style="margin-bottom:22px">Dil modeliyle yeniden yazıldığı tahmin edilen haber oranı (%) · üç gazetenin ortalaması</div>
+      <div class="bars" style="height:330px">
+        <div class="b hi"><div class="v">2,9</div><div class="bar" style="height:86%"></div></div>
+        <div class="b"><div class="v">2,5</div><div class="bar" style="height:75%"></div></div>
+        <div class="b"><div class="v">2,0</div><div class="bar" style="height:61%"></div></div>
+        <div class="b part"><div class="v">2,5<small>yalnızca Ocak</small></div><div class="bar" style="height:74%"></div></div>
+      </div>
+      <div class="bars-x"><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+    </div>
+  </div>
+  <div class="foot">Özdemir, O. (2026). From perceptions to evidence: Detecting AI-generated content in Turkish news media with a fine-tuned BERT classifier. Hakem değerlendirmesinde · Oranlar makaledeki Tablo 5'ten, üç gazetenin yıllık ortalaması.</div>
+  <aside class="notes">
+    <p>Burada kendi çalışmamdan bir örnek vereyim, çünkü büyük dil modeli dışındaki bir yaklaşımın nasıl iş gördüğünü güzel gösteriyor. Soru şu: Türk haber sitelerinde dil modeliyle yeniden yazılmış haber ne kadar?</p>
+    <p>Bunun için büyük bir sohbet modeline "bu haberi yapay zekâ mı yazdı" diye sormadım. Onun yerine çok daha küçük, Türkçe için eğitilmiş bir BERT modelini kendi verimle ince ayarladım. Eğitim için 2021'den, yani ChatGPT öncesinden haberler topladım; bunlar insan yazımı. Aynı haberleri ChatGPT'ye gazetenin üslubuyla yeniden yazdırdım; bunlar da yapay zekâ sınıfı. Model test setinde yüzde 97 civarında F1 aldı.</p>
+    <p>Sonra modeli 2023-2026 arasındaki yeni haberlere uyguladım. Ortalama yüzde 2,5 civarında haber dil modeliyle yeniden yazılmış görünüyor. En yüksek oran 2023'te. 2026 çubuğu taralı, çünkü sadece Ocak ayını kapsıyor.</p>
+    <p>Ama dikkat: Yeni haberlerde gerçek etiket yok. Yani bu oran bir tahmin. Bugün sürekli söylediğimiz şeyi kendi çalışmama da uyguluyorum: İnsan etiketleriyle doğrulamadan bu sayıyı kesin bir ölçüm gibi sunmamak gerekiyor.</p>
+  </aside>
+</section>
+
+<!-- 11 · YZ MECLİSİ -->
+<section class="slide">
+  <div class="kicker">Politika tasarımı · Simülasyon</div>
+  <h2>Politika simülasyonu: dil modeli ajanlarıyla müzakere</h2>
+  <div class="cols c3 ruled" style="margin-top:40px">
+    <div class="col step"><span class="label">Belçika · Flaman koalisyonu</span><p>Üç partiyi temsil eden ajanlar bir koalisyon metninde anlaştı. Metnin yaklaşık <b>%14'ü</b> yeni ortak çözümlerden oluşuyordu.</p></div>
+    <div class="col step"><span class="label">AB Konseyi · 26 ülke</span><p>Ajanlar kutuplaştı. Ortadaki ülkeler iki tarafı buluşturdu.</p></div>
+    <div class="col step"><span class="label">ABD Senatosu · İstihbarat Komitesi</span><p>Partizan başlayan ajanlar yeni bilgi gelince ortak noktada buluştu.</p></div>
+  </div>
+  <div class="step" style="margin-top:44px;border-left:2px solid var(--accent);padding-left:26px;max-width:1250px">
+    <p><b class="red">Dikkat!</b> Modeller bütçe ve oran gibi ayrıntıları <b class="red">uydurdu.</b> Ayrıca bu müzakerelerin sonucu eğitim verisinde var. Model uzlaşmayı kendisi mi buldu, yoksa hatırladı mı? Bilmiyoruz.</p>
+    <p style="margin-top:14px"><b>Bu makalelerden ders:</b> Simülasyon bir düşünce deneyidir. <b>Tahmin değildir.</b></p>
+  </div>
+  <div class="foot">Van Mulders, Bogaert &amp; Van den Poel (2026), arXiv:2607.15095 · Sheldon, Laver &amp; Jankin (2026), OpenReview · Baker &amp; Azher (2024), arXiv:2406.18702 · Ayrıca: Park vd. (2023), <em>UIST</em>; Park vd. (2024), arXiv:2411.10109 · Özdemir, T24.</div>
+  <aside class="notes">
+    <p>Politika tasarımında son iki yılın en heyecan verici, ama aynı zamanda en dikkatli olunması gereken alanı simülasyon. Bu konuyu T24'te "Yapay Zekâ Ajanları Siyasetçi Olursa" başlıklı yazımda ele almıştım.</p>
+    <p>Üç çalışma var. Van Mulders ve arkadaşları, 2019'daki Flaman koalisyon müzakerelerini yapay zekâ ajanlarıyla yeniden canlandırdı. Üç partiyi temsil eden ajanlar bir koalisyon metni üzerinde uzlaştı ve metnin yaklaşık yüzde 14'ünde hiçbir partinin tek başına önermediği ortak çözümler üretti. Sheldon, Laver ve Jankin, 2012'deki bir AB Konseyi müzakeresini 26 ülkenin ajanlarıyla simüle ettiler: Ajanlar kutuplaştı ama ortadaki ülkeler köprü oldu. Baker ve Azher de ABD Senatosu İstihbarat Komitesi'ni simüle etti.</p>
+    <p>Bir de Stanford'dan Park ve arkadaşlarının çalışması var: Bin elli iki ABD'li yetişkinle iki saatlik mülakat yapıp her birinin bir ajan kopyasını oluşturdular. Makalenin Kasım 2026'da güncellenen sürümüne göre, Genel Sosyal Araştırma sorularında yalnızca demografik bilgiyle kurulan ajanlar yüzde 60,4 doğruluk gösterirken, mülakat ve anket bilgisi birlikte verildiğinde bu oran yüzde 72,8'e çıkıyor. Kıyas için: Kişilerin iki hafta sonra kendi yanıtlarını tekrarlama oranı yüzde 79,5. Bu çalışmaya ikinci oturumda tekrar döneceğim.</p>
+    <p>Ama kırmızı çizgili kutuya bakın. Bu ajanlar bütçe rakamları, oranlar, takvimler gibi ayrıntılarda uydurdular. Ve daha temel bir sorun var: Bu müzakerelerin sonuçları zaten internette, yani eğitim verisinde vardı. Ajanlar uzlaşmayı gerçekten "buldu" mu, yoksa hatırladı mı, ayırt edemiyoruz. Benim önerim: Simülasyonu bir düşünce deneyi, bir hipotez üretme aracı olarak kullanın; bir tahmin aracı olarak değil.</p>
+  </aside>
+</section>
+
+<!-- 12 · HABERMAS MAKİNESİ -->
+<section class="slide">
+  <div class="kicker">Karar ve müzakere</div>
+  <h2>Müzakere: yapay zekâ ortak zemini bulmaya yardım edebilir mi?</h2>
+  <div class="cols c2">
+    <div class="col card">
+      <span class="label">Habermas Makinesi · İngiltere, 5.000'den fazla katılımcı</span>
+      <p>Model gruptaki görüşleri okuyor ve ortak bir metin yazıyor. Katılımcılar eleştiriyor, model metni yeniden yazıyor.</p>
+      <p style="margin-top:16px">Katılımcıların <b class="red">%56</b>'sı modelin metnini insan arabulucunun metnine tercih etti. Gruplar tartışmadan <b>daha az bölünmüş</b> çıktı.</p>
+    </div>
+    <div class="col card">
+      <span class="label">Polis ve vTaiwan · ölçeklenebilir müzakere</span>
+      <p>Binlerce kişi kısa görüşler yazıyor ve oyluyor. Benzer görüşler gruplanıyor. Model bu grupları özetleyebilir. <b class="red">Ama azınlık görüşünü silebilir.</b></p>
+      <p class="small" style="margin-top:16px"><b>Açık soru:</b> Gündemi ve soruyu kim belirliyor?</p>
+    </div>
+  </div>
+  <div class="foot">Tessler, Bakker vd. (2024). AI can help humans find common ground in democratic deliberation. <em>Science</em> 386(6719) · Small vd. (2023). Opportunities and Risks of LLMs for Scalable Deliberation with Polis. arXiv:2306.11932.</div>
+  <aside class="notes">
+    <p>Müzakere aşamasına geçelim. Google DeepMind'dan Tessler ve arkadaşlarının 2024'te Science'ta yayımlanan çalışması, literatürde "Habermas Makinesi" olarak anılıyor. İngiltere'de 5 binden fazla katılımcıyla, Brexit, göç, asgari ücret gibi tartışmalı konularda küçük gruplar oluşturdular. Model, gruptaki herkesin görüşünü okuyup ortak bir görüş metni yazıyor; katılımcılar bunu eleştiriyor, model yeniden yazıyor.</p>
+    <p>Sonuç: Katılımcılar yapay zekânın yazdığı metinleri, eğitimli insan arabulucuların yazdıklarına yüzde 56 oranında tercih etti. Daha da önemlisi, tartışmadan sonra grupların görüş ayrılığı azaldı.</p>
+    <p>Sağda Polis ve Tayvan'daki vTaiwan deneyimi var. Burada binlerce kişi kısa görüşler yazıyor, birbirlerinin görüşlerine katılıyorum ya da katılmıyorum diyor ve sistem görüş kümelerini haritalıyor. Small ve arkadaşları dil modellerinin bu kümeleri özetlemede çok yardımcı olabileceğini, ama özetlemenin aynı zamanda azınlık görüşlerini sessizce silebileceğini gösteriyor.</p>
+    <p>Benim burada sormak istediğim soru: Gündemi kim belirliyor? Ortak zemin bulmak güzel, ama hangi sorunun masaya geldiğine kim karar veriyor? Bu teknik değil, siyasi bir soru ve modeller bunu çözmüyor.</p>
+  </aside>
+</section>
+
+<!-- 13 · UYGULAMA -->
+<section class="slide">
+  <div class="kicker">Uygulama ve değerlendirme</div>
+  <h2>Uygulama örnekleri</h2>
+  <table class="t">
+    <tr><th style="width:24%">Örnek</th><th style="width:40%">Ne yapıyor</th><th>Öğretici yanı</th></tr>
+    <tr class="step"><td>Estonya · Bürokratt</td><td>Kurumların sanal asistanlarını tek ağda birleştiren altyapı.</td><td>Her kurum kendi botunu yazmıyor. <b>Ortak altyapı</b> kullanılıyor.</td></tr>
+    <tr class="step"><td>Birleşik Krallık · i.AI</td><td>İstişarelere gelen on binlerce yanıtı temalara ayıran araçlar (Humphrey paketi).</td><td>Araç ilk okumayı hızlandırıyor. <b>Son kararı insan veriyor.</b></td></tr>
+    <tr class="step"><td>Hollanda · Algoritma Kaydı</td><td>Kamunun kullandığı algoritmalar herkese açık bir listede.</td><td><b>Önce şeffaflık, sonra kullanım.</b></td></tr>
+    <tr class="step"><td>Türkiye</td><td>Ulusal Yapay Zekâ Stratejisi (2021–2025) ve 2024–2025 Eylem Planı; KVKK çerçevesi.</td><td>Strateji var. Ama hangi kurumun hangi modeli kullandığını gösteren <b class="red">açık bir kayıt yok.</b></td></tr>
+  </table>
+  <div class="foot">Kaynaklar: e-Estonia; UK Government Incubator for AI (i.AI); algoritmes.overheid.nl; Cumhurbaşkanlığı Dijital Dönüşüm Ofisi &amp; Sanayi ve Teknoloji Bakanlığı (2021).</div>
+  <aside class="notes">
+    <p>Sahadan dört örnek. Estonya, Bürokratt adını verdiği bir altyapıyla farklı kurumların sanal asistanlarını tek bir ağda birleştiriyor. Vatandaş "pasaportumu yenilemek istiyorum" dediğinde hangi kurumla konuştuğunu bilmek zorunda kalmıyor. Öğretici yanı: Her kurumun kendi botunu yazması yerine ortak bir altyapı.</p>
+    <p>İngiltere'de hükümetin yapay zekâ birimi i.AI, kamu istişarelerine gelen on binlerce yanıtı temalara ayıran araçlar geliştirdi. Burada dikkat edilecek nokta, son kararın hâlâ insan analistte olması. Araç ilk okumayı hızlandırıyor.</p>
+    <p>Hollanda'da kamu kurumlarının kullandığı algoritmaların listelendiği açık bir sicil var. Birazdan neden Hollanda'nın bu konuda bu kadar hassas olduğunu anlatacağım.</p>
+    <p>Türkiye'de ise 2021–2025 Ulusal Yapay Zekâ Stratejisi ve onun eylem planı var. Kişisel veriler konusunda KVKK çerçevesi var. Ama kurum düzeyinde "hangi kurum hangi modeli hangi iş için kullanıyor" sorusunun cevabını veren açık bir kayıt henüz yok. Bence bu, en az maliyetle yapılabilecek en önemli adımlardan biri.</p>
+  </aside>
+</section>
+
+<!-- 14 · BÖLÜM III -->
+<section class="slide section-slide">
+  <div class="big">III</div>
+  <h2>Nelere dikkat etmeli?</h2>
+  <p>Riskler, vakalar ve düzenleme</p>
+  <aside class="notes"><p>Üçüncü bölüm, bence sunumun en önemli kısmı: Nelere dikkat etmeliyiz?</p></aside>
+</section>
+
+<!-- 15 · HALÜSİNASYON -->
+<section class="slide">
+  <div class="kicker">Risk 1 · Halüsinasyon</div>
+  <h2>Halüsinasyon: akıcı ama olgusal olarak yanlış çıktılar</h2>
+  <div class="cols c3 ruled">
+    <div class="col step"><span class="label">Mahkemeler · 2023 → 2025</span><p>2023'te tek bir vaka vardı (<i>Mata v. Avianca</i>). 2025 sonunda dünyada <b class="red">700'ü aşkın</b> mahkeme kararı uydurma kaynaktan söz ediyor. İngiltere Yüksek Mahkemesi: Genel amaçlı araçlar <b>güvenilir hukuki araştırma yapamaz.</b></p></div>
+    <div class="col step"><span class="label">Kamu raporu · Avustralya, 2025</span><p>Bir bakanlık için yazılan danışmanlık raporunda <b class="red">var olmayan kaynaklar</b> ve uydurma alıntılar çıktı. Ücretin bir kısmı geri ödendi.</p></div>
+    <div class="col step"><span class="label">Simülasyon · 2026</span><p>Siyasetçi ajanlar bütçe rakamlarını ve tarihleri uydurdu. Hata, metnin en teknik görünen yerindeydi.</p></div>
+  </div>
+  <div class="cols c2 step" style="margin-top:36px;gap:64px;align-items:center">
+    <div>
+      <p class="small"><b>Neden hâlâ var?</b> Kalai vd. (2025): Modeller eğitilirken ve test edilirken <b>“bilmiyorum” demek puan getirmiyor, tahmin etmek getiriyor.</b> Çoktan seçmeli sınavda boş bırakmak yerine işaretlemek gibi.</p>
+      <p class="small" style="margin-top:16px"><b class="red">Kural:</b> Modelin verdiği her <b class="red">sayı, tarih, kaynak ve alıntı</b> kontrol edilmeden resmî belgeye girmez.</p>
+    </div>
+    <figure class="paper"><img src="assets/makaleler/kalai2025.png" alt="Kalai, Nachum, Vempala &amp; Zhang (2025) makalesinin ekran görüntüsü"><figcaption>Kalai, Nachum, Vempala &amp; Zhang (2025) · <a href="https://arxiv.org/abs/2509.04664" target="_blank" rel="noopener">https://arxiv.org/abs/2509.04664</a></figcaption></figure>
+  </div>
+  <div class="foot">Mata v. Avianca (S.D.N.Y. 2023) · Ayinde v. Haringey [2025] EWHC 1383 (Admin) · Charlotin, <em>AI Hallucination Cases</em> veri tabanı (Bloomberg Law, Aralık 2025) · Huang vd. (2025), <em>ACM TOIS</em> · Kalai vd. (2025) · Farquhar vd. (2024), <em>Nature</em> 630.</div>
+  <aside class="notes">
+    <p>İlk risk: halüsinasyon. Üç örnek vereyim. 2023'te ABD'de Mata Avianca'ya karşı davasında avukatlar ChatGPT'nin uydurduğu emsal kararları dilekçeye koydular. Kararlar gerçek gibi görünüyordu; dava numaraları, alıntılar vardı. Hiçbiri yoktu. Mahkeme avukatlara yaptırım uyguladı. O zaman bunu bir kerelik bir skandal sandık. Modeller çok gelişti ama sorun bitmedi, tersine yaygınlaştı: Bu vakaları toplayan Damien Charlotin'in veri tabanında 2025 sonunda dünya genelinde 700'den fazla mahkeme kararı var, çoğu 2025'ten. Haziran 2025'te İngiltere Yüksek Mahkemesi açıkça uyardı: ChatGPT gibi genel amaçlı araçlar güvenilir hukuki araştırma yapamaz.</p>
+    <p>2025'te Avustralya'da büyük bir danışmanlık şirketinin bir bakanlık için hazırladığı raporda var olmayan akademik kaynaklar ve uydurma bir mahkeme alıntısı bulundu. Şirket ücretin bir kısmını iade etti. Bu, kamu politikası açısından çok öğretici; çünkü rapor, bir politika kararına dayanak olacaktı.</p>
+    <p>Üçüncüsü, biraz önce bahsettiğim simülasyonlar. Hatanın nerede olduğuna dikkat edin: En teknik görünen yerde. Rakamlarda, oranlarda. Yani tam da okuyucunun "bu kadar spesifik olduğuna göre doğrudur" diye düşüneceği yerde.</p>
+    <p>Neden hâlâ halüsinasyon görüyoruz? OpenAI'dan Kalai ve arkadaşlarının 2025 tarihli çalışması bunu istatistiksel bir açıdan açıklıyor: Modeller, eğitimde ve özellikle değerlendirme ölçütlerinde, "emin değilim" demek yerine bir tahmin yürüttüklerinde daha yüksek puan alıyor. Çoktan seçmeli sınavda boş bırakmak yerine işaretlemek gibi. Yani halüsinasyon gizemli bir arıza değil, modelleri nasıl ödüllendirdiğimizin bir sonucu. Farquhar ve arkadaşlarının Nature'daki çalışması da "anlamsal entropi" ile modelin emin olmadığı yanıtları yakalamanın mümkün olduğunu gösteriyor; ama bu yöntemler henüz gündelik araçlarda yaygın değil.</p>
+    <p>Buradan çıkardığım basit bir kural var: Modelin ürettiği her sayı, tarih, kaynak ve alıntı, kaynağından doğrulanmadan resmî bir belgeye girmez. Bu kural basit ama uygulanmadığında sonuçları ağır.</p>
+  </aside>
+</section>
+
+<!-- HALÜSİNASYON · TÜRKİYE ENSTANTANESİ -->
+<section class="slide">
+  <div class="kicker">Risk 1 · Türkiye'den bir örnek</div>
+  <h2>Ocak 2026: Bir gazetenin “muhtemel 11”i</h2>
+  <div class="cols c2" style="margin-top:40px;gap:60px;align-items:start">
+    <div class="snap tilt-l step"><div class="src">Bir Türk gazetesi<small>· Fenerbahçe–Aston Villa maçı öncesi</small></div><img src="assets/makaleler/fb_gazete.png" alt="Gazetede yayımlanan kadro"></div>
+    <div class="snap tilt-r step"><div class="src">ChatGPT<small>· aynı maç için istenen kadro</small></div><img src="assets/makaleler/fb_chatgpt.png" alt="ChatGPT'nin ürettiği kadro" style="max-height:330px;object-fit:cover;object-position:top"></div>
+  </div>
+  <p class="lede step" style="margin-top:34px;font-size:26px">İki listede de takımda <b class="red">artık olmayan oyuncular</b> var (Livaković, Osayi-Samuel). Model eski eğitim verisini hatırlıyor. <b>Kontrol edilmeyen çıktı, gazeteye kadar gitmiş görünüyor.</b></p>
+  <div class="foot">Ekran görüntüleri: Özdemir (2026), Şekil 1 ve 2. Gazete adı makalede gizli tutulmuştur.</div>
+  <aside class="notes">
+    <p>Halüsinasyonun Türkiye'den bir örneği. Ocak 2026'da bir gazete Fenerbahçe'nin Aston Villa maçı öncesi muhtemel ilk 11'ini yayımladı. Listede Livaković ve Osayi-Samuel gibi artık kadroda olmayan oyuncular vardı. Aynı maç için ChatGPT'den kadro istediğimizde neredeyse aynı eski oyuncuları verdi.</p>
+    <p>Gazetenin bu listeyi bir dil modeline yazdırdığını kesin olarak bilemeyiz. Ama örüntü çok tanıdık: Model, eğitim verisinde gördüğü eski bilgiyi akıcı ve emin bir şekilde güncel bilgi gibi sunuyor. Ve kimse kontrol etmeden yayına giriyor. Kamu belgesinde bu bir oyuncu listesi değil, bir rakam ya da mevzuat maddesi olabilir.</p>
+  </aside>
+</section>
+
+<!-- 16 · ÖNYARGI -->
+<section class="slide">
+  <div class="kicker">Risk 2 · Önyargı ve temsil</div>
+  <h2>Önyargı ve temsil: model kimin görüşlerini yansıtıyor?</h2>
+  <div class="cols c2">
+    <div>
+      <ul class="plain">
+        <li class="step small"><b>İlk bulgular · Santurkar vd. (2023):</b> Modellerin görüşleri ABD'deki grupların görüşleriyle pek uyuşmuyor. İnsan geri bildirimiyle eğitilen modeller daha <b>liberal, eğitimli ve yüksek gelirli</b> kesime yakın.</li>
+        <li class="step small"><b>2025 · Westwood, Grimmer &amp; Hall:</b> 10.000'den fazla ABD'li, 8 şirketin <b>24 modelini</b> 30 siyasi soruda değerlendirdi. Neredeyse tüm modeller <b class="red">sola eğilimli</b> algılandı. “Tarafsız ol” istemi eğilimi azalttı.</li>
+      </ul>
+    </div>
+    <div>
+      <ul class="plain">
+        <li class="step small"><b>Motoki vd. (2024); Rozado (2024):</b> Birçok model siyasi yönelim testlerinde aynı yöne eğilim gösteriyor.</li>
+        <li class="step small"><b>Obermeyer vd. (2019):</b> Bir sağlık algoritması ihtiyacı ölçmek için “maliyet”i kullandı. Siyah hastalar sürekli dezavantajlı kaldı. <b class="red">Sorun modelde değil, hedef değişkendeydi.</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot">Santurkar vd. (2023), <em>ICML</em> · Westwood, Grimmer &amp; Hall (2025), Stanford GSB çalışma makalesi · Motoki, Pinho Neto &amp; Rodrigues (2024), <em>Public Choice</em> 198 · Rozado (2024), <em>PLOS ONE</em> 19(7) · Obermeyer vd. (2019), <em>Science</em> 366(6464).</div>
+  <aside class="notes">
+    <p>İkinci risk: önyargı ve temsil. Stanford'dan Santurkar ve arkadaşları, dil modellerinin görüşlerini Pew'in kamuoyu anketleriyle karşılaştırdılar. Modellerin görüşleri, ABD'deki demografik grupların görüşleriyle önemli ölçüde uyuşmuyor. Özellikle insan geri bildirimiyle ince ayar yapılmış modeller, daha liberal, eğitimli ve yüksek gelirli grupların görüşlerine yaklaşıyor.</p>
+    <p>Bunlar 2023 modelleri. Peki yeni modellerde durum ne? 2025'te Westwood, Grimmer ve Hall farklı bir yol izledi: 10.000'den fazla Amerikalıya sekiz şirketin 24 modelinin 30 siyasi soruya verdiği yanıtları okuttular. Neredeyse bütün modeller sola eğilimli algılandı; bunu Demokratların bir kısmı da söyledi. İlginç bir bulgu daha var: Modele basitçe "tarafsız ol" demek algılanan eğilimi azalttı. Bu bir çalışma makalesi, hakem sürecinden geçmedi; ama ölçüm fikri değerli: Eğilimi modele test çözdürerek değil, gerçek kullanıcılara sorarak ölçüyor.</p>
+    <p>Motoki ve arkadaşları ile Rozado da çok sayıda modelin siyasi yönelim testlerinde sistematik bir eğilim gösterdiğini buldu. Bu bulguların ayrıntısı tartışmalı; ama ortak mesaj şu: Model nötr bir hakem değil.</p>
+    <p>Sağ alttaki Obermeyer örneğini çok seviyorum, çünkü dil modeli bile değil. ABD'de milyonlarca hastaya uygulanan bir algoritma, sağlık ihtiyacını tahmin etmek için geçmiş sağlık harcamasını kullanıyordu. Siyah hastalar aynı hastalık düzeyinde daha az harcama yaptığı için sistem onları daha "sağlıklı" görüyordu. Ders şu: Önyargı çoğu zaman modelin kendisinde değil, neyi tahmin etmesini istediğimizde gizlidir. Kamu politikasında hedef değişkenini seçmek bir siyasi karardır.</p>
+  </aside>
+</section>
+
+<!-- 17 · OTOMASYON YANLILIĞI -->
+<section class="slide">
+  <div class="kicker">Risk 3 · Otomasyon yanlılığı ve hesap verebilirlik</div>
+  <h2>“Döngüde insan” tek başına güvence değildir</h2>
+  <div class="cols c64">
+    <div class="col">
+      <p class="quote" style="font-size:40px">Memurlar algoritmaya körü körüne uymadı. Ama algoritma kendi önyargılarına uyduğunda ona hemen uydular.</p>
+      <div class="cite">Alon-Barkat &amp; Busuioc (2023) · Hollanda'da kamu görevlileriyle deneyler</div>
+    </div>
+    <div class="col">
+      <div class="card step"><span class="label">Seçici uyum</span><p class="small">İnsan denetimi, insanın kendi önyargısına <b class="red">onay mührü</b> olabilir.</p></div>
+      <div class="card step" style="margin-top:28px"><span class="label">Hesap verebilirlik</span><p class="small">Kararın gerekçesi açıklanamıyorsa <b class="red">itiraz da edilemez.</b></p></div>
+    </div>
+  </div>
+  <div class="foot">Alon-Barkat &amp; Busuioc (2023), <em>Journal of Public Administration Research and Theory</em> 33(1) · Busuioc (2021), <em>Public Administration Review</em> 81(5).</div>
+  <aside class="notes">
+    <p>Üçüncü risk çok sık duyduğunuz bir çözümle ilgili: "Merak etmeyin, döngüde insan var." Leiden Üniversitesi'nden Alon-Barkat ve Busuioc, Hollanda'da kamu görevlileriyle deneyler yaptılar. Beklentileri, memurların algoritmanın tavsiyesine körü körüne uyacağıydı; buna otomasyon yanlılığı diyoruz.</p>
+    <p>Bulgu daha ince ve daha rahatsız edici: Memurlar algoritmaya genel olarak körü körüne uymadılar. Ama algoritmanın tavsiyesi, örneğin etnik azınlıktan bir kişi hakkında olumsuz olduğunda, yani kendi kalıp yargılarıyla örtüştüğünde, ona seçici biçimde uydular. Yazarlar buna "seçici uyum" diyor.</p>
+    <p>Bunun anlamı şu: İnsan denetimi kendi başına bir güvence değil. Kötü tasarlanırsa, insanın önyargısını "ama algoritma da öyle dedi" diyerek aklayan bir mühüre dönüşebilir.</p>
+    <p>Busuioc'un diğer makalesi de hesap verebilirliğe odaklanıyor. Bir vatandaş bir karara itiraz etmek istediğinde, gerekçeyi bilmesi gerekir. Gerekçe açıklanamıyorsa itiraz da edilemez. Bu yüzden kamu kararlarında açıklanabilirlik bir teknik tercih değil, hukuki bir zorunluluk.</p>
+  </aside>
+</section>
+
+<!-- 18 · VAKALAR -->
+<section class="slide">
+  <div class="kicker">Vaka incelemesi</div>
+  <h2>Algoritmik karar vermede iki vaka: Hollanda ve Avustralya</h2>
+  <div class="cols c2">
+    <div class="col card step">
+      <span class="label">Hollanda · Çocuk bakım yardımı skandalı (Toeslagenaffaire)</span>
+      <p class="small">Bir risk modeli <b>on binlerce aileyi</b> haksız yere dolandırıcılıkla suçladı. Çifte vatandaşlık risk göstergesi sayıldı. <b class="red">Hükümet Ocak 2021'de istifa etti.</b></p>
+    </div>
+    <div class="col card step">
+      <span class="label">Avustralya · Robodebt (2015–2019)</span>
+      <p class="small">Basit bir gelir ortalamasıyla yaklaşık <b>470.000 hatalı borç</b> çıkarıldı. Borcun olmadığını vatandaş ispatlamak zorundaydı. Soruşturma komisyonu (2023) programı <b class="red">“kaba ve acımasız”</b> buldu.</p>
+    </div>
+  </div>
+  <p class="step lede" style="margin-top:44px">İkisi de dil modeli değildi. Ortak noktaları: <b class="red">itiraz yolu kapalıydı</b>, <b class="red">ispat yükü vatandaştaydı</b> ve <b class="red">aynı hata binlerce kez tekrarlandı.</b></p>
+  <div class="foot">Amnesty International (2021). <em>Xenophobic Machines</em> · Royal Commission into the Robodebt Scheme (2023). <em>Report</em>. Commonwealth of Australia.</div>
+  <aside class="notes">
+    <p>İki vaka. İkisi de dil modeli değil, ama kamu sektöründe algoritmik karar verme konusunda en çok ders çıkarılan iki örnek.</p>
+    <p>İlki Hollanda'daki çocuk bakım yardımı skandalı, Hollandacada "toeslagenaffaire". Vergi idaresinin kullandığı bir risk sınıflandırma modeli, on binlerce aileyi haksız yere dolandırıcılıkla suçladı. Uluslararası Af Örgütü'nün raporu, çifte vatandaşlığın bir risk göstergesi olarak kullanıldığını ortaya koydu. Aileler yardımları geri ödemek zorunda kaldı, bazıları evini kaybetti. Ocak 2021'de Hollanda hükümeti istifa etti. Az önce gösterdiğim algoritma sicilinin arka planında bu skandal var.</p>
+    <p>İkincisi Avustralya'daki Robodebt. Sosyal yardım alanların yıllık gelirleri basit bir ortalama yöntemiyle iki haftalık dönemlere bölündü ve yaklaşık 470 bin hatalı borç çıkarıldı. İspat yükü vatandaşa yüklendi: "Borçlu olmadığını kanıtla." Kraliyet Soruşturma Komisyonu programı kaba ve acımasız olarak niteledi.</p>
+    <p>Bu vakaların ortak noktası teknolojinin karmaşıklığı değil. Hatta Robodebt'teki yöntem çok basitti. Ortak noktaları: İtiraz yolunun fiilen kapalı olması, ispat yükünün tersine çevrilmesi ve bir hatanın binlerce kez tekrarlanması. Dil modelleri bu riskleri ortadan kaldırmıyor; hızlandırabilir.</p>
+  </aside>
+</section>
+
+<!-- 19 · MAHREMİYET VE İKNA -->
+<section class="slide">
+  <div class="kicker">Risk 4 ve 5 · Veri egemenliği ve ikna</div>
+  <h2>Veri egemenliği ve ikna</h2>
+  <div class="cols c2">
+    <div class="col card">
+      <span class="label">Veri egemenliği</span>
+      <ul class="plain">
+        <li class="small">Vatandaş verisi ticari bir sohbet arayüzüne yapıştırılmaz (KVKK, 6698 sayılı Kanun).</li>
+        <li class="small">Hassas işler için kurumun kendi sunucusunda çalışan açık modeller. <b>Önce anonimleştirme.</b></li>
+        <li class="small">Model sürümü değişince sonuç da değişir. <b>Sürümü sabitleyin.</b></li>
+      </ul>
+    </div>
+    <div class="col card">
+      <span class="label">İki ucu keskin ikna gücü</span>
+      <ul class="plain">
+        <li class="small"><b>Hackenburg &amp; Margetts (2024):</b> Modelin yazdığı mesajlar ikna edici. Kişiye özel yazmak pek fark yaratmıyor.</li>
+        <li class="small"><b>Costello, Pennycook &amp; Rand (2024):</b> Modelle kısa bir sohbet komplo inançlarını yaklaşık <b>%20</b> azalttı. Etki iki ay sonra da sürdü.</li>
+        <li class="small"><b class="red">Dikkat!</b> Aynı güç dezenformasyon için de kullanılabilir.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot">Hackenburg &amp; Margetts (2024), <em>PNAS</em> 121(24) · Costello, Pennycook &amp; Rand (2024), <em>Science</em> 385(6714) · Spirling (2023), <em>Nature</em> 616.</div>
+  <aside class="notes">
+    <p>Dördüncü ve beşinci riskleri birlikte ele alıyorum. Veri egemenliği: Bu belki de en pratik uyarı. Bir vatandaşın başvurusunu, sağlık bilgisini, kimlik bilgisini ticari bir sohbet arayüzüne yapıştırdığınızda o veri kurumun dışına çıkmış olur. KVKK açısından ciddi bir sorun. Hassas işler için kurumun kendi sunucusunda çalışan açık ağırlıklı modeller tercih edilmeli. NYU'dan Arthur Spirling'in Nature'daki yazısı bu konuda iyi bir argüman sunuyor: Açık modeller hem mahremiyet hem de tekrarlanabilirlik açısından bilim için daha etik bir yol.</p>
+    <p>Tekrarlanabilirlik kısmını vurgulayayım: Ticari modeller habersizce güncelleniyor. Bugün aldığınız sonucu altı ay sonra aynı modelle alamayabilirsiniz. Kamu kararları için bu kabul edilemez.</p>
+    <p>Beşinci risk, ikna gücü. Oxford'dan Hackenburg ve Margetts, model tarafından yazılan siyasi mesajların ikna edici olduğunu, ama kişiye özel hedeflemenin ek bir avantaj sağlamadığını buldu. Costello ve arkadaşlarının Science'taki çalışması ise iyimser tarafı gösteriyor: GPT-4 ile yapılan kısa diyaloglar komplo inançlarını yaklaşık yüzde 20 azalttı ve bu etki iki ay sonra da sürüyordu. Ama aynı ikna gücü ters yönde de kullanılabilir. Devletin vatandaşı ikna etmek için bu araçları kullanması ayrı bir etik tartışma gerektiriyor.</p>
+  </aside>
+</section>
+
+<!-- 20 · AB YZ YASASI (etkileşimli) -->
+<section class="slide">
+  <div class="kicker">Düzenleme · Etkileşimli</div>
+  <h2>AB Yapay Zekâ Yasası: risk temelli yaklaşım</h2>
+  <div class="cols c46" style="margin-top:40px;align-items:center">
+    <div class="tiers" id="tiers">
+      <button class="tier ban on" data-t="0">Kabul edilemez</button>
+      <button class="tier" data-t="1">Yüksek risk</button>
+      <button class="tier" data-t="2">Şeffaflık yükümlülüğü</button>
+      <button class="tier" data-t="3">Asgari risk</button>
+    </div>
+    <div id="tierText" class="card" style="min-height:320px"></div>
+  </div>
+  <div class="foot">Regulation (EU) 2024/1689 (Artificial Intelligence Act) · OECD AI Principles (2019, 2024 güncellemesi) · NIST AI RMF 1.0 (2023) ve Üretken YZ Profili, NIST AI 600-1 (2024).</div>
+  <aside class="notes">
+    <p>Düzenleme tarafında en kapsamlı metin AB Yapay Zekâ Yasası. Türkiye AB üyesi değil, ama AB'ye hizmet veren her kurum ve şirket bundan etkileniyor; ayrıca Türkiye'deki düzenleme tartışmaları için de ana referans noktası.</p>
+    <p>Yasa risk temelli. Piramidin tepesinde kabul edilemez uygulamalar var; örneğin kamu otoritelerinin sosyal puanlama yapması yasak. Bunlar Şubat 2025'ten itibaren yasaklandı.</p>
+    <p>İkinci basamak yüksek risk. Kamu politikası açısından en önemli basamak bu: Temel kamu hizmetlerine ve sosyal yardımlara erişimi belirleyen sistemler yüksek riskli sayılıyor. Bunlar için risk yönetimi, veri kalitesi, insan denetimi ve kayıt tutma yükümlülükleri var. Bu yükümlülüklerin takvimi kademeli ve bir kısmının ertelenmesi tartışılıyor.</p>
+    <p>Üçüncü basamak şeffaflık: Vatandaş bir sohbet botuyla konuştuğunu bilmeli. Dördüncü basamak, yani spam filtreleri gibi asgari riskli uygulamalar, serbest.</p>
+    <p>Basamaklara tıklayarak örnekleri gösterebilirim. Bunun yanında OECD'nin ilkeleri ve ABD'deki NIST risk yönetimi çerçevesi de kurumların iç rehberleri için iyi başlangıç noktaları.</p>
+  </aside>
+</section>
+
+<!-- 21 · RİSK MATRİSİ (etkileşimli) -->
+<section class="slide">
+  <div class="kicker">Etkileşimli · Bir kullanım seçin</div>
+  <h2>Kullanım türüne göre gereken insan denetimi</h2>
+  <div class="cols c46" style="margin-top:34px;gap:64px">
+    <div class="chips" id="chips">
+      <button class="chip" data-q="1">Meclis tutanaklarını özetleme</button>
+      <button class="chip" data-q="2">İstişare yanıtlarını temalara ayırma</button>
+      <button class="chip" data-q="2">Vatandaş sorularına yanıt veren asistan</button>
+      <button class="chip" data-q="3">Mevzuat taslağının ilk versiyonu</button>
+      <button class="chip" data-q="4">Sosyal yardım başvurularını önceliklendirme</button>
+      <button class="chip" data-q="4">Dolandırıcılık risk puanı</button>
+    </div>
+    <div class="matrix">
+      <div class="ax ay" style="grid-row:1/3">Bireysel haklara etkisi →</div>
+      <div class="q" data-q="3"><span class="label">Yüksek etki · düşük ölçek</span><p>Her çıktıyı bir uzman okur ve imzalar. Model sadece taslak yazar.</p></div>
+      <div class="q" data-q="4"><span class="label">Yüksek etki · yüksek ölçek</span><p>Etki analizi, itiraz yolu, bağımsız denetim, açık kayıt. <b class="red">Ya da hiç kullanmayın.</b></p></div>
+      <div class="q" data-q="1"><span class="label">Düşük etki · düşük ölçek</span><p>Serbest kullanım. Kaynak ve rakamlara ara ara bakın.</p></div>
+      <div class="q" data-q="2"><span class="label">Düşük etki · yüksek ölçek</span><p>Bir örneklemi insan kontrol eder. Hata oranı raporlanır. Kullanıcıya söylenir.</p></div>
+      <div></div><div class="ax" style="grid-column:2/4">Ölçek (kaç kişiye, kaç kez dokunuyor) →</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Bütün bu riskleri pratik bir araca dönüştürmek istedim. Soldaki listeden bir kullanım seçtiğimde, sağdaki matriste nereye düştüğü ve ne kadar insan denetimi gerektiği görünüyor.</p>
+    <p>Dikey eksen: Bu kullanım bireylerin haklarını ne kadar etkiliyor? Yatay eksen: Kaç kişiye, kaç kez dokunuyor?</p>
+    <p>Meclis tutanaklarını özetlemek düşük etkili ve düşük ölçekli: Serbestçe kullanın, rakamları rastgele kontrol edin. İstişare yanıtlarını temalara ayırmak ya da vatandaş sorularına yanıt vermek, tek tek etkisi düşük ama çok sayıda insana dokunuyor: Örneklemle doğrulama yapın ve hata oranını raporlayın. Mevzuat taslağı yüksek etkili ama düşük ölçekli: Her satırı bir uzman okumalı. Sosyal yardım önceliklendirmesi ya da dolandırıcılık risk puanı ise sağ üst köşe: Hollanda ve Avustralya vakalarının yaşandığı köşe. Burada ya tam bir yüksek risk rejimi kurarsınız ya da hiç kullanmazsınız.</p>
+    <p>Bu matrisi kendi kurumunuzdaki kullanımları sınıflandırmak için bir başlangıç noktası olarak kullanabilirsiniz.</p>
+  </aside>
+</section>
+
+<!-- 22 · BÖLÜM IV -->
+<section class="slide section-slide">
+  <div class="big">IV</div>
+  <h2>Araçlar ve iş akışı</h2>
+  <p>Hangi araç, hangi iş için?</p>
+  <aside class="notes"><p>Son bölüm: araçlar.</p></aside>
+</section>
+
+<!-- 23 · ARAÇ KUTUSU -->
+<section class="slide">
+  <div class="kicker">Araç kutusu</div>
+  <h2>Araçlar ve kullanım alanları</h2>
+  <table class="t compact" style="margin-top:22px">
+    <tr><th style="width:24%">İş</th><th style="width:38%">Araçlar</th><th>Ne zaman tercih edilmeli</th></tr>
+    <tr><td>Genel taslak ve analiz</td><td>Claude, ChatGPT, Gemini</td><td>Kişisel veri içermeyen metinler. Beyin fırtınası, karşı argüman.</td></tr>
+    <tr><td>Kaynağa bağlı okuma</td><td>NotebookLM; kurum içi RAG sistemleri</td><td>Yanıtın yalnızca yüklenen belgelere dayanması gerektiğinde.</td></tr>
+    <tr><td>Literatür taraması</td><td>Elicit, Consensus, Semantic Scholar</td><td>Kaynak bulmak için. <b class="red">Her kaynağı açıp okuyun.</b></td></tr>
+    <tr><td>Metin analizi (kod)</td><td><span class="mono">R: quanteda, ellmer</span> · <span class="mono">Python: BERTopic, transformers</span></td><td>Tekrarlanabilir ve belgelenmiş analiz.</td></tr>
+    <tr><td>Tahmin ve risk modelleri</td><td><span class="mono">R: tidymodels, ranger</span> · <span class="mono">Python: scikit-learn, xgboost</span></td><td>Önce basit bir model. Hedef değişkeni tartışın.</td></tr>
+  <tr><td>Nedensel makine öğrenmesi</td><td><span class="mono">R: grf, DoubleML</span> · <span class="mono">Python: EconML, DoubleML</span></td><td>“Kime işe yarıyor?” sorusu için.</td></tr>
+  <tr><td>İnce ayarlı dil modeli</td><td><span class="mono">Python: transformers</span> (BERTurk)</td><td>Etiketli veriniz varsa. Ucuz, yerel, tekrarlanabilir.</td></tr>
+  <tr><td>Katılım ve müzakere</td><td>Polis, Talk to the City, Decidim</td><td>Geniş katılımlı istişareler.</td></tr>
+    <tr><td>Yerel ve açık modeller</td><td>Ollama; Llama, Qwen, Mistral ailesi</td><td>Kişisel ya da gizli veri. Veri kurumdan çıkmaz.</td></tr>
+  </table>
+  <div class="foot">Grootendorst (2022), BERTopic, arXiv:2203.05794 · Benoit vd. (2018), quanteda, <em>JOSS</em> 3(30) · Wickham vd., ellmer R paketi.</div>
+  <aside class="notes">
+    <p>Araç kutusu. İlk satır herkesin bildiği genel amaçlı asistanlar: Claude, ChatGPT, Gemini. Kişisel veri içermeyen işler için, taslak, beyin fırtınası, kırmızı takım için çok iyiler.</p>
+    <p>İkinci satır bence kamu kurumları için en değerli kategori: kaynağa bağlı okuma. NotebookLM gibi araçlarda modele bir belge seti veriyorsunuz ve yalnızca bu belgelere dayanarak yanıt vermesini istiyorsunuz; yanıtlar da kaynağa referans veriyor. Halüsinasyonu tamamen ortadan kaldırmıyor ama ciddi biçimde azaltıyor ve kontrolü kolaylaştırıyor.</p>
+    <p>Literatür taraması için Elicit, Consensus ve Semantic Scholar var. Uyarı: Bu araçlar kanıt haritası çıkarır, ama her kaynağı yine de açıp okumanız gerekir.</p>
+    <p>Kod tarafında R'da quanteda ve dil modellerine R'dan bağlanmayı sağlayan ellmer paketi; Python'da BERTopic ve Hugging Face'in transformers kütüphanesi var. Katılım için Polis, Talk to the City ve Barselona kökenli Decidim. Son olarak, hassas veri için kendi bilgisayarınızda ya da kurum sunucusunda çalışan açık modeller: Ollama ile Llama, Qwen, Mistral gibi modelleri yerel olarak çalıştırabilirsiniz.</p>
+  </aside>
+</section>
+
+<!-- 24 · İŞ AKIŞI -->
+<section class="slide">
+  <div class="kicker">Örnek iş akışı · Kamu istişaresi</div>
+  <h2>Kamu istişaresine gelen yorumların kodlanması</h2>
+  <div class="flow" style="margin-top:36px">
+    <div class="box"><div class="n">01</div><h3>Anonimleştir</h3><p>Ad, T.C. no, adres ve telefonları çıkar.</p></div>
+    <div class="box human"><div class="n">02</div><h3>Kod kitabı</h3><p>Kategorileri ve tanımları uzmanlar yazar.</p></div>
+    <div class="box"><div class="n">03</div><h3>Model kodlar</h3><p>Yerel model, yapılandırılmış çıktı.</p></div>
+    <div class="box human"><div class="n">04</div><h3>Doğrula</h3><p>Rastgele 300 yanıtı iki kişi elle kodlar.</p></div>
+    <div class="box"><div class="n">05</div><h3>Raporla</h3><p>Hata oranı, model sürümü ve istem metniyle.</p></div>
+  </div>
+<div class="cols c2" style="margin-top:20px;gap:28px">
+<div><span class="label">R · ellmer</span><pre class="code" style="font-size:14px;line-height:1.5;padding:14px 20px;margin-top:6px"><span class="k">library</span>(ellmer)
+tema <- type_object(
+  konu    = type_enum(values = c(<span class="c">"ulaşım", "konut", "çevre",
+                                 "ekonomi", "diğer"</span>)),
+  tutum   = type_enum(values = c(<span class="c">"destek", "karşı", "nötr"</span>)),
+  gerekce = type_string(<span class="c">"Tek cümlelik gerekçe"</span>)
+)
+chat  <- chat_ollama(model = <span class="c">"qwen3"</span>)  <span class="c"># yerel model</span>
+sonuc <- parallel_chat_structured(
+  chat, as.list(yorumlar$metin), type = tema)</pre></div>
+<div><span class="label">Python · ollama + pydantic</span><pre class="code" style="font-size:14px;line-height:1.5;padding:14px 20px;margin-top:6px"><span class="k">from</span> typing <span class="k">import</span> Literal
+<span class="k">from</span> pydantic <span class="k">import</span> BaseModel
+<span class="k">import</span> ollama
+<span class="k">class</span> Tema(BaseModel):
+    konu: Literal[<span class="c">"ulaşım", "konut", "çevre", "ekonomi", "diğer"</span>]
+    tutum: Literal[<span class="c">"destek", "karşı", "nötr"</span>]
+    gerekce: str
+
+<span class="k">def</span> kodla(metin):
+    y = ollama.chat(model=<span class="c">"qwen3"</span>, format=Tema.model_json_schema(),
+                    messages=[{<span class="c">"role"</span>: <span class="c">"user"</span>, <span class="c">"content"</span>: metin}])
+    <span class="k">return</span> Tema.model_validate_json(y.message.content)
+
+sonuc = [kodla(m) <span class="k">for</span> m <span class="k">in</span> yorumlar[<span class="c">"metin"</span>]]</pre></div>
+</div>
+  <aside class="notes">
+    <p>Somut bir iş akışı. Diyelim ki bir belediye yeni bir ulaşım planı için istişare açtı ve 10 bin yorum geldi. Beş adım öneriyorum.</p>
+    <p>Bir: Anonimleştirme. Ad, kimlik numarası, adres, telefon gibi bilgileri çıkarın. İki: Kod kitabı. Hangi kategorilere ayıracağınıza model değil, uzmanlar karar verir; kırmızı çizgili kutular insanın olduğu adımlar. Üç: Model kodlar. Burada yerel bir model kullanıyorum, yani veri kurumdan çıkmıyor. Dört: Doğrulama. Rastgele 300 yorumu iki kişi bağımsız olarak elle kodlar ve modelin etiketleriyle karşılaştırırsınız. Beş: Raporlama. Sadece sonuçları değil; hata oranını, model sürümünü ve kullandığınız istem metnini de raporlarsınız.</p>
+    <p>Aşağıda aynı işi iki dilde görüyorsunuz: solda R'daki ellmer paketi, sağda Python'da ollama ve pydantic. İki tarafta da önce çıktının yapısını tanımlıyoruz: konu, tutum ve tek cümlelik gerekçe. Sonra yerel bir modele bağlanıp yorumları gönderiyoruz. Model bu yapının dışına çıkamıyor. Sonuç doğrudan bir veri çerçevesi olarak geliyor. Gerekçe alanını özellikle ekliyorum; çünkü doğrulama aşamasında modelin neden o etiketi verdiğini görmek hataları anlamayı çok kolaylaştırıyor.</p>
+  </aside>
+</section>
+
+<!-- 25 · KONTROL LİSTESİ -->
+<section class="slide">
+  <div class="kicker">Etkileşimli · Kullanmadan önce</div>
+  <h2>Kullanım öncesi kontrol listesi</h2>
+  <div class="check">
+    <label><input type="checkbox">Hangi kararı destekliyor, kimin hakkını etkiliyor?</label>
+    <label><input type="checkbox">Kişisel veri kurumdan çıkıyor mu?</label>
+    <label><input type="checkbox">Model ve sürümü kayıt altında mı?</label>
+    <label><input type="checkbox">Çıktı bir insan örneklemiyle doğrulandı mı?</label>
+    <label><input type="checkbox">Hata oranı biliniyor ve raporlanıyor mu?</label>
+    <label><input type="checkbox">Hata kimin aleyhine işliyor? Gruplara göre bakıldı mı?</label>
+    <label><input type="checkbox">Vatandaş yapay zekâyla muhatap olduğunu biliyor mu?</label>
+    <label><input type="checkbox">Bir itiraz yolu var mı ve gerçekten işliyor mu?</label>
+    <label><input type="checkbox">Her sayı, tarih ve kaynak elle kontrol edildi mi?</label>
+    <label><input type="checkbox">Kullanım bir kamu siciline kaydedildi mi?</label>
+  </div>
+  <div class="score">Tamamlanan: <b>0 / 10</b></div>
+  <aside class="notes">
+    <p>Kurumunuza götürebileceğiniz on soruluk bir kontrol listesi. Burada tek tek işaretleyebiliyorum. Hepsini okumayacağım ama üçünü vurgulayayım.</p>
+    <p>Altıncı soru: Hata kimin aleyhine işliyor? Genel doğruluk oranı yüzde 90 olabilir, ama hataların tamamı belirli bir grubun, örneğin Kürtçe ya da Arapça karışık yazan vatandaşların yorumlarında yoğunlaşıyor olabilir. Gruplara göre ayrı ayrı bakmak gerekir.</p>
+    <p>Sekizinci soru: Bir itiraz yolu var mı ve gerçekten işliyor mu? Hollanda ve Avustralya'da kâğıt üzerinde itiraz yolu vardı. İşlemiyordu.</p>
+    <p>Onuncu soru: Kullanım bir kamu siciline kaydedildi mi? Bu belki de en ucuz ve en etkili şeffaflık adımı.</p>
+  </aside>
+</section>
+
+<!-- 26 · KAPANIŞ -->
+<section class="slide">
+  <div class="kicker">Özet</div>
+  <h2>Oturumun özeti</h2>
+  <ol class="num" style="margin-top:40px;max-width:1250px">
+    <li class="step" style="font-size:34px">Dil modelleri politika <b>yapmaz</b>. Politika yapanın neyi görüp neyi görmediğini değiştirir.</li>
+    <li class="step" style="font-size:34px">Fayda da risk de ölçekten gelir. Ölçek büyüdükçe <b class="red">doğrulama ve itiraz yolu şart.</b></li>
+    <li class="step" style="font-size:34px"><b>Önce şeffaflık:</b> hangi model, hangi iş, hangi hata oranı.</li>
+  </ol>
+  <div class="foot">Sonraki oturum: <b>Kamuoyu araştırmalarında büyük dil modelleri</b> · yapaygundemler.substack.com</div>
+  <aside class="notes">
+    <p>Toparlayayım. Üç mesajım var.</p>
+    <p>Bir: Dil modelleri politika yapmaz. Ama politika yapanın neyi gördüğünü, neyi görmediğini değiştirir. Hangi yorumun öne çıktığı, hangi kaynağın özete girdiği, hangi seçeneğin masaya geldiği. Bu da bir güç demek.</p>
+    <p>İki: Bu araçların değeri ölçekte. On bin yorumu bir haftada okuyabilmek. Ama risk de ölçekte. Bir insanın hatası bir dosyayı etkiler; bir sistemin hatası on binlerce dosyayı. O yüzden ölçek büyüdükçe doğrulama ve itiraz yolu bir seçenek değil, bir zorunluluk.</p>
+    <p>Üç: Şeffaflık kullanımdan önce gelir. Hangi model, hangi iş için, hangi hata oranıyla kullanılıyor? Bu üç sorunun cevabı kamuya açık olmalı.</p>
+    <p>Bir sonraki oturumda aynı soruları kamuoyu araştırmaları için soracağız: Yapay zekâ anketleri nasıl değiştiriyor ve "sentetik seçmen" diye bir şey mümkün mü? Teşekkür ederim, sorularınızı alabilirim.</p>
+  </aside>
+</section>
+
+<!-- 27 · KAYNAKÇA -->
+<section class="slide">
+  <div class="kicker">Kaynakça</div>
+  <h2 style="font-size:44px">Kaynaklar</h2>
+  <div class="refs">
+    <p>Alon-Barkat, S., &amp; Busuioc, M. (2023). Human–AI interactions in public sector decision making: “Automation bias” and “selective adherence” to algorithmic advice. <i>Journal of Public Administration Research and Theory, 33</i>(1), 153–169.</p>
+    <p>Amnesty International. (2021). <i>Xenophobic machines: Discrimination through unregulated use of algorithms in the Dutch childcare benefits scandal.</i></p>
+    <p>Bail, C. A. (2024). Can generative AI improve social science? <i>PNAS, 121</i>(21), e2314021121.</p>
+    <p>Baker, Z. R., &amp; Azher, Z. L. (2024). Simulating the U.S. Senate: An LLM-driven agent approach to modeling legislative behavior and bipartisanship. arXiv:2406.18702.</p>
+    <p>Baumann, J., Röttger, P., Urman, A., Wendsjö, A., Plaza-del-Arco, F. M., Gruber, J. B., &amp; Hovy, D. (2025). Large language model hacking: Quantifying the hidden risks of using LLMs for text annotation. arXiv:2509.08825.</p>
+    <p>Bender, E. M., Gebru, T., McMillan-Major, A., &amp; Shmitchell, S. (2021). On the dangers of stochastic parrots: Can language models be too big? <i>Proceedings of FAccT ’21</i>, 610–623.</p>
+    <p>Benoit, K., vd. (2018). quanteda: An R package for the quantitative analysis of textual data. <i>Journal of Open Source Software, 3</i>(30), 774.</p>
+    <p>Bovens, M., &amp; Zouridis, S. (2002). From street-level to system-level bureaucracies. <i>Public Administration Review, 62</i>(2), 174–184.</p>
+    <p>Bullock, J. B. (2019). Artificial intelligence, discretion, and bureaucracy. <i>American Review of Public Administration, 49</i>(7), 751–761.</p>
+    <p>Busuioc, M. (2021). Accountable artificial intelligence: Holding algorithms to account. <i>Public Administration Review, 81</i>(5), 825–836.</p>
+    <p>Charlotin, D. (2025). <i>AI Hallucination Cases</i> [veri tabanı]. Aktaran: Bloomberg Law, “AI-faked cases become core issue irritating overworked judges”, Aralık 2025.</p>
+    <p>Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W., &amp; Robins, J. (2018). Double/debiased machine learning for treatment and structural parameters. <i>The Econometrics Journal, 21</i>(1), C1–C68.</p>
+    <p>Costello, T. H., Pennycook, G., &amp; Rand, D. G. (2024). Durably reducing conspiracy beliefs through dialogues with AI. <i>Science, 385</i>(6714), eadq1814.</p>
+    <p>Dell'Acqua, F., McFowland, E., Mollick, E., Lifshitz, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., &amp; Lakhani, K. R. (2026). Navigating the jagged technological frontier: Field experimental evidence of the effects of artificial intelligence on knowledge worker productivity and quality. <i>Organization Science</i>. (İlk sürüm: Harvard Business School Working Paper 24-013, 2023.)</p>
+    <p>Devlin, J., Chang, M.-W., Lee, K., &amp; Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. <i>NAACL-HLT 2019</i>, 4171–4186.</p>
+    <p>Durmus, E., vd. (2023). Towards measuring the representation of subjective global opinions in language models. arXiv:2306.16388.</p>
+    <p>European Union. (2024). Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act).</p>
+    <p>Farquhar, S., Kossen, J., Kuhn, L., &amp; Gal, Y. (2024). Detecting hallucinations in large language models using semantic entropy. <i>Nature, 630</i>, 625–630.</p>
+    <p>Gilardi, F., Alizadeh, M., &amp; Kubli, M. (2023). ChatGPT outperforms crowd workers for text-annotation tasks. <i>PNAS, 120</i>(30), e2305016120.</p>
+    <p>Grimmer, J., &amp; Stewart, B. M. (2013). Text as data: The promise and pitfalls of automatic content analysis methods for political texts. <i>Political Analysis, 21</i>(3), 267–297.</p>
+    <p>Grootendorst, M. (2022). BERTopic: Neural topic modeling with a class-based TF-IDF procedure. arXiv:2203.05794.</p>
+    <p>Gurnee, W., &amp; Tegmark, M. (2024). Language models represent space and time. <i>ICLR 2024</i>.</p>
+    <p>Hackenburg, K., &amp; Margetts, H. (2024). Evaluating the persuasive influence of political microtargeting with large language models. <i>PNAS, 121</i>(24), e2403116121.</p>
+    <p>Huang, L., vd. (2025). A survey on hallucination in large language models: Principles, taxonomy, challenges, and open questions. <i>ACM Transactions on Information Systems.</i> https://doi.org/10.1145/3703155</p>
+    <p>Jean, N., Burke, M., Xie, M., Davis, W. M., Lobell, D. B., &amp; Ermon, S. (2016). Combining satellite imagery and machine learning to predict poverty. <i>Science, 353</i>(6301), 790–794.</p>
+    <p>Kalai, A. T., Nachum, O., Vempala, S. S., &amp; Zhang, E. (2025). Why language models hallucinate. arXiv:2509.04664.</p>
+    <p>Kleinberg, J., Lakkaraju, H., Leskovec, J., Ludwig, J., &amp; Mullainathan, S. (2018). Human decisions and machine predictions. <i>The Quarterly Journal of Economics, 133</i>(1), 237–293.</p>
+    <p>Kleinberg, J., Ludwig, J., Mullainathan, S., &amp; Obermeyer, Z. (2015). Prediction policy problems. <i>American Economic Review, 105</i>(5), 491–495.</p>
+    <p>Lan, S., Zhang, X., &amp; Wang, X. (2026). Large Language Models in public policy research: Methodological opportunities, normative standards, and potential challenges. <i>Humanities and Social Sciences Communications, 13</i>, 2195.</p>
+    <p>Li, K., Hopkins, A. K., Bau, D., Viégas, F., Pfister, H., &amp; Wattenberg, M. (2023). Emergent world representations: Exploring a sequence model trained on a synthetic task. <i>ICLR 2023</i>.</p>
+    <p>Lindsey, J., vd. (2025). On the biology of a large language model. <i>Transformer Circuits Thread</i>.</p>
+    <p>Margetts, H., &amp; Dorobantu, C. (2019). Rethink government with AI. <i>Nature, 568</i>, 163–165.</p>
+    <p>Mitchell, M., &amp; Krakauer, D. C. (2023). The debate over understanding in AI's large language models. <i>PNAS, 120</i>(13), e2215907120.</p>
+    <p>Motoki, F., Pinho Neto, V., &amp; Rodrigues, V. (2024). More human than human: Measuring ChatGPT political bias. <i>Public Choice, 198</i>, 3–23.</p>
+    <p>NIST. (2023). <i>Artificial Intelligence Risk Management Framework (AI RMF 1.0).</i></p>
+    <p>NIST. (2024). <i>Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile</i> (NIST AI 600-1). https://doi.org/10.6028/NIST.AI.600-1</p>
+    <p>Obermeyer, Z., Powers, B., Vogeli, C., &amp; Mullainathan, S. (2019). Dissecting racial bias in an algorithm used to manage the health of populations. <i>Science, 366</i>(6464), 447–453.</p>
+    <p>Özdemir, O. (2026). From perceptions to evidence: Detecting AI-generated content in Turkish news media with a fine-tuned BERT classifier. Hakem değerlendirmesinde.</p>
+    <p>Özdemir, O., Korkmaz, S. S., &amp; Şar, E. (2025). <i>Türkiye’nin değişen seçmen haritası: İlçeler düzeyinde sosyoekonomik ve siyasi dönüşüm (2018–2024).</i> İstanPol.</p>
+    <p>Park, J. S., O'Brien, J. C., Cai, C. J., Morris, M. R., Liang, P., &amp; Bernstein, M. S. (2023). Generative agents: Interactive simulacra of human behavior. <i>UIST ’23</i>.</p>
+    <p>Park, J. S., Zou, C. Q., vd. (2024). Generative agent simulations of 1,000 people. arXiv:2411.10109. (Güncel sürüm, Kasım 2026: AI simulations grounded in rich self-reports increase accuracy and reduce distortion.)</p>
+    <p>R (Ayinde) v London Borough of Haringey; Al-Haroun v Qatar National Bank [2025] EWHC 1383 (Admin). High Court of England and Wales, 6 Haziran 2025.</p>
+    <p>Royal Commission into the Robodebt Scheme. (2023). <i>Report.</i> Commonwealth of Australia.</p>
+    <p>Rozado, D. (2024). The political preferences of LLMs. <i>PLOS ONE, 19</i>(7), e0306621.</p>
+    <p>Santurkar, S., Durmus, E., Ladhak, F., Lee, C., Liang, P., &amp; Hashimoto, T. (2023). Whose opinions do language models reflect? <i>ICML 2023</i>, PMLR 202.</p>
+    <p>Sheldon, Laver, &amp; Jankin. (2026). Deliberation in silico. OpenReview.</p>
+    <p>Small, C. T., Vendrov, I., Durmus, E., vd. (2023). Opportunities and risks of LLMs for scalable deliberation with Polis. arXiv:2306.11932.</p>
+    <p>Spirling, A. (2023). Why open-source generative AI models are an ethical way forward for science. <i>Nature, 616</i>, 413.</p>
+    <p>Tessler, M. H., Bakker, M. A., vd. (2024). AI can help humans find common ground in democratic deliberation. <i>Science, 386</i>(6719), eadq2852.</p>
+    <p>Törnberg, P. (2024). Large language models outperform expert coders and supervised classifiers at annotating political social media messages. <i>Social Science Computer Review</i>. https://doi.org/10.1177/08944393241286471</p>
+    <p>Van Mulders, Bogaert, &amp; Van den Poel. (2026). Digital Pantheon. arXiv:2607.15095.</p>
+    <p>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., &amp; Polosukhin, I. (2017). Attention is all you need. <i>Advances in Neural Information Processing Systems, 30</i>.</p>
+    <p>Wager, S., &amp; Athey, S. (2018). Estimation and inference of heterogeneous treatment effects using random forests. <i>Journal of the American Statistical Association, 113</i>(523), 1228–1242.</p>
+    <p>Westwood, S. J., Grimmer, J., &amp; Hall, A. B. (2025). Measuring perceived slant in large language models through user evaluations. Stanford GSB çalışma makalesi.</p>
+    <p>Young, M. M., Bullock, J. B., &amp; Lecy, J. D. (2019). Artificial discretion as a tool of governance. <i>Perspectives on Public Management and Governance, 2</i>(4), 301–313.</p>
+    <p>Ziems, C., Held, W., Shaikh, O., Chen, J., Zhang, Z., &amp; Yang, D. (2024). Can large language models transform computational social science? <i>Computational Linguistics, 50</i>(1), 237–291.</p>
+  </div>
+  <aside class="notes"><p>Kaynakça. Sunum dosyasını paylaşacağım; tüm kaynaklar burada.</p></aside>
+</section>
+
+</div></div>
+
+<script src="assets/deck.js"></script>
+<script>
+  // AB YZ Yasası basamakları
+  (function(){
+    const T = [
+      ['Kabul edilemez risk · yasak','Kamu otoritelerinin sosyal puanlama yapması; insanları zarar verecek biçimde manipüle eden sistemler; kamusal alanda gerçek zamanlı uzaktan biyometrik tanımlama (dar istisnalarla).','Şubat 2025’ten itibaren yasak.'],
+      ['Yüksek risk · sıkı yükümlülük','Temel kamu hizmetlerine ve sosyal yardımlara erişimi belirleyen sistemler; eğitim, istihdam, göç ve sınır yönetimi, adalet ve demokratik süreçler.','Risk yönetimi, veri kalitesi, kayıt tutma, insan denetimi, temel haklar etki analizi. Takvim kademeli; bir kısmının ertelenmesi tartışılıyor.'],
+      ['Şeffaflık yükümlülüğü','Sohbet botları, yapay zekâ ile üretilmiş içerik ve derin sahtecilik (deepfake).','Kullanıcı yapay zekâyla muhatap olduğunu bilmeli; sentetik içerik işaretlenmeli.'],
+      ['Asgari risk · serbest','Spam filtreleri, yazım denetimi, oyunlardaki yapay zekâ.','Ek yükümlülük yok; gönüllü davranış kuralları teşvik ediliyor.']
+    ];
+    const box = document.getElementById('tierText');
+    const btns = document.querySelectorAll('#tiers .tier');
+    function set(i){
+      btns.forEach((b,k)=>b.classList.toggle('on',k===i));
+      box.innerHTML = '<span class="label'+(i===0?' red':'')+'">'+T[i][0]+'</span><p style="margin-bottom:22px">'+T[i][1]+'</p><p class="small muted">'+T[i][2]+'</p>';
+    }
+    btns.forEach((b,i)=>b.addEventListener('click',()=>set(i))); set(0);
+  })();
+  // Risk matrisi
+  (function(){
+    const chips = document.querySelectorAll('#chips .chip');
+    const qs = document.querySelectorAll('.matrix .q');
+    chips.forEach(c=>c.addEventListener('click',()=>{
+      chips.forEach(x=>x.classList.toggle('on',x===c));
+      qs.forEach(q=>q.classList.toggle('on',q.dataset.q===c.dataset.q));
+    }));
+  })();
+</script>
+</body>
+</html>
