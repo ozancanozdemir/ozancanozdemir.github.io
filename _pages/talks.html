@@ -77,6 +77,7 @@ author_profile: true
       {% assign slide_links = slide_links | strip %}
       {% if slide_links != "" %}<p class="talk-card__links">{{ slide_links }}</p>{% endif %}
       {% endif %}
+      {% if post.video %}<p class="talk-card__links"><a class="talk-card__btn" href="{{ post.video }}">Watch recording</a></p>{% endif %}
     </div>
   </article>
 {% endfor %}
