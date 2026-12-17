@@ -48,6 +48,12 @@ author_profile: true
     .talk-card__thumb { flex-basis: 72px; }
     .talk-card__thumb img { width: 72px; height: 90px; }
   }
+  .talk-card__thumb--video { flex-basis: 200px; }
+  .talk-card__thumb--video img { width: 200px; height: 112px; }
+  @media (max-width: 480px) {
+    .talk-card__thumb--video { flex-basis: 112px; }
+    .talk-card__thumb--video img { width: 112px; height: 63px; }
+  }
 </style>
 
 {% if site.talkmap_link == true %}
@@ -67,7 +73,10 @@ author_profile: true
   <article class="talk-card" itemscope itemtype="http://schema.org/CreativeWork">
     {% if post.header.teaser %}
     <a class="talk-card__thumb" href="{{ base_path }}{{ post.url }}"><img src="{{ base_path }}/images/{{ post.header.teaser }}" alt="" loading="lazy"></a>
-    {% endif %}
+          {% elsif post.video contains "youtube.com/watch" %}
+      {% assign video_id = post.video | split: "v=" | last | split: "&" | first %}
+      <a class="talk-card__thumb talk-card__thumb--video" href="{{ post.video }}"><img src="https://i.ytimg.com/vi/{{ video_id }}/mqdefault.jpg" alt="" loading="lazy"></a>
+      {% endif %}
     <div class="talk-card__body">
       <p class="talk-card__meta">{% if post.type %}<span class="talk-card__type">{{ post.type }}</span>{% endif %}<time datetime="{{ post.date | date: '%Y-%m' }}">{{ post.date | date: "%B %Y" }}</time></p>
       <h3 class="talk-card__title" itemprop="headline"><a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ post.title }}</a></h3>
